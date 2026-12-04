@@ -55,9 +55,9 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 - **Problem:** Public-policy questions often require both structured indicators and supporting documents, while a language model alone can produce plausible but unsupported answers.
 - **Built:** A local assistant that routes Indonesian questions to SQL, document search, or both; every answer can expose its citations, SQL, and confidence.
-- **Evidence:** Search quality improved from **0.390 to 0.630 nDCG@10**, SQL execution passed **35/35** cases, and the router passed **119/120**. The answer-writing layer remains below its release target (**68.6% vs 80% fact coverage**), so the project is presented as evaluated research rather than a production-ready policy tool.
+- **Evidence:** Search quality improved from **0.390 to 0.630 nDCG@10**, SQL execution passed **35/35** cases, and the router passed **119/120**. The answer-writing layer remains below its release target (**68.6% vs 80% fact coverage**), so the project is presented as evaluated research rather than a production-ready policy tool. A lightweight offline smoke check reviews the stored evidence and failure states without Docker, Ollama, models, or datasets, while preserving the `NOT_MET` production gate.
 
-[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/11_ui_sql.png)
+[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/11_ui_sql.png) · [Offline review](https://github.com/MRSandyra/NusaLens#lightweight-offline-review)
 
 **Stack:** Python · PostgreSQL · pgvector · Ollama · FastAPI · Streamlit · Docker
 
@@ -87,15 +87,15 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 ---
 
-### Anime Recommender: hybrid discovery prototype
+### Anime Recommender: explainable content-based discovery
 
 - **Problem:** Genre filters alone do not capture the story, themes, and tone that make one title feel similar to another.
-- **Built:** A FastAPI and Streamlit prototype that embeds title metadata, retrieves 100 candidates from Qdrant, and reranks them with a **70% content / 30% item-similarity** blend.
-- **Evidence:** The checked-in catalog contains **30,157 titles** and the API returns a ranked top 10 after excluding the viewer's selected favorites. No offline relevance benchmark is included yet, so this is described as a functional prototype rather than a validated recommendation model.
+- **Built:** A FastAPI and Streamlit experience where viewers choose up to three familiar titles, search a catalog of **more than 27,000 anime**, and receive visual suggestions with plain-language reasons based on shared genres, themes, or story signals. A popularity-based fallback handles cases without a close content match.
+- **Evidence:** A fresh clone can build and run a deterministic 12-title demo, while tests cover invalid, duplicate, unknown, empty, ranking, and fallback states. The recommender remains content-based: it stores no accounts, watch history, or personal ratings, and full-catalog quality depends on available descriptions and tags.
 
-[Source](https://github.com/MRSandyra/anime-recommender) · [Recommendation API](https://github.com/MRSandyra/anime-recommender/blob/main/app/main.py) · [Streamlit interface](https://github.com/MRSandyra/anime-recommender/blob/main/frontend/app.py)
+[Source](https://github.com/MRSandyra/anime-recommender) · [UI preview](./anime-recommender/docs/screenshots/anime-recommender.png) · [Development guide](./anime-recommender/docs/DEVELOPMENT.md)
 
-**Stack:** Python · Sentence Transformers · Qdrant · scikit-learn · FastAPI · Streamlit
+**Stack:** Python · TF-IDF · Qdrant · scikit-learn · FastAPI · Streamlit
 
 ---
 
@@ -107,18 +107,18 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 
 | Project | What it demonstrates | Explore |
 |---|---|---|
-| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) |
+| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/final_holdout_auc.svg) |
 | [Lung Disease Detection](https://github.com/MRSandyra/Lung-Diagnosis-Web) | Research web app combining chest X-rays and symptoms across 11 categories; the stored DenseNet-169 artifact reports **0.7586 AUC**. | [Source / local app](https://github.com/MRSandyra/Lung-Diagnosis-Web) |
-| [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) |
-| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, failure, and coverage reporting, without presenting investment recommendations. | [Case study](./IndoStock%20Analyzer) |
+| [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) · [Preview](./Sentiment%20Analysis%20Tokopedia/docs/assets/benchmark-overview.svg) |
+| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, failure, and coverage reporting, plus a browser-only dashboard that keeps imported reports local. | [Case study](./IndoStock%20Analyzer) · [Local dashboard](./IndoStock%20Analyzer/dashboard/index.html) |
 
 ### Analytics & decision support
 
 | Project | What it demonstrates | Explore |
 |---|---|---|
 | [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) | Reproducible Lorenz curves and grouped Gini analysis from a committed **1,600-row sample**, with survey-comparability limits made explicit. | [Case study](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [Preview](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients/report/assets/lorenz_idn_2019.png) |
-| [Flight Offer Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) | A quality-checked pricing and assortment analysis that correctly treats the source as listings, not ticket sales. | [Case study](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) |
-| [Cybersecurity Anomaly Detection](./Cybersecurity%20Anomali%20Detection) | Security-hardened log triage for 11 suspicious request patterns, with isolated uploads and safe password-reset handling. | [Source / local app](./Cybersecurity%20Anomali%20Detection) |
+| [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) | Reconciles synthetic **271,888 flight legs**, **40,552 hotel stays**, and **1,340 users** into **135,944 round trips** for route- and cabin-controlled agency comparisons plus company and hotel analysis. | [Case study](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) |
+| [Cybersecurity Anomaly Detection](./Cybersecurity%20Anomali%20Detection) | Security-hardened log triage for 11 suspicious request patterns, with isolated uploads, safe password resets, and a `public/`-only web root. | [Source / local app](./Cybersecurity%20Anomali%20Detection) |
 
 ### Data engineering
 
@@ -135,7 +135,7 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 - **Languages:** Python, SQL, TypeScript, PHP
 - **Data & ML:** Pandas, NumPy, scikit-learn, TensorFlow, PyArrow, Sentence Transformers
 - **Pipelines & platforms:** Airflow, dbt, Kafka, Spark, Databricks, AWS, Terraform
-- **Storage & serving:** PostgreSQL, pgvector, DuckDB, ClickHouse, Delta Lake, FastAPI
+- **Storage & serving:** PostgreSQL, pgvector, Qdrant, DuckDB, ClickHouse, Delta Lake, FastAPI
 - **Interfaces:** React, Streamlit, Superset, Metabase, Plotly, Matplotlib
 - **Quality:** pytest, data contracts, holdout design, reconciliation, lineage, CI
 
