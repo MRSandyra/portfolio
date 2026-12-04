@@ -38,6 +38,7 @@ A PHP and Python portfolio project that analyzes Apache/Nginx Combined Log Forma
 │   ├── analyze.php        # Upload and analysis controller
 │   └── *.php              # Authentication and reset endpoints
 ├── src/                   # Reusable PHP security/domain classes
+├── scripts/               # Cross-platform-friendly PowerShell checks
 ├── tests/                 # PHP unit checks and Python integration test
 ├── .env.example
 └── README.md
@@ -67,12 +68,16 @@ The output directory receives `access.csv`, `result.txt`, and `attack_detection_
 
 ## Tests
 
+On PowerShell, use the provided scripts. Native executables do not receive wildcard expansion from commands such as `php -l public/*.php`.
+
 ```bash
-php tests/run.php
-python -m unittest tests/test_analyzer_concurrency.py
+pwsh -File scripts/lint.ps1
+pwsh -File scripts/test.ps1
 ```
 
 The PHP test covers reset-token format, hashing, expiry, modeled one-time consumption, and upload extension/content validation. The Python integration test runs two analyses concurrently and asserts that their output files do not collide.
+
+If `fileinfo` is missing on Windows, run `php --ini`, open the reported loaded `php.ini`, and uncomment `extension=fileinfo` (also ensure `extension_dir` points to the PHP `ext` directory). Restart PowerShell, then confirm it with `php -m | Select-String fileinfo` before rerunning the tests. MIME validation intentionally fails closed when this required extension is unavailable.
 
 ## Threat model and remaining limitations
 

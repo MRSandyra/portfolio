@@ -21,6 +21,45 @@ The source data is 97.6% positive. The selected temporal two-stage model reaches
 
 The selected model is a two-stage balanced Logistic Regression over word and character TF-IDF. See [the full results](docs/RESULTS.md), [dataset card](docs/DATASET.md), and [model card](docs/MODEL_CARD.md).
 
+## Current benchmark visuals
+
+All visuals below are regenerated from the current three-class benchmark, not the legacy notebook.
+
+### Dataset profile
+
+![Rating distribution in the current dataset](images/rating_distribution.png)
+
+![Three-class distribution after label mapping](images/class_balance.png)
+
+### Evaluation matrix
+
+![Three-class temporal test confusion matrix](images/confusion_matrix.png)
+
+### Model selection and deployment routing
+
+![Validation model and architecture comparison](images/model_comparison.png)
+
+![Precision-constrained triage routing](images/triage_routing.png)
+
+### Robustness across time and products
+
+![Rolling temporal and product generalization checks](images/robustness_backtest.png)
+
+Regenerate these aggregate-only images after a new benchmark run:
+
+```bash
+uv run python scripts/generate_portfolio_visuals.py \
+  --data reviewTokped2025.csv \
+  --metrics reports/case-study/metrics.json \
+  --output images
+```
+
+## Benchmark at a glance
+
+![Benchmark trade-off overview](docs/assets/benchmark-overview.svg)
+
+The tracked visual uses the verified temporal benchmark, while the detailed report remains local and ignored because it is generated output. The central message is deliberate: 81.68% accuracy does not cancel out rare-class false alerts.
+
 ## Setup
 
 Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/) are expected:

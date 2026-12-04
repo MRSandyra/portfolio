@@ -1,0 +1,7 @@
+travelCode,userCode,from,to,flightType,price,time,distance,agency,date
+1,10,Sao Paulo,Rio de Janeiro,economic,100.0,1.0,500,Rainbow,01/01/2023
+1,10,Rio de Janeiro,Sao Paulo,economic,110.0,1.1,500,Rainbow,01/03/2023
+2,20,Sao Paulo,Recife,firstClass,500.0,3.0,2100,FlyingDrops,02/01/2023
+2,20,Recife,Sao Paulo,firstClass,520.0,3.1,2100,FlyingDrops,02/05/2023
+3,10,Sao Paulo,Rio de Janeiro,economic,90.0,1.0,500,CloudFy,03/10/2023
+3,10,Rio de Janeiro,Sao Paulo,economic,95.0,1.1,500,CloudFy,03/12/2023

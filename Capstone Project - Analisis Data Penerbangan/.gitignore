@@ -22,6 +22,11 @@ htmlcov/
 .uv-cache/
 
 # Raw/derived data and generated analysis output
+/flight.csv
+/flights.csv
+/hotels.csv
+/users.csv
+.dataset-cache/
 data/raw/*
 !data/raw/.gitkeep
 data/interim/

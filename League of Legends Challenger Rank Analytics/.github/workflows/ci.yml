@@ -25,6 +25,10 @@ jobs:
           uv run --locked lol-analytics reproduce
           --input data/sample/events.jsonl
           --output artifacts/ci-sample
+      - name: Generate portfolio visuals
+        run: >-
+          uv run --locked lol-analytics generate-portfolio-visuals
+          --output reports/generated/portfolio-visuals
       - name: Notebook smoke test
         run: >-
           uv run --locked jupyter nbconvert

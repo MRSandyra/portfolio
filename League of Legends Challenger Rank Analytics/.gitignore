@@ -18,7 +18,11 @@ htmlcov/
 data/raw/
 data/processed/
 artifacts/
-reports/generated/
+# Generated reports remain local, except the small, reviewable SVG portfolio
+# summary regenerated from frozen final evidence.
+reports/generated/*
+!reports/generated/portfolio-visuals/
+!reports/generated/portfolio-visuals/*.svg
 *.parquet
 *.joblib
 

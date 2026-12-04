@@ -27,6 +27,8 @@ jobs:
       - name: CLI smoke test
         run: >-
           python -m flight_analysis run
-          --input tests/fixtures/flight_sample.csv
+          --flights tests/fixtures/travel/flights.csv
+          --hotels tests/fixtures/travel/hotels.csv
+          --users tests/fixtures/travel/users.csv
           --output-dir "${{ runner.temp }}/flight-analysis-smoke"
           --clean-output

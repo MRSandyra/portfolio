@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Dashboard lokal untuk membaca laporan eksploratif IndoStock Analyzer.">
+  <title>Dashboard · IndoStock Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <svg class="icon-library" aria-hidden="true">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24"><path d="M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z"/></symbol>
+    <symbol id="icon-report" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5M10 16h5"/></symbol>
+    <symbol id="icon-source" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 6h6L7 7zm10 0-3 6h6l-3-6zM8 21h8"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-10v6m0-10v.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3zm0 6v5m0 3v.01"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-partial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h9"/></symbol>
+    <symbol id="icon-empty" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V4h8v3M8 12h8"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 13v6H5V7h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="IndoStock Analyzer — Dashboard">
+      <span class="brand-mark" aria-hidden="true">IS</span>
+      <span>IndoStock Analyzer</span>
+    </a>
+    <nav class="primary-nav" aria-label="Navigasi utama">
+      <a class="is-active" href="#dashboard"><svg aria-hidden="true"><use href="#icon-dashboard"/></svg>Dashboard</a>
+      <a href="#evidence"><svg aria-hidden="true"><use href="#icon-source"/></svg>Sumber</a>
+      <a href="#methodology"><svg aria-hidden="true"><use href="#icon-info"/></svg>Metodologi</a>
+    </nav>
+    <label class="import-button" for="report-file">
+      <svg aria-hidden="true"><use href="#icon-upload"/></svg>
+      <span>Impor laporan JSON</span>
+      <input id="report-file" type="file" accept="application/json,.json">
+    </label>
+  </header>
+
+  <section class="report-band" id="report-status" aria-live="polite">
+    <div class="sign-icon" aria-hidden="true"><svg><use href="#icon-arrow-right"/></svg></div>
+    <div class="report-band-copy flap-content">
+      <h1 id="report-title">Laporan demo aktif</h1>
+      <p id="report-subtitle">5 ticker · 1 kegagalan sumber · diperbarui 27 Nov 2026, 14.32 WIB</p>
+    </div>
+    <div class="report-badges">
+      <span class="data-badge" id="data-badge">Data sintetis</span>
+      <span class="method-badge">Eksploratif · belum terkalibrasi</span>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section class="dashboard-grid" id="dashboard" aria-label="Dashboard analisis saham">
+      <aside class="filter-panel" aria-labelledby="filter-heading">
+        <h2 id="filter-heading">Saring ticker</h2>
+        <label class="search-field" for="ticker-search">
+          <span>Cari ticker</span>
+          <span class="input-wrap"><svg aria-hidden="true"><use href="#icon-search"/></svg><input id="ticker-search" type="search" placeholder="Contoh: BBCA" autocomplete="off"></span>
+        </label>
+        <div class="filter-list" role="group" aria-label="Filter cakupan data">
+          <button class="filter-option is-active" type="button" data-filter="all" aria-pressed="true"><span>Semua ticker</span><strong id="count-all">0</strong></button>
+          <button class="filter-option" type="button" data-filter="full" aria-pressed="false"><span>Cakupan penuh</span><strong id="count-full">0</strong></button>
+          <button class="filter-option" type="button" data-filter="partial" aria-pressed="false"><span>Data parsial</span><strong id="count-partial">0</strong></button>
+          <button class="filter-option" type="button" data-filter="attention" aria-pressed="false"><span>Perlu perhatian</span><strong id="count-attention">0</strong></button>
+        </div>
+        <div class="boundary-note">
+          <svg aria-hidden="true"><use href="#icon-info"/></svg>
+          <p><strong>Bukan sinyal perdagangan.</strong> Dashboard ini menampilkan indikator penelitian dan batas buktinya, bukan rekomendasi beli atau jual.</p>
+        </div>
+      </aside>
+
+      <section class="ticker-panel" aria-labelledby="ticker-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="ticker-heading">Tujuan analisis</h2>
+            <p id="result-summary">Pilih ticker untuk memeriksa jalur buktinya.</p>
+          </div>
+          <label class="sort-control" for="sort-stocks">Urutkan
+            <select id="sort-stocks">
+              <option value="score-desc">Skor tertinggi</option>
+              <option value="score-asc">Skor terendah</option>
+              <option value="coverage-desc">Cakupan tertinggi</option>
+              <option value="ticker-asc">Ticker A–Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Emiten</th><th scope="col">Skor</th><th scope="col">Rentang</th><th scope="col">Cakupan</th><th scope="col"><span class="sr-only">Buka detail</span></th></tr></thead>
+            <tbody id="ticker-rows"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state" hidden>
+            <svg aria-hidden="true"><use href="#icon-empty"/></svg>
+            <h3>Tidak ada ticker di rute ini</h3>
+            <p>Ubah filter atau kata pencarian untuk menampilkan hasil.</p>
+            <button type="button" id="reset-filters">Tampilkan semua ticker</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="detail-panel" id="stock-detail" aria-labelledby="selected-ticker" aria-live="polite">
+        <div class="detail-content flap-content">
+        <div class="selected-meta"><span id="article-count">0 artikel</span></div>
+          <h2 id="selected-ticker">—</h2>
+          <p id="selected-company" class="selected-company">Pilih ticker dari tabel</p>
+          <div class="score-lockup"><strong id="selected-score">—</strong><span>/5</span></div>
+          <p id="selected-label" class="selected-label">Belum ada indikator untuk ditampilkan.</p>
+          <div class="coverage-line"><span>Cakupan komponen</span><strong id="selected-coverage">—</strong></div>
+
+          <h3>Jalur bukti</h3>
+          <div class="component-tabs" id="component-tabs" role="tablist" aria-label="Komponen indikator"></div>
+          <section class="component-detail" id="component-detail" role="tabpanel" tabindex="0"></section>
+
+          <a class="detail-link" href="#evidence">Telusuri sumber laporan <svg aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </div>
+        <div class="detail-loading" id="detail-loading" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+      </aside>
+    </section>
+
+    <section class="analysis-section" id="evidence" aria-labelledby="evidence-heading">
+      <div class="section-intro">
+        <h2 id="evidence-heading">Bukti yang menyertai angka</h2>
+        <p>Setiap laporan mempertahankan atribusi sumber, kegagalan pengambilan data, dan status metodologi agar hasil dapat diperiksa ulang.</p>
+      </div>
+      <div class="evidence-layout">
+        <section class="source-panel" aria-labelledby="sources-heading">
+          <div class="subsection-heading"><h3 id="sources-heading">Sumber aktif</h3><span id="source-count">0 sumber</span></div>
+          <div id="source-list" class="source-list"></div>
+        </section>
+        <section class="failure-panel" aria-labelledby="failures-heading">
+          <div class="subsection-heading"><h3 id="failures-heading">Kegagalan tercatat</h3><span id="failure-count">0 kegagalan</span></div>
+          <div id="failure-list" class="failure-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="methodology-section" id="methodology" aria-labelledby="methodology-heading">
+      <div class="methodology-copy">
+        <h2 id="methodology-heading">Cara membaca indikator</h2>
+        <p>Skor komposit menggunakan komponen yang tersedia saja. Cakupan menunjukkan berapa banyak bobot metodologi yang benar-benar terwakili pada hasil.</p>
+        <a href="../docs/backtesting-protocol.md">Baca protokol penelitian <svg aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+      </div>
+      <div class="weight-route" aria-label="Bobot komponen metodologi">
+        <div class="weight-stop"><span class="route-code">S</span><div><strong>Sentimen</strong><span>Dukungan bahasa wajib tervalidasi</span></div><b id="weight-sentiment">20%</b></div>
+        <div class="weight-stop"><span class="route-code">F</span><div><strong>Fundamental</strong><span>Valuasi, profitabilitas, pertumbuhan</span></div><b id="weight-fundamental">50%</b></div>
+        <div class="weight-stop"><span class="route-code">T</span><div><strong>Teknikal</strong><span>Tren, momentum, volume</span></div><b id="weight-technical">30%</b></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>IndoStock Analyzer</strong>
+    <p>Alat penelitian edukasional untuk ekuitas Indonesia. Bukan nasihat keuangan.</p>
+    <a href="../README.md">Dokumentasi proyek</a>
+  </footer>
+
+  <div class="toast" id="toast" role="alert" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

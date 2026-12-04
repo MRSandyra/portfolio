@@ -106,6 +106,11 @@ def render_executive_summary(
         for row in tables.stops.itertuples(index=False)
     ]
     stop_evidence = "; ".join(stop_lines)
+    route_lines = [
+        f"{row.route}: {int(row.offer_count):,} offers, median ${row.median_fare_usd:,.0f}"
+        for row in tables.routes.head(3).itertuples(index=False)
+    ]
+    route_evidence = "; ".join(route_lines)
 
     return f"""# Executive Summary
 
@@ -119,9 +124,9 @@ The unit of analysis is one scraped/listed flight offer—not a booking, passeng
 
 ## Key insights and recommendations
 
-1. **Availability concentration:** {top_airline.airline} represents {int(top_airline.offer_count):,} offers ({_percent(float(top_airline.offer_share))}) in this extract.
+1. **Availability concentration:** the source carrier label **{top_airline.airline}** represents {int(top_airline.offer_count):,} offers ({_percent(float(top_airline.offer_share))}) in this extract.
    - **Recommendation:** use this as a coverage signal when selecting airlines for a manual fare-benchmark review; do not allocate sales or marketing budget from this ranking.
-   - **Limitation:** offer frequency can reflect scraper coverage, not customer demand.
+   - **Limitation:** `Multiple` denotes combined-carrier itineraries rather than one airline, and offer frequency can reflect scraper coverage rather than customer demand.
 
 2. **Fare and stops:** {stop_evidence}.
    - **Recommendation:** use these figures only to identify stop categories for a route-controlled follow-up comparison.
@@ -130,6 +135,10 @@ The unit of analysis is one scraped/listed flight offer—not a booking, passeng
 3. **Decision-ready completeness:** {_percent(complete_route_share)} of retained offers have both route endpoints and {_percent(dated_share)} have a parseable arrival month/day.
    - **Recommendation:** restrict route-level decisions to complete routes and require a new extract with full dates before seasonal or time-series planning.
    - **Limitation:** the source omits departure date, year, time zone, cabin, booking timestamp, and a verified sales outcome.
+
+4. **Most-observed complete routes:** {route_evidence}.
+   - **Recommendation:** start a route-level fare benchmark with these high-coverage routes, then segment by airline and stop count before comparing offers.
+   - **Limitation:** route medians mix airlines, stop patterns, and travel dates; differences between routes do not measure price competitiveness.
 
 ## Overall limitation
 

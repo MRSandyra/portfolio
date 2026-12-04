@@ -5,6 +5,11 @@ require_once __DIR__ . '/../src/UploadValidator.php';
 
 function expect(bool $condition, string $message): void { if (!$condition) { throw new RuntimeException($message); } }
 
+if (!class_exists('finfo')) {
+    fwrite(STDERR, "Missing required PHP extension: fileinfo. Enable extension=fileinfo in the loaded php.ini, then rerun this test.\n");
+    exit(1);
+}
+
 $issued = ResetToken::issue(new DateTimeImmutable('2026-01-01 00:00:00', new DateTimeZone('UTC')));
 expect(ResetToken::isWellFormed($issued['token']), 'A reset token must be URL-safe and correctly sized.');
 expect(strlen($issued['hash']) === 64 && $issued['hash'] === ResetToken::hash($issued['token']), 'Only the SHA-256 token hash may be stored.');

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+<title id="title">Final holdout probability quality</title>
+<desc id="desc">Comparison of Brier score, log loss and expected calibration error for early and mid-game models.</desc>
+<rect width="900" height="480" fill="#ffffff"/>
+<text x="52.0" y="50.0" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#152033">Probability quality on the final holdout</text>
+<text x="52.0" y="76.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#5d6b82">Base probabilities retained after temporal Platt scaling was rejected</text>
+<text x="295.0" y="130.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#152033">Brier score</text>
+<text x="295.0" y="151.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82">Lower is better</text>
+<line x1="230.0" y1="170.0" x2="230.0" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<rect x="250.0" y="249.0" width="44" height="156.0" fill="#2f75d6" rx="3"/>
+<text x="272.0" y="239.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#2f75d6">0.190</text>
+<rect x="308.0" y="281.6" width="44" height="123.4" fill="#7b4cc4" rx="3"/>
+<text x="330.0" y="271.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#7b4cc4">0.150</text>
+<line x1="230.0" y1="405.0" x2="370.0" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<text x="458.3" y="130.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#152033">Log loss</text>
+<text x="458.3" y="151.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82">Lower is better</text>
+<line x1="393.3" y1="170.0" x2="393.3" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<rect x="413.3" y="249.0" width="44" height="156.0" fill="#2f75d6" rx="3"/>
+<text x="435.3" y="239.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#2f75d6">0.557</text>
+<rect x="471.3" y="274.8" width="44" height="130.2" fill="#7b4cc4" rx="3"/>
+<text x="493.3" y="264.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#7b4cc4">0.465</text>
+<line x1="393.3" y1="405.0" x2="533.3" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<text x="621.7" y="130.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#152033">10-bin ECE</text>
+<text x="621.7" y="151.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82">Lower is better</text>
+<line x1="556.7" y1="170.0" x2="556.7" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<rect x="576.7" y="255.5" width="44" height="149.5" fill="#2f75d6" rx="3"/>
+<text x="598.7" y="245.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#2f75d6">0.054</text>
+<rect x="634.7" y="249.0" width="44" height="156.0" fill="#7b4cc4" rx="3"/>
+<text x="656.7" y="239.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="500" fill="#7b4cc4">0.056</text>
+<line x1="556.7" y1="405.0" x2="696.7" y2="405.0" stroke="#d9e1ed" stroke-width="1"/>
+<rect x="52" y="438" width="12" height="12" fill="#2f75d6" rx="2"/>
+<text x="72.0" y="449.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82">Early - 10m</text>
+<rect x="180" y="438" width="12" height="12" fill="#7b4cc4" rx="2"/>
+<text x="200.0" y="449.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82">Mid - 20m</text>
+</svg>

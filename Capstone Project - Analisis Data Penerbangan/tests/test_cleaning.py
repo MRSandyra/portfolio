@@ -37,3 +37,12 @@ def test_cleaning_does_not_backfill_missing_values_from_other_rows() -> None:
     assert len(result.cleaned) == 1
     assert pd.isna(result.cleaned.loc[0, "route"])
 
+
+def test_cleaning_rejects_non_date_marketing_text_in_arrival_date() -> None:
+    raw = _raw_rows().iloc[[0]].copy()
+    raw.loc[raw.index[0], "Arrival Date"] = "Cheapest"
+    result = clean_flights(raw)
+
+    assert result.cleaned.empty
+    assert result.rejected.loc[0, "reject_reason"] == "invalid_arrival_date"
+

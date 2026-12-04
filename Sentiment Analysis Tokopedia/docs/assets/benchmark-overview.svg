@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Tokopedia sentiment benchmark: routing trade-offs over accuracy</title>
+  <desc id="desc">A static visual summary of the 2025 temporal benchmark. The source data is 97.6 percent positive. The selected two-stage model has 44.91 percent macro F1. The triage flow sends 351 negative candidates and 89 neutral candidates to human review, and routes 7,934 reviews as positive.</desc>
+  <style>
+    .bg { fill: #f6f1e8; }
+    .ink { fill: #17242f; }
+    .muted { fill: #53606a; }
+    .fine { stroke: #bec4c2; stroke-width: 1; }
+    .heavy { stroke: #17242f; stroke-width: 2; }
+    .red { fill: #b44d3e; } .red-line { stroke: #b44d3e; }
+    .amber { fill: #b78225; } .amber-line { stroke: #b78225; }
+    .green { fill: #32735b; } .green-line { stroke: #32735b; }
+    .sans { font-family: Inter, Arial, sans-serif; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .caps { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; }
+    .small { font-size: 15px; }
+    .body { font-size: 17px; }
+    .metric { font-size: 50px; font-weight: 700; letter-spacing: -2px; }
+    .route { font-size: 21px; font-weight: 700; }
+    .title { font-size: 60px; font-weight: 700; letter-spacing: -2.6px; }
+  </style>
+  <rect class="bg" width="1440" height="900"/>
+  <line class="heavy" x1="68" y1="69" x2="1372" y2="69"/>
+  <text class="serif ink title" x="68" y="145">A sentiment model is not a single score.</text>
+  <text class="sans muted body" x="70" y="181">Tokopedia review triage benchmark · temporal test · 8,374 reviews · labels are rating-derived proxies</text>
+  <line class="fine" x1="68" y1="218" x2="1372" y2="218"/>
+
+  <text class="sans ink caps" x="68" y="262">THE DATA SHAPE</text>
+  <text class="sans muted small" x="68" y="290">The majority class can make accuracy look deceptively strong.</text>
+  <text class="sans ink metric" x="68" y="356">97.6%</text>
+  <text class="sans muted small" x="68" y="383">positive after cleaning</text>
+  <rect class="green" x="68" y="412" width="328" height="22" rx="2"/>
+  <rect class="amber" x="396" y="412" width="5" height="22"/>
+  <rect class="red" x="401" y="412" width="5" height="22"/>
+  <text class="sans muted small" x="68" y="463">54,183 positive</text>
+  <text class="sans muted small" x="295" y="463">763 neutral</text>
+  <text class="sans muted small" x="68" y="489">780 negative</text>
+
+  <line class="fine" x1="470" y1="250" x2="470" y2="518"/>
+  <text class="sans ink caps" x="515" y="262">THE CLASSIFICATION VIEW</text>
+  <text class="sans muted small" x="515" y="290">High recall on rare classes arrives with false alerts.</text>
+  <text class="sans ink metric" x="515" y="356">44.91%</text>
+  <text class="sans muted small" x="515" y="383">macro-F1 · balanced accuracy 74.44%</text>
+  <line class="fine" x1="515" y1="415" x2="906" y2="415"/>
+  <text class="sans red route" x="515" y="456">negative</text>
+  <text class="sans muted small" x="515" y="484">precision 20.24% · recall 71.43%</text>
+  <text class="sans amber route" x="515" y="525">neutral</text>
+  <text class="sans muted small" x="515" y="553">precision 7.24% · recall 69.84%</text>
+  <text class="sans green route" x="515" y="594">positive</text>
+  <text class="sans muted small" x="515" y="622">precision 99.82% · recall 82.04%</text>
+
+  <line class="fine" x1="978" y1="250" x2="978" y2="518"/>
+  <text class="sans ink caps" x="1023" y="262">THE OPERATIONAL VIEW</text>
+  <text class="sans muted small" x="1023" y="290">A precision-constrained queue makes the trade-off actionable.</text>
+  <text class="sans ink metric" x="1023" y="356">440</text>
+  <text class="sans muted small" x="1023" y="383">reviews routed for human review</text>
+  <line class="fine" x1="1023" y1="415" x2="1360" y2="415"/>
+  <line class="red-line" x1="1023" y1="453" x2="1054" y2="453" stroke-width="5"/>
+  <text class="sans ink route" x="1070" y="460">351 negative candidates</text>
+  <text class="sans muted small" x="1070" y="485">31.91% precision · 80.00% recall</text>
+  <line class="amber-line" x1="1023" y1="523" x2="1054" y2="523" stroke-width="5"/>
+  <text class="sans ink route" x="1070" y="530">89 neutral candidates</text>
+  <text class="sans muted small" x="1070" y="555">22.47% precision · 15.87% recall</text>
+  <line class="green-line" x1="1023" y1="593" x2="1054" y2="593" stroke-width="5"/>
+  <text class="sans ink route" x="1070" y="600">7,934 positive routes</text>
+  <text class="sans muted small" x="1070" y="625">99.11% precision · 96.98% recall</text>
+
+  <line class="heavy" x1="68" y1="678" x2="1372" y2="678"/>
+  <text class="serif ink" x="68" y="745" font-size="38" font-weight="700" letter-spacing="-1.3px">Use the model to surface review candidates—never to finalize sentiment on its own.</text>
+  <text class="sans muted body" x="70" y="789">Selected pipeline: calibrated two-stage word + character TF-IDF Logistic Regression. Full evaluation, rolling backtests, drift checks, and limitations: docs/RESULTS.md.</text>
+  <line class="fine" x1="68" y1="832" x2="1372" y2="832"/>
+  <text class="sans muted small" x="68" y="862">Benchmark run 2026-11-20 · Dataset SHA-256 49240e20…e14266 · See MODEL_CARD.md for intended use and exclusions.</text>
+</svg>

@@ -3,9 +3,9 @@ requires = ["setuptools==75.6.0", "wheel==0.45.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "flight-offer-analysis"
-version = "1.0.0"
-description = "Reproducible cleaning, quality checks, analysis, and reporting for flight offer listings."
+name = "corporate-travel-analysis"
+version = "2.0.0"
+description = "Reproducible multi-source corporate travel spend analysis with auditable quality controls."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [

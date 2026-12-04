@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.ticker import MaxNLocator
 
 
 def _save(fig: plt.Figure, path: Path) -> None:
@@ -23,7 +24,7 @@ def plot_airline_availability(airlines: pd.DataFrame, path: Path) -> None:
     data = airlines.head(10).sort_values("offer_count")
     fig, ax = plt.subplots(figsize=(9, 5.5))
     ax.barh(data["airline"], data["offer_count"], color="#315A7D")
-    ax.set_title("Flight offer availability by airline (not sales)", loc="left", weight="bold")
+    ax.set_title("Flight offer availability by carrier label (not sales)", loc="left", weight="bold")
     ax.set_xlabel("Unique valid offer rows")
     ax.spines[["top", "right"]].set_visible(False)
     _save(fig, path)
@@ -42,9 +43,20 @@ def plot_fare_by_stops(stops: pd.DataFrame, path: Path) -> None:
         capsize=5,
         color="#C4553D",
     )
+    for row in data.itertuples(index=False):
+        ax.annotate(
+            f"n={int(row.offer_count):,}",
+            (row.stop_count, row.fare_q3_usd),
+            xytext=(0, 8),
+            textcoords="offset points",
+            ha="center",
+            fontsize=8,
+            color="#555555",
+        )
     ax.set_title("Listed fare by stop count", loc="left", weight="bold")
     ax.set_xlabel("Number of stops")
     ax.set_ylabel("Median fare (USD); whiskers show IQR")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.spines[["top", "right"]].set_visible(False)
     _save(fig, path)
 

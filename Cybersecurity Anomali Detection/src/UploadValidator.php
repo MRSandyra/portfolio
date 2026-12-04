@@ -38,6 +38,12 @@ final class UploadValidator
         if ($sample === false || str_contains($sample, "\0")) {
             return ['valid' => false, 'error' => 'The file must be plain-text access-log data.'];
         }
+        if (!class_exists('finfo')) {
+            return [
+                'valid' => false,
+                'error' => 'Server MIME validation is unavailable. Enable the PHP fileinfo extension.',
+            ];
+        }
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($path);
         if (!in_array($mime, ['text/plain', 'text/x-log', 'application/octet-stream'], true)) {
             return ['valid' => false, 'error' => 'The file MIME type is not a supported text log.'];

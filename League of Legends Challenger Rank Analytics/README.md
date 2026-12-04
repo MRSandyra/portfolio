@@ -29,6 +29,14 @@ On the same 404 matches that reached 20 minutes, ROC-AUC increased from **0.7218
 > [!IMPORTANT]
 > The 0.8667 score is a **mid-game result**, not an early-game claim. Earlier values near 0.90 in the project are also reported only for 20-minute models.
 
+### Reproducible visual summary
+
+```bash
+uv run --locked lol-analytics generate-portfolio-visuals --output reports/generated/portfolio-visuals
+```
+
+The command renders three small, versioned SVG charts from the frozen final manifest: ROC-AUC with bootstrap intervals, probability-quality metrics, and the paired 10-versus-20-minute comparison. They are safe review artifacts rather than model outputs: the generator does not read raw holdout rows or recompute predictions. Other reports, models, predictions, and raw data remain ignored.
+
 ### What the result means
 
 - Waiting until minute 20 materially improves ranking performance, but reduces decision lead time and excludes matches that ended earlier.
@@ -159,6 +167,7 @@ uv run --locked lol-analytics build-release-readiness --development-input data/r
 uv run --locked lol-analytics release-future-holdout --future-holdout-input data/raw/events_europe_future_500.parquet --cohort-policy data/manifests/cohort-policy-v1.json --readiness-manifest data/manifests/release-readiness-v1.json --future-holdout-manifest data/manifests/europe-future-500.json --inference-manifest data/manifests/inference-bundles-v1.json --output artifacts/future-holdout-release-v1 --confirm-one-time-release --bootstrap-iterations 2000 --calibration-bins 10
 uv run --locked lol-analytics freeze-final-results --release-manifest data/manifests/future-holdout-release-v1.json --release-started-manifest data/manifests/future-holdout-release-started-v1.json --inference-manifest data/manifests/inference-bundles-v1.json --calibration-manifest data/manifests/calibration-v1.json --final-model-manifest data/manifests/final-models-2000.json --output data/manifests/final-results-v1.json
 uv run --locked lol-analytics audit-final-results --verify-artifacts
+uv run --locked lol-analytics generate-portfolio-visuals --output reports/generated/portfolio-visuals
 ```
 
 </details>
@@ -411,6 +420,7 @@ Latest local verification:
 | Automated tests | **105 passed** |
 | Final evidence audit | Passed; 5 manifest hashes and 2 horizon records verified without raw holdout access |
 | Local artifact audit | Passed; 8 ignored artifacts matched byte size and SHA-256 |
+| Portfolio visual generation | Rendered 3 SVG charts from frozen result evidence only |
 | Sample reproduction | Completed for both 10-minute and 20-minute pipelines |
 | Notebook smoke execution | Completed with exit code 0 |
 
@@ -420,6 +430,7 @@ uv lock --check
 uv run --locked pytest
 uv run --locked lol-analytics audit-final-results
 uv run --locked lol-analytics reproduce --input data/sample/events.jsonl --output artifacts/ci-sample
+uv run --locked lol-analytics generate-portfolio-visuals --output reports/generated/portfolio-visuals
 uv run --locked jupyter nbconvert --to notebook --execute notebooks/case_study.ipynb --output-dir notebooks/executed --ExecutePreprocessor.timeout=180
 ```
 

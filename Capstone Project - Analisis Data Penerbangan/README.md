@@ -1,61 +1,84 @@
-# Flight Offer Analysis Capstone
+# Corporate Travel Spend Analysis
 
-A recruiter-facing data analysis project with reproducible cleaning, feature engineering, quality checks, business analysis, visualization, and reporting.
-
-The source rows are **flight offer listings**, not ticket sales. Every generated insight is paired with a bounded recommendation and an explicit limitation.
+A recruiter-facing Data Analyst project that turns three related synthetic source tables into an auditable trip-level spend model. The workflow separates source validation, cleaning, feature engineering, business analysis, visualization, and executive reporting.
 
 ## Business question
 
-Which airlines, routes, and stop patterns are most represented in this snapshot, and where can a commercial analyst make a defensible pricing or assortment decision?
+Where should a corporate travel program focus its first policy and supplier reviews to reduce travel spend without treating activity volume or a historical benchmark as guaranteed savings?
+
+## What the project demonstrates
+
+- a strict data contract across flights, hotels, and users;
+- primary-key, foreign-key, round-trip, hotel-date, and arithmetic reconciliation;
+- privacy-conscious trip modeling that excludes traveler names from derived outputs;
+- route-and-cabin-controlled agency comparisons instead of raw fare rankings;
+- bounded recommendations paired with assumptions and decision limits;
+- pinned dependencies, unit tests, and a CI smoke test.
 
 ## Repository structure
 
 ```text
 src/flight_analysis/
-  schema.py          # source-column contract
-  cleaning.py        # cleaning and rejected-row audit
-  features.py        # fare, duration, stop, clock, and date parsers
-  quality.py         # schema, duplicate, missing, fare, and date checks
-  analysis.py        # KPI/airline/route/stop tables and narrative
-  visualization.py   # decision-focused charts
-  pipeline.py        # end-to-end orchestration
-tests/               # unit tests and a small synthetic fixture
-docs/                # dictionary, provenance/license, executive summary
-.github/workflows/   # CI unit and CLI smoke tests
-Capstone_Projek.ipynb # legacy notebook retained for audit history
+  travel_quality.py        # three-source data quality contract
+  travel_cleaning.py       # canonical leg, stay, and trip transformations
+  travel_analysis.py       # KPIs and decision-focused aggregations
+  travel_visualization.py  # charts tied to recommendations
+  travel_pipeline.py       # primary end-to-end orchestration
+  cli.py                   # primary and legacy commands
+tests/                     # unit tests and small synthetic fixtures
+docs/                      # dictionary, provenance/license, executive summary
+.github/workflows/ci.yml   # unit and CLI smoke test
+Capstone_Projek.ipynb      # legacy notebook retained for audit history
 ```
 
 ## Reproduce from a clean environment
 
-Prerequisites: Python 3.11 or 3.12 and a permitted local copy of `flight.csv`. The dataset is not committed because its source and license are unverified.
+Prerequisites: Python 3.11 or 3.12 and the three dataset files in the project root. Raw CSVs and generated outputs are ignored by Git.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
-python -m flight_analysis run --input data/raw/flight.csv --output-dir artifacts --clean-output
+python -m flight_analysis run --flights flights.csv --hotels hotels.csv --users users.csv --output-dir artifacts/travel --clean-output
 ```
 
-On macOS/Linux, activate with `source .venv/bin/activate`. `--clean-output` removes only known pipeline-generated filenames before rebuilding them.
+On macOS/Linux, activate with `source .venv/bin/activate`. `--clean-output` deletes only the pipeline's known generated filenames before rebuilding them.
 
 ## Outputs
 
-The pipeline writes cleaned and rejected-row CSVs, a JSON quality report, KPI/airline/route/stop tables, three charts, and a dataset-derived executive summary. Review the [data dictionary](docs/DATA_DICTIONARY.md), [source/license status](docs/DATA_SOURCE_AND_LICENSE.md), and [audit executive summary](docs/EXECUTIVE_SUMMARY.md) first.
+The primary pipeline produces:
 
-## Quality policy
+- `trip_summary.csv`: one row per round trip;
+- cleaned leg and hotel tables;
+- JSON data-quality and source-hash manifests;
+- KPI, cabin, agency, company, hotel, route, and monthly tables;
+- three decision-focused charts;
+- an executive summary with a business question, insights, recommendations, limitations, and next decision.
 
-Checks cover required schema, exact duplicates, missing values, nonnumeric/non-positive fares, travel duration, stop labels, and yearless arrival dates. Chronological arrival-after-departure logic is explicitly marked **not testable** because no departure date, year, or time-zone context exists.
+See the [data dictionary](docs/DATA_DICTIONARY.md), [source and license record](docs/DATA_SOURCE_AND_LICENSE.md), and [executive summary](docs/EXECUTIVE_SUMMARY.md).
+
+## Verified dataset baseline
+
+The official package contains 271,888 flight legs, 40,552 hotel stays, and 1,340 users. The pipeline reconciles these into 135,944 round trips. The local quality gate reports no errors for schema, duplicates, required values, numeric ranges, dates, category domains, keys, two-leg route reversal, or hotel-trip alignment.
+
+These are synthetic records. The project demonstrates analytical method and controls; it does not estimate savings for a real company.
 
 ## Tests and CI
 
 ```powershell
 python -m pytest
-python -m flight_analysis run --input tests/fixtures/flight_sample.csv --output-dir artifacts/smoke --clean-output
+python -m flight_analysis run --flights tests/fixtures/travel/flights.csv --hotels tests/fixtures/travel/hotels.csv --users tests/fixtures/travel/users.csv --output-dir artifacts/smoke --clean-output
 ```
 
-CI installs the lock file on Python 3.11, runs unit tests, and executes the CLI against the synthetic fixture. It never requires or uploads private raw data.
+CI installs the pinned lock file on Python 3.11, runs all unit tests, and executes the primary CLI against a small committed fixture. It does not require or upload the raw dataset.
 
-## Legacy notebook audit
+## Legacy notebook and source
 
-The refactor corrects the notebook's decision risks: listing frequency was labeled as ticket sales; the repeated group count was summed and therefore squared; a global missingness threshold replaced an explicit schema; derived values were backfilled across unrelated rows; invalid fares/date logic were not validated; and charts lacked bounded business recommendations.
+The unrelated root `flight.csv` and the original notebook remain available only for audit history. Reproduce that earlier listing analysis with:
+
+```powershell
+python -m flight_analysis run-legacy --input flight.csv --output-dir artifacts/legacy --clean-output
+```
+
+The primary analysis uses `flights.csv`, `hotels.csv`, and `users.csv` from the licensed package; it does not combine them with `flight.csv`.

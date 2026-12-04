@@ -1,0 +1,3 @@
+travelCode,userCode,name,place,days,price,total,date
+1,10,Hotel Rio,Rio de Janeiro,2,50.0,100.0,01/01/2023
+2,20,Hotel Recife,Recife,4,80.0,320.0,02/01/2023

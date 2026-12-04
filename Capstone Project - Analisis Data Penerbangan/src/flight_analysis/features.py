@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from typing import Any
 
 import numpy as np
@@ -15,6 +16,12 @@ _DURATION_RE = re.compile(
 )
 _CLOCK_RE = re.compile(
     r"^\s*(?P<hour>\d{1,2}):(?P<minute>\d{2})\s*(?P<period>[ap](?:m)?)?\s*$",
+    re.IGNORECASE,
+)
+_MONTH_DAY_RE = re.compile(
+    r"\b(?P<month>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|"
+    r"Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
+    r"Nov(?:ember)?|Dec(?:ember)?)\s+(?P<day>\d{1,2})\b",
     re.IGNORECASE,
 )
 
@@ -66,8 +73,16 @@ def parse_arrival_date(value: Any) -> tuple[float, float]:
     """Return month/day for a yearless label; year 2000 validates Feb 29."""
     if pd.isna(value) or not str(value).strip():
         return np.nan, np.nan
-    parsed = pd.to_datetime(f"{str(value).strip()} 2000", errors="coerce")
-    if pd.isna(parsed):
+    match = _MONTH_DAY_RE.search(str(value).strip())
+    if not match:
+        return np.nan, np.nan
+    month_label = match.group("month")
+    date_format = "%b %d %Y" if len(month_label) == 3 else "%B %d %Y"
+    try:
+        parsed = datetime.strptime(
+            f"{month_label.title()} {match.group('day')} 2000", date_format
+        )
+    except ValueError:
         return np.nan, np.nan
     return float(parsed.month), float(parsed.day)
 

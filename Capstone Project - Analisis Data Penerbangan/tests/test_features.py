@@ -28,6 +28,7 @@ def test_clock_parser_supports_source_am_pm_format() -> None:
 
 def test_yearless_date_parser_validates_calendar_day() -> None:
     assert parse_arrival_date("Apr 8") == (4, 8)
+    assert parse_arrival_date("Arrives: Mon, Apr 10") == (4, 10)
     assert parse_arrival_date("Feb 29") == (2, 29)
     month, day = parse_arrival_date("Apr 31")
     assert math.isnan(month) and math.isnan(day)

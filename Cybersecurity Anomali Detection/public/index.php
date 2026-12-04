@@ -1,114 +1,109 @@
 <?php
+declare(strict_types=1);
+
 require_once dirname(__DIR__) . '/src/Security.php';
 start_secure_session();
 security_headers();
 
-// Fungsi untuk mengambil huruf awal dari full_name
-function get_initial($full_name) {
-    $words = explode(' ', $full_name); // Pisahkan nama berdasarkan spasi
-    $initials = '';
-    foreach ($words as $word) {
-        $initials .= strtoupper($word[0] ?? ''); // Ambil huruf pertama dari setiap kata dan buat huruf besar
-    }
-    return $initials[0] ?? '?'; // Ambil huruf pertama dari initial
+function get_initial(string $fullName): string
+{
+    $trimmed = trim($fullName);
+    return $trimmed === '' ? '?' : strtoupper(substr($trimmed, 0, 1));
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anomaly Checker</title>
+    <meta name="description" content="Analyze Apache and Nginx access logs for suspicious request patterns.">
+    <title>Anomaly Checker — Log threat analysis</title>
     <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-    <div class="navbar">
-        <h1>Anomaly Checker</h1>
-        <?php if(isset($_SESSION['full_name'])): ?>
-            <div class="dropdown">
-                <button class="dropbtn">
+<header class="site-header">
+    <a class="brand" href="index.php" aria-label="Anomaly Checker home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy">
+            <span class="brand-name">Anomaly Checker</span>
+            <span class="brand-note">Log intelligence</span>
+        </span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+        <?php if (isset($_SESSION['full_name'])): ?>
+            <details class="account-menu">
+                <summary class="avatar" aria-label="Open account menu">
                     <?= e(get_initial((string) $_SESSION['full_name'])) ?>
-                </button>
-                <div class="dropdown-content">
-                    <a href="account-settings.php">Account Settings</a>
-                    <a href="logout.php">Logout</a>
+                </summary>
+                <div class="account-menu__panel">
+                    <p class="account-menu__name"><?= e((string) $_SESSION['full_name']) ?></p>
+                    <a href="account-settings.php">Account settings</a>
+                    <a href="logout.php">Sign out</a>
                 </div>
-            </div>
+            </details>
         <?php else: ?>
-            <a href="login.php">Login</a>
+            <a class="nav-link nav-link--outlined" href="login.php">Sign in</a>
         <?php endif; ?>
-    </div>
+    </nav>
+</header>
 
-    <div class="container">
-        <div class="upload-box">
-            <h1>Upload access.log File</h1>
-            <form action="analyze.php" method="POST" enctype="multipart/form-data">
+<main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+            <h1 id="page-title">Turn access logs into actionable signals.</h1>
+            <p class="hero-lede">Inspect Apache and Nginx traffic for common attack patterns without sharing your logs with a third-party service.</p>
+            <ul class="signal-line" aria-label="Analysis capabilities">
+                <li>Combined log format</li>
+                <li>Isolated processing</li>
+                <li>Detailed CSV output</li>
+            </ul>
+        </div>
+
+        <section class="upload-panel" aria-labelledby="upload-title">
+            <h2 id="upload-title">Analyze a log file</h2>
+            <p>Select a server access log to generate a detection summary.</p>
+            <form action="analyze.php" method="POST" enctype="multipart/form-data" data-loading-form>
                 <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-                <label for="logfile">Choose a file</label>
-                <input type="file" name="logfile" id="logfile" accept=".log,.txt,text/plain" required>
-                <p class="hint">Combined Apache/Nginx access logs only; maximum 5 MB.</p>
-                <br>
-                <button type="submit">Upload and Check Anomalies</button>
+                <div class="form-group">
+                    <label for="logfile">Access log</label>
+                    <input type="file" name="logfile" id="logfile" accept=".log,.txt,text/plain" required>
+                    <div class="field-meta">
+                        <span class="file-name" data-file-name>No file selected</span>
+                        <span>LOG or TXT · 5 MB max</span>
+                    </div>
+                </div>
+                <button type="submit" data-loading-text="Analyzing securely…">Analyze for anomalies</button>
             </form>
-        </div>
+        </section>
+    </section>
 
-        <div class="info-toggle">
-            <button id="toggle-info">Learn About Detected Attacks</button>
-        </div>
-
-        <div class="info-box" id="info-box">
-            <h2>Types of Attacks Detected</h2>
-            <div class="attack-info">
-                <div class="attack-item">
-                    <h3>SQL Injection</h3>
-                    <p>Identifies malicious SQL statements that manipulate databases.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>Path Traversal</h3>
-                    <p>Detects attempts to access restricted directories and files.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>XSS (Cross-Site Scripting)</h3>
-                    <p>Protects against scripts injected into web pages to compromise users.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>Remote File Inclusion (RFI)</h3>
-                    <p>Monitors attempts to include external files on the server.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>Malicious Payloads</h3>
-                    <p>Flags potential shell commands or code injections in requests.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>HTTP Methods Abuse</h3>
-                    <p>Detects misuse of HTTP methods like TRACE, TRACK, and more.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>Password-Based Attacks</h3>
-                    <p>Identifies brute force or repeated login attempts.</p>
-                </div>
-                <div class="attack-item">
-                    <h3>Denial of Service (DoS)</h3>
-                    <p>Recognizes flooding attacks aimed at overwhelming the server.</p>
-                </div>
-            </div>
-        </div>
+    <div class="form-split">
+        <button class="button-secondary" type="button" data-coverage-toggle aria-expanded="false" aria-controls="coverage">Explore detection coverage</button>
+        <span class="hint">11 detection signals · regex-based triage</span>
     </div>
 
-    <footer>
-        &copy; 2024 Anomaly Checker. All rights reserved.
-    </footer>
+    <section class="coverage" id="coverage" hidden aria-labelledby="coverage-title">
+        <div class="coverage-header">
+            <h2 id="coverage-title">What the analyzer looks for</h2>
+            <p>Each request is decoded and checked against defensive signatures, then prioritized into a primary finding.</p>
+        </div>
+        <div class="attack-list">
+            <article class="attack-item"><h3>SQL injection</h3><p>Query fragments and database manipulation patterns.</p></article>
+            <article class="attack-item"><h3>Path traversal</h3><p>Attempts to reach files outside the expected web root.</p></article>
+            <article class="attack-item"><h3>Cross-site scripting</h3><p>Script tags, event handlers, and JavaScript payloads.</p></article>
+            <article class="attack-item"><h3>Remote file inclusion</h3><p>External resources targeting executable include paths.</p></article>
+            <article class="attack-item"><h3>Command payloads</h3><p>Shell names, command parameters, and encoded separators.</p></article>
+            <article class="attack-item"><h3>HTTP method abuse</h3><p>Risky or unexpected methods such as TRACE and CONNECT.</p></article>
+            <article class="attack-item"><h3>Credential attacks</h3><p>Password-related requests and repeated login attempts.</p></article>
+            <article class="attack-item"><h3>Volume anomalies</h3><p>High request counts that may indicate denial-of-service activity.</p></article>
+        </div>
+    </section>
+</main>
 
-    <script>
-        document.getElementById('toggle-info').addEventListener('click', function() {
-            var infoBox = document.getElementById('info-box');
-            if (infoBox.style.display === 'none' || infoBox.style.display === '') {
-                infoBox.style.display = 'block';
-            } else {
-                infoBox.style.display = 'none';
-            }
-        });
-    </script>
+<footer class="site-footer">
+    <span>&copy; <?= date('Y') ?> Anomaly Checker</span>
+    <span>Defensive analysis · Results expire after one hour</span>
+</footer>
 </body>
 </html>

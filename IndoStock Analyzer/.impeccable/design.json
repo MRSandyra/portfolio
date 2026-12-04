@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T16:06:50.1985976+07:00",
+  "title": "Design System: IndoStock Analyzer",
+  "extensions": {
+    "colorMeta": {
+      "wayfinding-yellow": {
+        "role": "primary",
+        "displayName": "Schiphol Wayfinding Yellow",
+        "tonalRamp": ["oklch(15% 0.04 90)", "oklch(27% 0.08 90)", "oklch(40% 0.12 90)", "oklch(55% 0.16 90)", "oklch(70% 0.18 90)", "oklch(82% 0.17 90)", "oklch(90% 0.10 90)", "oklch(96% 0.04 90)"]
+      },
+      "caution-yellow-soft": {
+        "role": "primary",
+        "displayName": "Soft Loading Yellow",
+        "tonalRamp": ["oklch(15% 0.025 96)", "oklch(27% 0.05 96)", "oklch(40% 0.075 96)", "oklch(55% 0.10 96)", "oklch(70% 0.12 96)", "oklch(82% 0.11 96)", "oklch(90% 0.07 96)", "oklch(96% 0.025 96)"]
+      },
+      "sign-black": {
+        "role": "neutral",
+        "displayName": "Sign Black",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(40% 0 0)", "oklch(55% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(96% 0 0)"]
+      },
+      "frame-black": {
+        "role": "neutral",
+        "displayName": "Frame Black",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(40% 0 0)", "oklch(55% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(96% 0 0)"]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "tonalRamp": ["oklch(15% 0.004 105)", "oklch(27% 0.006 105)", "oklch(40% 0.008 105)", "oklch(55% 0.010 105)", "oklch(70% 0.010 105)", "oklch(82% 0.008 105)", "oklch(90% 0.006 105)", "oklch(96% 0.004 105)"]
+      },
+      "working-gray": {
+        "role": "neutral",
+        "displayName": "Working Gray",
+        "tonalRamp": ["oklch(15% 0.004 105)", "oklch(27% 0.006 105)", "oklch(40% 0.008 105)", "oklch(55% 0.010 105)", "oklch(70% 0.010 105)", "oklch(82% 0.008 105)", "oklch(90% 0.006 105)", "oklch(96% 0.004 105)"]
+      },
+      "divider-gray": {
+        "role": "neutral",
+        "displayName": "Divider Gray",
+        "tonalRamp": ["oklch(15% 0.004 105)", "oklch(27% 0.006 105)", "oklch(40% 0.008 105)", "oklch(55% 0.010 105)", "oklch(70% 0.010 105)", "oklch(82% 0.008 105)", "oklch(90% 0.006 105)", "oklch(96% 0.004 105)"]
+      },
+      "outline-gray": {
+        "role": "neutral",
+        "displayName": "Outline Gray",
+        "tonalRamp": ["oklch(15% 0.004 105)", "oklch(27% 0.006 105)", "oklch(40% 0.008 105)", "oklch(55% 0.010 105)", "oklch(70% 0.010 105)", "oklch(82% 0.008 105)", "oklch(90% 0.006 105)", "oklch(96% 0.004 105)"]
+      },
+      "secondary-gray": {
+        "role": "neutral",
+        "displayName": "Secondary Gray",
+        "tonalRamp": ["oklch(15% 0.004 105)", "oklch(27% 0.006 105)", "oklch(40% 0.008 105)", "oklch(55% 0.010 105)", "oklch(70% 0.010 105)", "oklch(82% 0.008 105)", "oklch(90% 0.006 105)", "oklch(96% 0.004 105)"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Signal White",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(40% 0 0)", "oklch(55% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(96% 0 0)"]
+      },
+      "available-green": {
+        "role": "secondary",
+        "displayName": "Available Green",
+        "tonalRamp": ["oklch(15% 0.025 170)", "oklch(27% 0.05 170)", "oklch(40% 0.075 170)", "oklch(55% 0.10 170)", "oklch(70% 0.09 170)", "oklch(82% 0.065 170)", "oklch(90% 0.04 170)", "oklch(96% 0.015 170)"]
+      },
+      "failure-red": {
+        "role": "tertiary",
+        "displayName": "Failure Red",
+        "tonalRamp": ["oklch(15% 0.04 25)", "oklch(27% 0.08 25)", "oklch(40% 0.12 25)", "oklch(55% 0.16 25)", "oklch(70% 0.14 25)", "oklch(82% 0.09 25)", "oklch(90% 0.05 25)", "oklch(96% 0.02 25)"]
+      },
+      "source-blue": {
+        "role": "tertiary",
+        "displayName": "Source Blue",
+        "tonalRamp": ["oklch(15% 0.035 235)", "oklch(27% 0.07 235)", "oklch(40% 0.105 235)", "oklch(55% 0.14 235)", "oklch(70% 0.12 235)", "oklch(82% 0.08 235)", "oklch(90% 0.045 235)", "oklch(96% 0.018 235)"]
+      },
+      "focus-blue": {
+        "role": "tertiary",
+        "displayName": "Keyboard Focus Blue",
+        "tonalRamp": ["oklch(15% 0.04 255)", "oklch(27% 0.08 255)", "oklch(40% 0.12 255)", "oklch(55% 0.16 255)", "oklch(70% 0.14 255)", "oklch(82% 0.09 255)", "oklch(90% 0.05 255)", "oklch(96% 0.02 255)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Destination Display", "purpose": "Monumental ticker codes and current destination identifiers." },
+      "headline": { "displayName": "Route Headline", "purpose": "Report orientation bands and major evidence waypoints." },
+      "title": { "displayName": "Panel Title", "purpose": "Local panel and section destinations." },
+      "body": { "displayName": "Evidence Body", "purpose": "Controls, evidence, methodology, and explanatory copy." },
+      "label": { "displayName": "Signal Label", "purpose": "Badges, metadata, table headers, and compact state text." }
+    },
+    "shadows": [
+      { "name": "transient-ambient", "value": "0 8px 24px rgba(0,0,0,.25)", "purpose": "Lifts toast feedback above the flat working surface; not for resting cards." }
+    ],
+    "motion": [
+      { "name": "state-fast", "value": "140ms ease-out", "purpose": "Fast table and control state changes." },
+      { "name": "route-swap", "value": "220ms cubic-bezier(.2,.8,.2,1)", "purpose": "Split-flap-like replacement of report and selected-detail content." },
+      { "name": "loading-pulse", "value": "900ms ease-in-out infinite alternate", "purpose": "Low-key loading feedback within the selected record." }
+    ],
+    "breakpoints": [
+      { "name": "detail-below", "value": "1180px" },
+      { "name": "stacked-workspace", "value": "820px" },
+      { "name": "compact-table", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Import Report Button",
+      "kind": "button",
+      "refersTo": "import-button",
+      "description": "Primary yellow action for loading a locally controlled report.",
+      "html": "<label class=\"ds-import\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5\"/></svg><span>Impor laporan JSON</span><input type=\"file\" accept=\"application/json,.json\"></label>",
+      "css": ".ds-import{display:inline-flex;align-items:center;gap:.65rem;background:var(--yellow,#ffcc00);color:var(--ink,#0b0b0b);padding:.72rem 1rem;border:2px solid var(--yellow,#ffcc00);font:750 .86rem/1.2 'Atkinson Next','Segoe UI',sans-serif;cursor:pointer}.ds-import svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-import input{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}.ds-import:hover{background:var(--white,#fff);border-color:var(--white,#fff)}.ds-import:active{transform:translateY(1px)}.ds-import:has(input:focus-visible){outline:3px solid var(--focus,#246bce);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Square framed search input for narrowing a dense ticker route.",
+      "html": "<label class=\"ds-search\"><span>Cari ticker</span><span class=\"ds-search-wrap\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" placeholder=\"Contoh: BBCA\"></span></label>",
+      "css": ".ds-search{display:grid;gap:.45rem;color:var(--ink,#0b0b0b);font:700 .83rem/1.2 'Atkinson Next','Segoe UI',sans-serif}.ds-search-wrap{display:flex;align-items:center;gap:.55rem;background:var(--white,#fff);border:1px solid var(--gray-650,#555550);padding:.7rem .75rem}.ds-search-wrap:hover{border-color:var(--ink,#0b0b0b)}.ds-search-wrap:focus-within,.ds-search-wrap:has(input:focus-visible){outline:3px solid var(--focus,#246bce);outline-offset:2px}.ds-search svg{width:1.15rem;height:1.15rem;fill:none;stroke:var(--gray-650,#555550);stroke-width:1.8}.ds-search input{border:0;outline:0;background:transparent;min-width:0;width:100%;color:var(--ink,#0b0b0b);font:400 1rem/1.45 'Atkinson Next','Segoe UI',sans-serif}.ds-search input::placeholder{color:#62625d;opacity:1}"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "description": "Black-bar navigation state signed with yellow type and underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh navigasi\"><a href=\"#\" class=\"ds-nav-item ds-nav-active\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z\"/></svg>Dashboard</a><a href=\"#\" class=\"ds-nav-item\">Sumber</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:.4rem;background:var(--ink,#0b0b0b);padding:.35rem;font:400 1rem/1.45 'Atkinson Next','Segoe UI',sans-serif}.ds-nav-item{display:flex;align-items:center;gap:.45rem;padding:.68rem .82rem;color:#d8d8d3;text-decoration:none;border-bottom:2px solid transparent}.ds-nav-item svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8}.ds-nav-item:hover{color:var(--white,#fff);background:#202020}.ds-nav-item:focus-visible{outline:3px solid var(--focus,#246bce);outline-offset:2px}.ds-nav-active{color:var(--yellow,#ffcc00);border-color:var(--yellow,#ffcc00)}"
+    },
+    {
+      "name": "Active Filter Option",
+      "kind": "chip",
+      "refersTo": "filter-option-active",
+      "description": "Full-width filter stop with explicit count and pressed state.",
+      "html": "<button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\"><span>Data parsial</span><strong>3</strong></button>",
+      "css": ".ds-filter{display:flex;justify-content:space-between;align-items:center;gap:.7rem;min-width:14rem;background:var(--yellow,#ffcc00);color:var(--ink,#0b0b0b);border:0;border-bottom:1px solid var(--gray-400,#96968f);padding:.88rem .65rem;text-align:left;cursor:pointer;font:750 1rem/1.45 'Atkinson Next','Segoe UI',sans-serif}.ds-filter strong{min-width:1.8rem;text-align:center;font-variant-numeric:tabular-nums}.ds-filter:hover{background:var(--white,#fff)}.ds-filter:focus-visible{outline:3px solid var(--focus,#246bce);outline-offset:2px}.ds-filter:active{background:var(--yellow-soft,#f7df7a)}"
+    },
+    {
+      "name": "Method Badge",
+      "kind": "chip",
+      "refersTo": "method-badge",
+      "description": "Compact calibration label that states analytical limits directly.",
+      "html": "<span class=\"ds-method-badge\">Eksploratif · belum terkalibrasi</span>",
+      "css": ".ds-method-badge{display:inline-flex;background:var(--ink,#0b0b0b);color:var(--white,#fff);border:1px solid var(--ink,#0b0b0b);padding:.36rem .55rem;font:750 .76rem/1.2 'Atkinson Next','Segoe UI',sans-serif;letter-spacing:.075em;text-transform:uppercase}"
+    },
+    {
+      "name": "Evidence Checkpoint",
+      "kind": "button",
+      "refersTo": "checkpoint-active",
+      "description": "Signature route stop combining component code, availability text, and score.",
+      "html": "<button class=\"ds-checkpoint\" type=\"button\" aria-selected=\"true\"><span class=\"ds-checkpoint-code\">F</span><span><span class=\"ds-checkpoint-label\">Fundamental</span><span class=\"ds-checkpoint-status\">Tersedia · cache</span></span><span class=\"ds-checkpoint-value\">3.82</span></button>",
+      "css": ".ds-checkpoint{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;align-items:center;gap:.75rem;min-width:20rem;background:var(--yellow,#ffcc00);color:var(--ink,#0b0b0b);border:1px solid var(--yellow,#ffcc00);padding:.65rem .75rem;text-align:left;cursor:pointer;font-family:'Atkinson Next','Segoe UI',sans-serif}.ds-checkpoint-code{width:2.15rem;height:2.15rem;background:var(--ink,#0b0b0b);color:var(--white,#fff);display:grid;place-items:center;font-weight:800}.ds-checkpoint-label{display:block;font-weight:750}.ds-checkpoint-status{display:block;font-size:.72rem;opacity:.72}.ds-checkpoint-value{font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums}.ds-checkpoint:hover{border-color:var(--white,#fff)}.ds-checkpoint:focus-visible{outline:3px solid var(--focus,#246bce);outline-offset:3px}.ds-checkpoint:active{background:var(--yellow-soft,#f7df7a)}"
+    },
+    {
+      "name": "Selected Record",
+      "kind": "custom",
+      "refersTo": "selected-record",
+      "description": "Black inspection field with a monumental destination code and explicit evidence coverage.",
+      "html": "<article class=\"ds-record\"><span class=\"ds-record-meta\">24 artikel</span><h2>BBCA</h2><p>PT Bank Central Asia Tbk</p><div class=\"ds-record-score\"><strong>4.12</strong><span>/5</span></div><p>Rentang eksploratif atas</p><div class=\"ds-record-coverage\"><span>Cakupan komponen</span><strong>80%</strong></div></article>",
+      "css": ".ds-record{min-width:21rem;background:var(--ink,#0b0b0b);color:var(--white,#fff);padding:1.55rem 1.65rem;font:400 1rem/1.45 'Atkinson Next','Segoe UI',sans-serif}.ds-record-meta{display:block;text-align:right;color:#c9c9c3;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}.ds-record h2{font-size:clamp(4.6rem,7vw,6rem);line-height:.8;letter-spacing:-.04em;margin:2rem 0 .65rem;color:var(--yellow,#ffcc00)}.ds-record p{margin:.35rem 0;color:#d5d5cf}.ds-record-score{display:flex;align-items:baseline;gap:.35rem;margin-top:1.85rem}.ds-record-score strong{font-size:3.45rem;line-height:1;font-variant-numeric:tabular-nums}.ds-record-score span{color:#c9c9c3}.ds-record-coverage{display:flex;justify-content:space-between;border-block:1px solid #50504c;padding:.75rem 0;margin-top:1.4rem;font-size:.85rem}.ds-record-coverage strong{color:var(--yellow,#ffcc00)}"
+    },
+    {
+      "name": "Source Record",
+      "kind": "card",
+      "description": "Flat framed evidence row that keeps source identity and provenance action together.",
+      "html": "<article class=\"ds-source\"><span class=\"ds-source-icon\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18M5 7h14M7 7l-3 6h6L7 7zm10 0-3 6h6l-3-6zM8 21h8\"/></svg></span><div><strong>Yahoo Finance</strong><p>Fundamental dan teknikal · cache aktif</p></div><a href=\"#\" aria-label=\"Buka sumber\">Buka</a></article>",
+      "css": ".ds-source{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:start;min-width:22rem;background:var(--white,#fff);color:var(--ink,#0b0b0b);padding:1rem 1.2rem;border:1px solid var(--gray-200,#d9d9d3);font:400 1rem/1.45 'Atkinson Next','Segoe UI',sans-serif}.ds-source-icon{width:2.15rem;height:2.15rem;background:var(--yellow,#ffcc00);display:grid;place-items:center}.ds-source svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8}.ds-source strong{display:block}.ds-source p{margin:.2rem 0 0;color:var(--gray-650,#555550);font-size:.8rem}.ds-source a{align-self:center;color:var(--blue,#276c91);text-underline-offset:.22em}.ds-source a:hover{color:var(--ink,#0b0b0b)}.ds-source a:focus-visible{outline:3px solid var(--focus,#246bce);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Clear Evidence Wayfinding",
+    "overview": "Clear Evidence Wayfinding treats analysis as a signed route through facts, gaps, and sources. It borrows the decisive orientation of a transport terminal—yellow direction fields, sign black, square icon plates, thin frames, and edge-locked arrows—while keeping the familiar controls and high scanability an Operate surface needs.\n\nThe system is measured rather than theatrical: flat state layers replace ornamental depth, humanist type keeps dense data readable, and uncertainty remains visible beside every score. The visual world can support many report-viewing surfaces, but the dashboard's particular three-column composition is an expression of the system, not a global layout mandate.",
+    "keyCharacteristics": [
+      "High-contrast yellow, sign black, cool gray, and white organize the route.",
+      "Square plates, thin frames, and direct labels make states legible at a glance.",
+      "Atkinson Hyperlegible Next carries display, interface, and data roles with one humanist voice.",
+      "Flat tonal layering and restrained motion keep attention on evidence and uncertainty."
+    ],
+    "rules": [
+      { "name": "The Orientation Rule", "body": "Yellow identifies the route, active selection, or primary wayfinding action; it is never ambient decoration.", "section": "colors" },
+      { "name": "The Meaningful State Rule", "body": "Green, red, blue, and soft yellow appear only when availability, failure, provenance, focus, or loading gives them a semantic job.", "section": "colors" },
+      { "name": "The One Humanist Voice Rule", "body": "Use weight, scale, spacing, and case within Atkinson Hyperlegible Next before introducing another family.", "section": "typography" },
+      { "name": "The Destination Scale Rule", "body": "Monumental type names the current destination; dense supporting evidence stays compact and calm.", "section": "typography" },
+      { "name": "The Flat Route Rule", "body": "Resting surfaces stay flat; use tone, frame, and state before elevation.", "section": "elevation" },
+      { "name": "The Square Plate Rule", "body": "Do not soften the system with default rounded cards or pill controls; a square silhouette is part of the wayfinding identity.", "section": "shapes" },
+      { "name": "The Explicit State Rule", "body": "Pair color with direct labels, counts, coverage, or status text whenever state affects interpretation.", "section": "components" }
+    ],
+    "dos": [
+      "Do use yellow to sign the active route, selected record, or primary wayfinding action.",
+      "Do preserve explicit uncertainty, coverage, failure, calibration, and provenance labels beside analytical values.",
+      "Do use square icon plates, thin frames, and edge alignment to connect related evidence.",
+      "Do maintain keyboard-visible focus and reduced-motion behavior on every interactive pattern.",
+      "Do adapt layouts around task priority; keep comparison and evidence readable before preserving any particular column count."
+    ],
+    "donts": [
+      "Don't turn exploratory scores into buy, sell, or performance recommendations.",
+      "Don't use state colors decoratively or make color the only carrier of meaning.",
+      "Don't add rounded dashboard cards, soft pills, gradients, or resting shadows that weaken the signage language.",
+      "Don't hide partial data, source failures, unavailable components, or calibration limits to make results appear cleaner.",
+      "Don't promote the dashboard's three-column first viewport into a universal composition rule."
+    ]
+  }
+}

@@ -60,6 +60,10 @@ def clean_flights(raw: pd.DataFrame) -> CleanResult:
     fare = coerce_fares(frame["fare_usd"])
     travel_minutes = frame["travel_time"].map(parse_duration_minutes)
     stop_count = frame["stops"].map(parse_stop_count)
+    parsed_dates = frame["arrival_date"].map(parse_arrival_date)
+    invalid_arrival_date = frame["arrival_date"].notna() & parsed_dates.map(
+        lambda item: pd.isna(item[0])
+    )
     reasons = pd.Series("", index=frame.index, dtype="string")
 
     def add_reason(mask: pd.Series, reason: str) -> None:
@@ -73,6 +77,7 @@ def clean_flights(raw: pd.DataFrame) -> CleanResult:
     add_reason(fare.isna(), "invalid_fare")
     add_reason(travel_minutes.isna() | travel_minutes.le(0), "invalid_travel_time")
     add_reason(stop_count.isna(), "invalid_stop_count")
+    add_reason(invalid_arrival_date, "invalid_arrival_date")
 
     rejected_mask = reasons.ne("")
     rejected = frame.loc[rejected_mask].copy()
@@ -85,9 +90,9 @@ def clean_flights(raw: pd.DataFrame) -> CleanResult:
     clean["departure_minutes"] = clean["departure_time"].map(parse_clock_minutes).astype("Int64")
     clean["arrival_minutes"] = clean["arrival_time"].map(parse_clock_minutes).astype("Int64")
 
-    parsed_dates = clean["arrival_date"].map(parse_arrival_date)
-    clean["arrival_month"] = parsed_dates.map(lambda item: item[0]).astype("Int64")
-    clean["arrival_day"] = parsed_dates.map(lambda item: item[1]).astype("Int64")
+    clean_dates = parsed_dates.loc[~rejected_mask]
+    clean["arrival_month"] = clean_dates.map(lambda item: item[0]).astype("Int64")
+    clean["arrival_day"] = clean_dates.map(lambda item: item[1]).astype("Int64")
 
     clean["departure_airport"] = clean["departure_airport"].str.upper()
     clean["destination_airport"] = clean["destination_airport"].str.upper()

@@ -87,6 +87,7 @@ def test_ci_checks_lock_and_sample_without_releasing_holdout() -> None:
     assert "uv lock --check" in workflow
     assert "lol-analytics reproduce" in workflow
     assert "lol-analytics audit-final-results" in workflow
+    assert "lol-analytics generate-portfolio-visuals" in workflow
     assert "data/sample/events.jsonl" in workflow
     assert "release-future-holdout" not in workflow
     assert "events_europe_future_500" not in workflow

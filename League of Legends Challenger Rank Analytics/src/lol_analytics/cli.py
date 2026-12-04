@@ -23,6 +23,7 @@ from .inference import build_inference_bundles
 from .nested_validation import DEFAULT_C_GRID, run_nested_validation
 from .monitoring import run_monitoring_audit, write_model_input_contracts
 from .pipeline import run_case_study, run_reproduction
+from .portfolio_visuals import write_portfolio_visuals
 from .quality import audit_event_file, write_manifest
 from .rank_era_validation import acquire_high_diamond_10m, validate_rank_era
 from .release_readiness import build_release_readiness
@@ -435,6 +436,21 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("data/manifests/final-models-2000.json"),
     )
     final_audit.add_argument("--verify-artifacts", action="store_true")
+
+    visuals = subcommands.add_parser(
+        "generate-portfolio-visuals",
+        help="generate SVG portfolio charts from the frozen final manifest",
+    )
+    visuals.add_argument(
+        "--final-results",
+        type=Path,
+        default=Path("data/manifests/final-results-v1.json"),
+    )
+    visuals.add_argument(
+        "--output",
+        type=Path,
+        default=Path("reports/generated/portfolio-visuals"),
+    )
     return parser
 
 
@@ -691,6 +707,10 @@ def main(argv: list[str] | None = None) -> int:
             args.final_model_manifest,
             verify_artifacts=args.verify_artifacts,
         )
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "generate-portfolio-visuals":
+        summary = write_portfolio_visuals(args.final_results, args.output)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     if args.horizon == "both":
