@@ -12,6 +12,18 @@ Data & ML Engineering · Analytics Engineering · Applied AI
 
 ---
 
+## Explore by role
+
+The same portfolio supports several role paths. Start with the projects most relevant to the work you are hiring for.
+
+| Role path | Start here |
+|---|---|
+| **Data Engineering / Analytics Engineering** | [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
+| **Data Analyst / BI Analyst** | [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
+| **Applied AI / ML** | [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
+
+---
+
 ## Selected work
 
 These projects show the range of my work: applied AI, cloud analytics, governed data platforms, and decision-focused dashboards. Click any image for the project source or case study.
@@ -19,18 +31,18 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 <table>
   <tr>
     <td width="50%">
-      <a href="https://github.com/MRSandyra/NusaLens">
-        <img src="https://raw.githubusercontent.com/MRSandyra/NusaLens/main/reports/figures/11_ui_sql.png" alt="NusaLens answering an Indonesian public-data question and charting the result" />
-      </a>
-      <br />
-      <sub><b>NusaLens</b>: an Indonesian-language assistant that shows its sources and generated SQL.</sub>
-    </td>
-    <td width="50%">
       <a href="https://github.com/MRSandyra/fulfilliq">
         <img src="https://raw.githubusercontent.com/MRSandyra/fulfilliq/main/docs/assets/dashboard-overview.png" alt="FulfillIQ delivery performance dashboard with order, eligibility, and late-delivery metrics" />
       </a>
       <br />
       <sub><b>FulfillIQ</b>: a delivery dashboard whose local and AWS results reconcile exactly.</sub>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/MRSandyra/fraud-transaction-risk-pipeline">
+        <img src="https://raw.githubusercontent.com/MRSandyra/fraud-transaction-risk-pipeline/main/docs/dashboard.png" alt="Fraud monitoring dashboard with fraud rate, alert, and event-volume views" />
+      </a>
+      <br />
+      <sub><b>Fraud monitoring pipeline</b>: streaming and batch data paths feeding an investigation dashboard.</sub>
     </td>
   </tr>
   <tr>
@@ -42,26 +54,16 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
       <sub><b>Income inequality analysis</b>: reproducible Lorenz curves with clear comparison limits.</sub>
     </td>
     <td width="50%">
-      <a href="https://github.com/MRSandyra/fraud-transaction-risk-pipeline">
-        <img src="https://raw.githubusercontent.com/MRSandyra/fraud-transaction-risk-pipeline/main/docs/dashboard.png" alt="Fraud monitoring dashboard with fraud rate, alert, and event-volume views" />
+      <a href="https://github.com/MRSandyra/NusaLens">
+        <img src="https://raw.githubusercontent.com/MRSandyra/NusaLens/main/reports/figures/11_ui_sql.png" alt="NusaLens answering an Indonesian public-data question and charting the result" />
       </a>
       <br />
-      <sub><b>Fraud monitoring pipeline</b>: streaming and batch data paths feeding an investigation dashboard.</sub>
+      <sub><b>NusaLens</b>: an Indonesian-language assistant that shows its sources and generated SQL.</sub>
     </td>
   </tr>
 </table>
 
-### NusaLens: AI assistant for Indonesian public data
-
-- **Problem:** Public-policy questions often require both structured indicators and supporting documents, while a language model alone can produce plausible but unsupported answers.
-- **Built:** A local assistant that routes Indonesian questions to SQL, document search, or both; every answer can expose its citations, SQL, and confidence.
-- **Evidence:** Search quality improved from **0.390 to 0.630 nDCG@10**, SQL execution passed **35/35** cases, and the router passed **119/120**. The answer-writing layer remains below its release target (**68.6% vs 80% fact coverage**), so the project is presented as evaluated research rather than a production-ready policy tool. A lightweight offline smoke check reviews the stored evidence and failure states without Docker, Ollama, models, or datasets, while preserving the `NOT_MET` production gate.
-
-[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/11_ui_sql.png) · [Offline review](https://github.com/MRSandyra/NusaLens#lightweight-offline-review)
-
-**Stack:** Python · PostgreSQL · pgvector · Ollama · FastAPI · Streamlit · Docker
-
----
+### Data Engineering & Analytics Engineering
 
 ### FulfillIQ: cloud delivery performance dashboard
 
@@ -87,6 +89,20 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 ---
 
+### Applied AI & ML
+
+#### NusaLens: AI assistant for Indonesian public data
+
+- **Problem:** Public-policy questions often require both structured indicators and supporting documents, while a language model alone can produce plausible but unsupported answers.
+- **Built:** A local assistant that routes Indonesian questions to SQL, document search, or both; every answer can expose its citations, SQL, and confidence.
+- **Evidence:** Search quality improved from **0.390 to 0.630 nDCG@10**, SQL execution passed **35/35** cases, and the router passed **119/120**. The answer-writing layer remains below its release target (**68.6% vs 80% fact coverage**), so the project is presented as evaluated research rather than a production-ready policy tool. A lightweight offline smoke check reviews the stored evidence and failure states without Docker, Ollama, models, or datasets, while preserving the `NOT_MET` production gate.
+
+[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/11_ui_sql.png) · [Offline review](https://github.com/MRSandyra/NusaLens#lightweight-offline-review)
+
+**Stack:** Python · PostgreSQL · pgvector · Ollama · FastAPI · Streamlit · Docker
+
+---
+
 ### Anime Recommender: explainable content-based discovery
 
 - **Problem:** Genre filters alone do not capture the story, themes, and tone that make one title feel similar to another.
@@ -103,23 +119,6 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 Each entry leads to the implementation and its reproducible evidence. **Preview** opens a screenshot; **Local app** means the interface is reproducible from source but is not publicly deployed.
 
-### Machine learning & applied AI
-
-| Project | What it demonstrates | Explore |
-|---|---|---|
-| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/final_holdout_auc.svg) |
-| [Chest X-ray Analysis Research Prototype](./lung-diagnosis) | Laravel/Flask prototype that returns scores for 11 labels from an X-ray and 13 symptom inputs; the reported **0.7586 validation AUC** is internal evidence, not an independent or clinical evaluation. | [Case study / local app](./lung-diagnosis) |
-| [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) · [Preview](./Sentiment%20Analysis%20Tokopedia/docs/assets/benchmark-overview.svg) |
-| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, failure, and coverage reporting, plus a browser-only dashboard that keeps imported reports local. | [Case study](./IndoStock%20Analyzer) · [Local dashboard](./IndoStock%20Analyzer/dashboard/index.html) |
-
-### Analytics & decision support
-
-| Project | What it demonstrates | Explore |
-|---|---|---|
-| [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) | Reproducible Lorenz curves and grouped Gini analysis from a committed **1,600-row sample**, with survey-comparability limits made explicit. | [Case study](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [Preview](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients/report/assets/lorenz_idn_2019.png) |
-| [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) | Reconciles synthetic **271,888 flight legs**, **40,552 hotel stays**, and **1,340 users** into **135,944 round trips** for route- and cabin-controlled agency comparisons plus company and hotel analysis. | [Case study](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) |
-| [Cybersecurity Anomaly Detection](./Cybersecurity%20Anomali%20Detection) | Security-hardened log triage for 11 suspicious request patterns, with isolated uploads, safe password resets, and a `public/`-only web root. | [Source / local app](./Cybersecurity%20Anomali%20Detection) |
-
 ### Data engineering
 
 | Project | What it demonstrates | Explore |
@@ -127,6 +126,24 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 | [Fraud & Transaction Risk Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) | Contract-checked Kafka/Spark and Airflow/dbt paths feeding an investigation dashboard; analysis separates a rate spike from its true volume cause. | [Source](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) · [Preview](https://github.com/MRSandyra/fraud-transaction-risk-pipeline/blob/main/docs/dashboard.png) |
 | [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) | Hourly OpenAQ/BMKG pipeline whose quality checks found **25 of 27 nearby stations stale**, turning data quality into a maintenance priority. | [Case study / local app](./jakarta-air-quality-pipeline) |
 | [Wikipedia Edit Stream Analytics](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) | Explainable moderation queue using six transparent signals, a 0–100 score, and 60-second dashboard refreshes. | [Source / local app](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) |
+
+### Analytics & decision support
+
+| Project | What it demonstrates | Explore |
+|---|---|---|
+| [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) | Reconciles synthetic **271,888 flight legs**, **40,552 hotel stays**, and **1,340 users** into **135,944 round trips** for route- and cabin-controlled agency comparisons plus company and hotel analysis. | [Case study](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) |
+| [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) | Reproducible Lorenz curves and grouped Gini analysis from a committed **1,600-row sample**, with survey-comparability limits made explicit. | [Case study](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [Preview](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients/report/assets/lorenz_idn_2019.png) |
+| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, failure, and coverage reporting, plus a browser-only dashboard that keeps imported reports local. | [Case study](./IndoStock%20Analyzer) · [Local dashboard](./IndoStock%20Analyzer/dashboard/index.html) |
+| [Cybersecurity Anomaly Detection](./Cybersecurity%20Anomali%20Detection) | Security-hardened log triage for 11 suspicious request patterns, with isolated uploads, safe password resets, and a `public/`-only web root. | [Source / local app](./Cybersecurity%20Anomali%20Detection) |
+
+### Machine learning & applied AI
+
+| Project | What it demonstrates | Explore |
+|---|---|---|
+| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/final_holdout_auc.svg) |
+| [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) · [Preview](./Sentiment%20Analysis%20Tokopedia/docs/assets/benchmark-overview.svg) |
+| [Chest X-ray Analysis Research Prototype](./lung-diagnosis) | Laravel/Flask prototype that returns scores for 11 labels from an X-ray and 13 symptom inputs; the reported **0.7586 validation AUC** is internal evidence, not an independent or clinical evaluation. | [Case study / local app](./lung-diagnosis) |
+| [NusaLens](https://github.com/MRSandyra/NusaLens) | Indonesian-language assistant combining SQL and document retrieval, with a clearly documented answer-quality gate that remains unmet. | [Case study](https://github.com/MRSandyra/NusaLens) |
 
 ---
 
