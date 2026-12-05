@@ -14,13 +14,13 @@ Data & ML Engineering · Analytics Engineering · Applied AI
 
 ## Explore by role
 
-The same portfolio supports several role paths. Start with the projects most relevant to the work you are hiring for.
+The same portfolio supports several role paths. This overview summarizes the work and its evidence; project pages contain the methods, implementation details, and limitations.
 
-| Role path | Start here |
-|---|---|
-| **Data Engineering / Analytics Engineering** | [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
-| **Data Analyst / BI Analyst** | [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
-| **Applied AI / ML** | [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
+| Role path | What I built | Evidence and starting projects |
+|---|---|---|
+| **Data Engineering / Analytics Engineering** | Replay-safe data pipelines, governed transformations, data-quality checks, and analytical dashboards. | FulfillIQ reconciled local and AWS results across **98,665 orders**; PanganWatch migration matched **164,750 price** and **269,496 weather** records. [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
+| **Data Analyst / BI Analyst** | Auditable multi-source analysis, controlled comparisons, and reports that state assumptions and data limits. | Corporate travel data reconciles to **135,944 round trips** (synthetic dataset); the inequality report is reproducible from a documented **1,600-row sample**. [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
+| **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and time-aware ML projects with explicit evaluation. | NusaLens retrieval nDCG@10 improved **0.390 → 0.630**, while answer fact coverage remains **68.6% vs. the 80% target**; LoL prediction reached **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
 
 ---
 
