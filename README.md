@@ -93,7 +93,7 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 - **Built:** A FastAPI and Streamlit experience where viewers choose up to three familiar titles, search a catalog of **more than 27,000 anime**, and receive visual suggestions with plain-language reasons based on shared genres, themes, or story signals. A popularity-based fallback handles cases without a close content match.
 - **Evidence:** A fresh clone can build and run a deterministic 12-title demo, while tests cover invalid, duplicate, unknown, empty, ranking, and fallback states. The recommender remains content-based: it stores no accounts, watch history, or personal ratings, and full-catalog quality depends on available descriptions and tags.
 
-[Source](https://github.com/MRSandyra/anime-recommender) · [UI preview](./anime-recommender/docs/screenshots/anime-recommender.png) · [Development guide](./anime-recommender/docs/DEVELOPMENT.md)
+[Source](https://github.com/MRSandyra/anime-recommender) · [UI preview](https://github.com/MRSandyra//anime-recommender/docs/screenshots/anime-recommender.png) · [Development guide](https://github.com/MRSandyra/anime-recommender/docs/DEVELOPMENT.md)
 
 **Stack:** Python · TF-IDF · Qdrant · scikit-learn · FastAPI · Streamlit
 
