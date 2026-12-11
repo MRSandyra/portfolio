@@ -31,7 +31,7 @@ const DEMO_REPORT = {
     ASII: demoStock("Astra International", 3.21, "mixed exploratory range", 0.8, 4, 3.5, 2.73, { pe_ratio: 9.8, pb_ratio: 1.4, roe: 0.132, debt_to_equity: 0.76, earnings_growth: 0.038 }, { ma_trend: "NEUTRAL", rsi: 52.1, macd_signal: "BEARISH", price_position: 0.55, price_change_1d: 0.003 }),
     UNVR: demoStock("Unilever Indonesia", 2.48, "negative exploratory range", 0.8, 3, 2.2, 2.95, { pe_ratio: 29.6, pb_ratio: 6.8, roe: 0.31, debt_to_equity: 1.84, earnings_growth: -0.082 }, { ma_trend: "BEARISH", rsi: 37.6, macd_signal: "NEUTRAL", price_position: 0.26, price_change_1d: -0.014 })
   },
-  ticker_universe: { coverage_level: "curated_subset", warnings: ["Demo data is synthetic and exists only to demonstrate the dashboard."] }
+  ticker_universe: { market: "IDX", as_of: "2026-11-22", coverage: "curated_subset", active_symbol_count: 43, warnings: ["Demo data is synthetic and exists only to demonstrate the dashboard."] }
 };
 
 function demoStock(company, score, label, coverage, articles, fundamental, technical, fundamentalData, technicalData) {
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function cacheDom() {
-  ["report-status","report-title","report-subtitle","data-badge","report-file","ticker-search","sort-stocks","ticker-rows","empty-state","reset-filters","result-summary","selected-ticker","selected-company","selected-score","selected-label","selected-coverage","article-count","component-tabs","component-detail","detail-loading","source-count","source-list","failure-count","failure-list","weight-sentiment","weight-fundamental","weight-technical","toast"].forEach(id => { dom[toCamel(id)] = document.getElementById(id); });
+  ["report-status","report-title","report-subtitle","data-badge","universe-badge","report-file","ticker-search","sort-stocks","ticker-rows","empty-state","reset-filters","result-summary","selected-ticker","selected-company","selected-score","selected-label","selected-coverage","article-count","component-tabs","component-detail","detail-loading","source-count","source-list","failure-count","failure-list","weight-sentiment","weight-fundamental","weight-technical","toast"].forEach(id => { dom[toCamel(id)] = document.getElementById(id); });
   dom.filterOptions = [...document.querySelectorAll(".filter-option")];
   dom.counts = { all: document.getElementById("count-all"), full: document.getElementById("count-full"), partial: document.getElementById("count-partial"), attention: document.getElementById("count-attention") };
   dom.detailContent = document.querySelector(".detail-content");
@@ -147,8 +147,12 @@ function renderReportBand() {
   const date = formatDate(report.generated_at);
   dom.reportStatus.classList.remove("is-error","is-loading");
   dom.reportTitle.textContent = state.isDemo ? "Laporan demo aktif" : "Laporan analisis aktif";
-  dom.reportSubtitle.textContent = `${stocks.length} ticker · ${failures.length} kegagalan tercatat · diperbarui ${date}`;
+  const universe = universeSummary();
+  dom.reportSubtitle.textContent = `${stocks.length} ticker di laporan · ${universe.count == null ? "snapshot semesta tidak dicantumkan" : `${universe.count} simbol aktif di snapshot`} · ${failures.length} kegagalan · diperbarui ${date}`;
   dom.dataBadge.textContent = state.isDemo ? "Data sintetis" : "Laporan lokal";
+  dom.universeBadge.textContent = universe.count == null
+    ? "Snapshot semesta · tidak dicantumkan"
+    : `Snapshot semesta · ${universe.count} simbol aktif · ${universe.coverage === "complete" ? "cakupan lengkap" : "subset kurasi"}`;
 }
 
 function setReportBand(kind, title, subtitle) {
@@ -222,7 +226,9 @@ function renderTickerBand(ticker) {
   const total = Object.keys(state.report.stocks || {}).length;
   const failures = Array.isArray(state.report.failures) ? state.report.failures.length : 0;
   dom.reportTitle.textContent = `${ticker} menuju jalur bukti`;
-  dom.reportSubtitle.textContent = `${state.isDemo ? "Laporan demo" : "Laporan lokal"} · ${total} ticker · ${failures} kegagalan tercatat · cakupan ${formatPercent(coverageOf(stock))}`;
+  const universe = universeSummary();
+  const snapshot = universe.count == null ? "snapshot tidak dicantumkan" : `${universe.count} simbol di snapshot`;
+  dom.reportSubtitle.textContent = `${state.isDemo ? "Laporan demo" : "Laporan lokal"} · ${total} ticker di laporan · ${snapshot} · ${failures} kegagalan · cakupan ${formatPercent(coverageOf(stock))}`;
 }
 
 function renderDetail() {
@@ -359,6 +365,11 @@ function setFilter(filter) { state.filter = filter; updateFilterButtons(); rende
 function updateFilterButtons() { dom.filterOptions.forEach(button => { const active = button.dataset.filter === state.filter; button.classList.toggle("is-active", active); button.setAttribute("aria-pressed", active ? "true" : "false"); }); }
 function setLoading(loading) { dom.detailLoading.hidden = !loading; dom.detailLoading.setAttribute("aria-hidden", loading ? "false" : "true"); }
 function stockEntries() { return Object.entries(state.report.stocks || {}); }
+function universeSummary() {
+  const universe = state.report.ticker_universe || {};
+  const count = Number.isInteger(universe.active_symbol_count) && universe.active_symbol_count >= 0 ? universe.active_symbol_count : null;
+  return { count, coverage: universe.coverage || universe.coverage_level || null };
+}
 function attentionTickers() { return new Set((state.report.failures || []).map(item => item.ticker).filter(Boolean)); }
 function scoreOf(stock) { return numberOrNull(stock?.exploratory_indicator?.score); }
 function coverageOf(stock) { return Math.max(0, Math.min(1, Number(stock?.exploratory_indicator?.coverage) || 0)); }
