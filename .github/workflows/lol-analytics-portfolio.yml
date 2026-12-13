@@ -1,0 +1,64 @@
+name: portfolio
+
+on:
+  push:
+    paths:
+      - "League of Legends Challenger Rank Analytics/**"
+      - ".github/workflows/lol-analytics-portfolio.yml"
+  pull_request:
+    paths:
+      - "League of Legends Challenger Rank Analytics/**"
+      - ".github/workflows/lol-analytics-portfolio.yml"
+  workflow_dispatch:
+
+jobs:
+  windows-budgeted-review:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: League of Legends Challenger Rank Analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install the frozen dependency set
+        run: uv sync --locked --extra dev
+      - name: Verify dependency lock
+        run: uv lock --check --offline
+      - name: Run the public demo under the native 12 GB budget
+        run: ./scripts/run_portfolio_demo.ps1 -OutputDirectory artifacts/portfolio-demo/ci-demo
+      - name: Run synthetic regression with guarded I/O and native memory limits
+        run: ./scripts/run_portfolio_demo.ps1 -Mode Tests -OutputDirectory artifacts/portfolio-demo/ci-tests
+      - name: Check committed portfolio visuals against frozen evidence
+        run: ./scripts/run_portfolio_demo.ps1 -Mode ReviewCheck -OutputDirectory artifacts/portfolio-demo/ci-visuals
+      - name: Verify portfolio acceptance and frozen public evidence
+        run: ./scripts/run_portfolio_demo.ps1 -Mode Verify -OutputDirectory artifacts/portfolio-demo/ci-evidence
+      - name: Audit frozen v1 final manifests without real artifacts
+        run: ./scripts/run_portfolio_demo.ps1 -Mode FinalAudit -OutputDirectory artifacts/portfolio-demo/ci-final-audit
+      - name: Execute the synthetic case-study notebook
+        run: ./scripts/run_portfolio_demo.ps1 -Mode Notebook -OutputDirectory artifacts/portfolio-demo/ci-notebook
+      - name: Check protocol and native limit regressions
+        run: |
+          ./tests/test_training_v2_protocol.ps1
+          ./tests/test_training_v2_memory.ps1
+          ./tests/test_training_v3_native.ps1
+      - name: Upload demo and resource evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-demo-windows
+          path: League of Legends Challenger Rank Analytics/artifacts/portfolio-demo/
+
+  linux-offline-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: League of Legends Challenger Rank Analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run the demo with the Linux address-space limit
+        run: uv run --locked python scripts/portfolio_demo.py --output artifacts/portfolio-demo/linux-ci
+      - name: Verify deterministic publication artifacts
+        run: uv run --locked python scripts/portfolio_demo.py --check-review

@@ -1,0 +1,49 @@
+{
+  "python_passed": 301,
+  "python_failed": 0,
+  "python_skipped": 0,
+  "native_passed": 74,
+  "native_failed": 0,
+  "distinct_checks_passed": 375,
+  "public_checkout_python_passed": 301,
+  "guarded_io_violations": 0,
+  "python_reports": [
+    {
+      "path": "artifacts/training-v3/portfolio-tests-15b7159ad26d454ca32e578dd1a9060c/tests.json",
+      "sha256": "db03ec660b4df67eace0521aac572298765ee1eca8c8e9a930024c180a6fe463"
+    },
+    {
+      "path": "artifacts/portfolio-clean-room/project/artifacts/training-v3/portfolio-tests-5205313162204d7bb5916bddbdc03bb8/tests.json",
+      "sha256": "dc6ebda117d7344dfa0a57c8e3b0ce921de29041cea4e201fbc26d38e5cf0e68"
+    }
+  ],
+  "native_reports": {
+    "protocol": {
+      "path": "artifacts/training-v2/protocol-tests-8d81216d6dce4940bf3d2e33437b3b6d/protocol-tests.json",
+      "sha256": "8564dd7f5c47710f9da29f22fd06c17ed0f1af0a3575888ea90f44fcf3de77eb"
+    },
+    "memory": {
+      "path": "artifacts/training-v2/memory-tests-631f49f63982422fa8fb2a32c423167a/memory-tests.json",
+      "sha256": "262a423d63d4890a8726313df9acf864c160b1120b853f657b9ba3eff286de61"
+    },
+    "v3_guard": {
+      "path": "artifacts/training-v3/native-tests-4995003932c44995b0d03a21341db185/native-tests.json",
+      "sha256": "3f2cf1894cb710387516e73eaca4e9185c2213cc22b5f6a2a112c9c5f327301f"
+    }
+  },
+  "dependency_lock": "uv 0.13.7 lock --check --offline passed; 134 packages",
+  "hosted_ci_executed": false,
+  "linux_runtime_executed_locally": false,
+  "public_documentation_verification": {
+    "status": "passed",
+    "file_bindings": 243,
+    "local_links": 92
+  },
+  "full_local_checksum_verification": {
+    "status": "passed",
+    "file_bindings": 281,
+    "raw_rows_decoded": false
+  },
+  "modified_readme_rejected": true,
+  "git_diff_check": "passed"
+}

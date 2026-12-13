@@ -1,0 +1,48 @@
+# Deterministic new text files; preserve release-time bytes for frozen evidence.
+* text=auto eol=lf
+
+# These historical files were frozen with CRLF.
+"LoL Analytics.ipynb" text eol=crlf
+"data/contracts/model-input-v1.json" text eol=crlf
+"data/manifests/americas-2000.json" text eol=crlf
+"data/manifests/americas-300.json" text eol=crlf
+"data/manifests/americas-test-105.json" text eol=crlf
+"data/manifests/asia-train-105.json" text eol=crlf
+"data/manifests/calibration-v1.json" text eol=crlf
+"data/manifests/cohort-policy-v1.json" text eol=crlf
+"data/manifests/europe-future-500.json" text eol=crlf
+"data/manifests/europe-test-300.json" text eol=crlf
+"data/manifests/final-models-2000.json" text eol=crlf
+"data/manifests/final-results-v1.json" text eol=crlf
+"data/manifests/future-holdout-release-started-v1.json" text eol=crlf
+"data/manifests/future-holdout-release-v1.json" text eol=crlf
+"data/manifests/high-diamond-10m.json" text eol=crlf
+"data/manifests/inference-bundles-v1.json" text eol=crlf
+"data/manifests/release-readiness-v1.json" text eol=crlf
+"data/manifests/v2/audit-verification.json" text eol=crlf
+"data/manifests/v2/enrollments/historical-asia-v1.sha256" text eol=crlf
+"data/manifests/v2/enrollments/historical-asia-v2.sha256" text eol=crlf
+"data/manifests/v2/stage-3-4-status.json" text eol=crlf
+"data/manifests/v2/stage-5-6-status.json" text eol=crlf
+"data/manifests/v2/stage-5-6-verification.json" text eol=crlf
+"data/manifests/v2/stage-7-8-status.json" text eol=crlf
+"data/manifests/v2/stage-8-network-status.json" text eol=crlf
+"data/manifests/v3/experiment-protocol.sha256" text eol=crlf
+"reports/generated/portfolio-visuals/final_holdout_auc.svg" text eol=crlf
+"reports/generated/portfolio-visuals/final_holdout_paired_horizons.svg" text eol=crlf
+"reports/generated/portfolio-visuals/final_holdout_probability_quality.svg" text eol=crlf
+
+# Mixed endings are intentional historical bytes bound by SHA-256.
+# Store them verbatim; do not normalize or reformat frozen experiments.
+"data/manifests/v2/baseline-inventory.json" -text whitespace=cr-at-eol
+"data/manifests/v2/protocol-freeze.json" -text whitespace=cr-at-eol
+"data/manifests/v2/source-inventory.json" -text whitespace=cr-at-eol
+"scripts/finalize_training_v2_stage10.py" -text whitespace=cr-at-eol
+"scripts/finalize_training_v2_stage9.py" -text whitespace=cr-at-eol
+"scripts/run_training_v2_stage10.ps1" -text whitespace=cr-at-eol
+"scripts/run_training_v2_stage9.ps1" -text whitespace=cr-at-eol
+"scripts/stage10_training_v2_worker.ps1" -text whitespace=cr-at-eol
+"scripts/stage9_training_v2_worker.ps1" -text whitespace=cr-at-eol
+"src/lol_analytics/training_v2/stage10.py" -text whitespace=cr-at-eol
+"tests/test_training_v2_stage10.py" -text whitespace=cr-at-eol
+"tests/test_training_v2_stage9.py" -text whitespace=cr-at-eol

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 495" width="1120" height="495" role="img" aria-labelledby="title description">
+<title id="title">Paired v3 AUC gain from additional Americas data</title>
+<desc id="description">The preregistered 10-minute AUC difference is +0.003336, with 95% interval +0.000615 to +0.006002. The secondary 20-minute difference is +0.004162. Both intervals are above zero.</desc>
+<rect width="1120" height="495" fill="#ffffff"/>
+<text x="36.00" y="42.00" font-family="Arial, sans-serif" font-size="27" fill="#172b3a" font-weight="700" text-anchor="start">Does adding 1,229 games help?</text>
+<text x="36.00" y="71.00" font-family="Arial, sans-serif" font-size="15" fill="#536875" font-weight="400" text-anchor="start">V3 augmented minus retrained baseline / identical future-Europe evaluation cases</text>
+<line x1="270.00" y1="110.00" x2="270.00" y2="347.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="270.00" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">-0.002</text>
+<line x1="377.27" y1="110.00" x2="377.27" y2="347.00" stroke="#172b3a" stroke-width="2"/>
+<text x="377.27" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">+0.000</text>
+<line x1="484.55" y1="110.00" x2="484.55" y2="347.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="484.55" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">+0.002</text>
+<line x1="591.82" y1="110.00" x2="591.82" y2="347.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="591.82" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">+0.004</text>
+<line x1="699.09" y1="110.00" x2="699.09" y2="347.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="699.09" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">+0.006</text>
+<line x1="806.36" y1="110.00" x2="806.36" y2="347.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="806.36" y="374.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="middle">+0.008</text>
+<text x="36.00" y="169.00" font-family="Arial, sans-serif" font-size="20" fill="#172b3a" font-weight="700" text-anchor="start">10 minutes</text>
+<text x="36.00" y="192.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">Primary</text>
+<text x="36.00" y="212.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">same test n=765</text>
+<line x1="410.24" y1="177.00" x2="699.18" y2="177.00" stroke="#147d64" stroke-width="6"/>
+<line x1="410.24" y1="167.00" x2="410.24" y2="187.00" stroke="#147d64" stroke-width="2"/>
+<line x1="699.18" y1="167.00" x2="699.18" y2="187.00" stroke="#147d64" stroke-width="2"/>
+<circle cx="556.19" cy="177" r="7" fill="#147d64"/>
+<text x="895.00" y="170.00" font-family="Arial, sans-serif" font-size="20" fill="#147d64" font-weight="700" text-anchor="start">+0.003336</text>
+<text x="895.00" y="193.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">[+0.000615,</text>
+<text x="895.00" y="212.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start"> +0.006002]</text>
+<text x="36.00" y="299.00" font-family="Arial, sans-serif" font-size="20" fill="#172b3a" font-weight="700" text-anchor="start">20 minutes</text>
+<text x="36.00" y="322.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">Secondary</text>
+<text x="36.00" y="342.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">same test n=630</text>
+<line x1="420.46" y1="307.00" x2="791.92" y2="307.00" stroke="#147d64" stroke-width="6"/>
+<line x1="420.46" y1="297.00" x2="420.46" y2="317.00" stroke="#147d64" stroke-width="2"/>
+<line x1="791.92" y1="297.00" x2="791.92" y2="317.00" stroke="#147d64" stroke-width="2"/>
+<circle cx="600.53" cy="307" r="7" fill="#147d64"/>
+<text x="895.00" y="300.00" font-family="Arial, sans-serif" font-size="20" fill="#147d64" font-weight="700" text-anchor="start">+0.004162</text>
+<text x="895.00" y="323.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">[+0.000805,</text>
+<text x="895.00" y="342.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start"> +0.007731]</text>
+<text x="560.00" y="410.00" font-family="Arial, sans-serif" font-size="14" fill="#536875" font-weight="400" text-anchor="middle">Paired ROC-AUC difference / right of zero favors added data</text>
+<text x="36.00" y="452.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">2,000 paired stratified bootstrap iterations. Small conditional gain; accuracy improvement is not established.</text>
+<text x="36.00" y="474.00" font-family="Arial, sans-serif" font-size="13" fill="#536875" font-weight="400" text-anchor="start">Intervals omit refit uncertainty and player-cluster dependence.</text>
+</svg>

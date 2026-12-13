@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Portable portfolio presentation of frozen results; no raw match data or models required",
+  "sources": {
+    "v1": {
+      "path": "data/manifests/final-results-v1.json",
+      "sha256": "ca79208b7c51dccc7d9476d04551f093ed38ab18e94c3865698468258ac66048"
+    },
+    "v3": {
+      "path": "data/manifests/v3/final-results-v3.json",
+      "sha256": "5311b877c8238496e2ed4d197c2a650d55a3e59ae80ebea64c0cf2d51af7a2fa"
+    }
+  }
+}

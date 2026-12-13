@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "git_checkout_with_autocrlf_true": true,
+  "preserved_repository_files": 213,
+  "frozen_code_files": 71,
+  "public_files_exported": 233,
+  "real_raw_or_models_present": false
+}

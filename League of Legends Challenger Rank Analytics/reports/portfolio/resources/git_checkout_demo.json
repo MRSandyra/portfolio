@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "portfolio_demo",
+  "status": "completed",
+  "root_exit_code": 0,
+  "duration_seconds": 7.0422774,
+  "total_budget_bytes": 12000000000,
+  "worker_job_limit_bytes": 10999996416,
+  "supervisor_reserve_bytes": 1000000000,
+  "native_job_limit_verified": true,
+  "assigned_before_resume": true,
+  "active_worker_processes_at_end": 0,
+  "peak_total_private_bytes_sampled": 406454272,
+  "peak_total_working_set_bytes_sampled": 506662912,
+  "kernel_peak_job_memory_bytes": 315334656
+}
