@@ -20,13 +20,13 @@ The same portfolio supports several role paths. This overview summarizes the wor
 |---|---|---|
 | **Data Engineering / Analytics Engineering** | Replay-safe data pipelines, governed transformations, data-quality checks, and analytical dashboards. | FulfillIQ reconciled local and AWS results across **98,665 orders**; PanganWatch migration matched **164,750 price** and **269,496 weather** records. [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
 | **Data Analyst / BI Analyst** | Auditable multi-source analysis, controlled comparisons, and reports that state assumptions and data limits. | Corporate travel data reconciles to **135,944 round trips** (synthetic dataset); the inequality report is reproducible from a documented **1,600-row sample**. [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
-| **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and time-aware ML projects with explicit evaluation. | NusaLens source-backed fact coverage reached **97.1% and 100% on AI-created simulated question sets**, with human user validation pending; LoL prediction reached **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
+| **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and controlled, time-aware ML experiments. | NusaLens source-backed fact coverage reached **97.1% and 100% on AI-created simulated question sets**, with human user validation pending; LoL v3 reached **0.803 ROC-AUC at 10 minutes** and **0.878 at 20 minutes**, with small paired gains on a shared future-Europe cohort. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
 
 ---
 
 ## Selected work
 
-These projects show the range of my work: applied AI, cloud analytics, governed data platforms, and decision-focused dashboards. Click any image for the project source or case study.
+These projects show the range of my work: applied AI, controlled ML experiments, cloud analytics, governed data platforms, and decision-focused dashboards. Click any image for the project source or case study.
 
 <table>
   <tr>
@@ -91,6 +91,19 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 ### Applied AI & ML
 
+#### League of Legends Analytics: controlled data-augmentation experiment
+
+- **Problem:** More training matches may improve win prediction, but comparisons across different test cohorts cannot isolate the effect of the added data.
+- **Built:** Cutoff-aware features at 10 and 20 minutes, chronological validation, and a v3 experiment comparing the original **2,000 Americas matches** with the same data plus **1,229 verified additions**, using the same pipeline and shared future-Europe evaluation cases.
+- **Evidence:** ROC-AUC moved **0.799308 → 0.802644** at 10 minutes and **0.873998 → 0.878161** at 20 minutes. The primary paired 10-minute gain is **+0.003336**, with a **95% interval of [+0.000615, +0.006002]**. The gain is conditional on the fitted models and tested cohort; accuracy improvement is not established. Historical v1 and v3 scores use different holdouts.
+- **Reproducible review:** A one-command **12-match synthetic demo** exercises the pipeline without API credentials or real match downloads. An offline page presents frozen real results without retraining models or rescoring real holdouts. Initial dependency installation may require network access.
+
+[Source & case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Paired evaluation](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/training-v3/upgrade-report.md) · [Offline review page](./League%20of%20Legends%20Challenger%20Rank%20Analytics/docs/portfolio/index.html) · [Run demo](./League%20of%20Legends%20Challenger%20Rank%20Analytics#try-the-demo)
+
+**Stack:** Python · pandas · scikit-learn · PyArrow · joblib · PowerShell · GitHub Actions
+
+---
+
 #### NusaLens: AI assistant for Indonesian public data
 
 - **Problem:** Students, researchers, and policy analysts need to combine public indicators with explanatory documents, check countries and years, and retain sources for their research.
@@ -134,16 +147,16 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 |---|---|---|
 | [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) | Reconciles synthetic **271,888 flight legs**, **40,552 hotel stays**, and **1,340 users** into **135,944 round trips** for route- and cabin-controlled agency comparisons plus company and hotel analysis. | [Case study](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) |
 | [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) | Reproducible Lorenz curves and grouped Gini analysis from a committed **1,600-row sample**, with survey-comparability limits made explicit. | [Case study](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [Preview](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients/report/assets/lorenz_idn_2019.png) |
-| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, failure, and coverage reporting, plus a browser-only dashboard that keeps imported reports local. | [Case study](./IndoStock%20Analyzer) · [Local dashboard](./IndoStock%20Analyzer/dashboard/index.html) |
+| [IndoStock Analyzer](./IndoStock%20Analyzer) | Traceable exploratory indicators with source, freshness, and failure reporting. The browser-only dashboard distinguishes report coverage from the ticker-universe snapshot, keeps imported reports local, and makes the absence of validated trading-strategy evidence explicit. | [Case study](./IndoStock%20Analyzer) · [Local dashboard](./IndoStock%20Analyzer/dashboard/index.html) |
 | [Cybersecurity Anomaly Detection](./Cybersecurity%20Anomali%20Detection) | Security-hardened log triage for 11 suspicious request patterns, with isolated uploads, safe password resets, and a `public/`-only web root. | [Source / local app](./Cybersecurity%20Anomali%20Detection) |
 
 ### Machine learning & applied AI
 
 | Project | What it demonstrates | Explore |
 |---|---|---|
-| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/final_holdout_auc.svg) |
+| [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | V3 controlled data augmentation: **0.803 ROC-AUC at 10 minutes** and **0.878 at 20 minutes**, with small paired gains on a shared future-Europe cohort; includes a synthetic demo and frozen-result review. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Paired-gain preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/v3_paired_auc_gain.svg) · [Run demo](./League%20of%20Legends%20Challenger%20Rank%20Analytics#try-the-demo) |
 | [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) · [Preview](./Sentiment%20Analysis%20Tokopedia/docs/assets/benchmark-overview.svg) |
-| [Chest X-ray Web and Model Integration Prototype](./lung-diagnosis) | Connects Laravel uploads and 13 symptom inputs to a Flask/DenseNet-169 service returning scores for 11 labels. Demonstrates component integration; clinical performance remains unvalidated. | [Case study / local app](./lung-diagnosis) |
+| [Chest X-ray Web and Model Integration Prototype](./lung-diagnosis) | Connects Laravel uploads and 13 symptom inputs to a Flask/DenseNet-169 service returning scores for 11 labels, with private image storage, authenticated access, and token-protected inference. Clinical performance remains unvalidated. | [Case study / local app](./lung-diagnosis) |
 | [NusaLens](https://github.com/MRSandyra/NusaLens) | Local research assistant combining public figures and document context, with source inspection and partial-answer flags; simulated evaluation and local operations passed, with human validation and public hosting checks pending. | [Case study](https://github.com/MRSandyra/NusaLens) |
 
 ---
