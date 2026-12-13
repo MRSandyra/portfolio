@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-12-12T02:14:59.7239114+00:00",
+  "protected_v1_files_rechecked": 81,
+  "frozen_artifacts_rechecked": 8,
+  "protected_files_changed": 0,
+  "baseline_overwrite_and_path_guards": [
+    {
+      "path": "data/raw/audit-must-not-exist.json",
+      "rejected": true
+    },
+    {
+      "path": "../audit-must-not-exist.json",
+      "rejected": true
+    },
+    {
+      "path": "data/manifests/v2/baseline-inventory.json",
+      "rejected": true
+    }
+  ],
+  "script_parse_checks": [
+    {
+      "path": "scripts/audit_training_v2_baseline.ps1",
+      "parse_errors": 0
+    },
+    {
+      "path": "scripts/summarize_training_v2_sources.ps1",
+      "parse_errors": 0
+    }
+  ],
+  "source_count_reconciliation_passed": true,
+  "source_evidence_hash_verified": true,
+  "python_tests_run": false,
+  "reason_python_tests_not_run": "Python interpreter access denied; audit checks performed using native PowerShell",
+  "raw_holdout_accessed": false,
+  "training_performed": false
+}

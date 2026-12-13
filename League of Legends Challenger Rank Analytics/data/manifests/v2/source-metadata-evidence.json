@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "audit_kind": "training_v2_stage_2_metadata_evidence",
+  "captured_at_utc": "2026-12-12T02:10:38.880Z",
+  "collection_method": "Public Hub JSON and Dataset Viewer metadata read through browser; read-only SQL over companion match metadata only",
+  "events_source": {
+    "dataset": "gptilt/lol-ultimate-events-challenger-10m",
+    "revision": "b7f92499d7efd7990e40c992d305e099c12e8374",
+    "last_modified_utc": "2025-05-28T12:57:06.000Z",
+    "hub_url": "https://huggingface.co/api/datasets/gptilt/lol-ultimate-events-challenger-10m",
+    "size_url": "https://datasets-server.huggingface.co/size?dataset=gptilt%2Flol-ultimate-events-challenger-10m",
+    "info_url": "https://datasets-server.huggingface.co/info?dataset=gptilt%2Flol-ultimate-events-challenger-10m&config=events",
+    "event_rows_total": 12346435,
+    "current_parquet_bytes": 2382257853,
+    "arrow_memory_estimate_bytes": 2655068381,
+    "num_columns": 275,
+    "metadata_partial": false,
+    "splits": [
+      {
+        "split": "train_region_americas",
+        "event_rows": 4013072,
+        "parquet_bytes": 775305128,
+        "arrow_memory_estimate_bytes": 863823187,
+        "files": 98
+      },
+      {
+        "split": "test_region_americas",
+        "event_rows": 124395,
+        "parquet_bytes": 24261663,
+        "arrow_memory_estimate_bytes": 26813177,
+        "files": 4
+      },
+      {
+        "split": "train_region_asia",
+        "event_rows": 3879978,
+        "parquet_bytes": 738744197,
+        "arrow_memory_estimate_bytes": 822564965,
+        "files": 95
+      },
+      {
+        "split": "test_region_asia",
+        "event_rows": 272285,
+        "parquet_bytes": 52159299,
+        "arrow_memory_estimate_bytes": 57934417,
+        "files": 7
+      },
+      {
+        "split": "train_region_europe",
+        "event_rows": 2706790,
+        "parquet_bytes": 528631541,
+        "arrow_memory_estimate_bytes": 589965051,
+        "files": 68
+      },
+      {
+        "split": "test_region_europe",
+        "event_rows": 1349915,
+        "parquet_bytes": 263156025,
+        "arrow_memory_estimate_bytes": 293967584,
+        "files": 34
+      }
+    ],
+    "hub_used_storage_bytes": 9343469562,
+    "storage_warning": "Hub usedStorage includes repository storage/history; it is not the current active download size",
+    "schema_check": {
+      "missing_base_columns": [],
+      "missing_stat_columns": [],
+      "checked_base_columns": [
+        "matchId",
+        "timestamp",
+        "type",
+        "winningTeam",
+        "gameStartTimestamp",
+        "gameVersion",
+        "region",
+        "buildingType",
+        "teamId",
+        "killerTeamId",
+        "monsterType"
+      ],
+      "checked_stat_families": [
+        "totalGold",
+        "xp",
+        "minionsKilled",
+        "jungleMinionsKilled",
+        "level"
+      ],
+      "slots_per_family": 10,
+      "selected_types": {
+        "matchId": "large_string",
+        "timestamp": "int32",
+        "type": "large_string",
+        "winningTeam": "int16",
+        "gameStartTimestamp": "int64",
+        "gameVersion": "large_string",
+        "region": "large_string",
+        "buildingType": "large_string",
+        "teamId": "int16",
+        "killerTeamId": "int16",
+        "monsterType": "large_string"
+      },
+      "actual_values_completeness_verified": false
+    }
+  },
+  "companion_metadata": {
+    "dataset": "gptilt/lol-basic-matches-challenger-10k",
+    "revision": "af4114853dee536a25dc731b6e7ec1336db13196",
+    "last_modified_utc": "2025-07-15T19:08:24.000Z",
+    "hub_url": "https://huggingface.co/api/datasets/gptilt/lol-basic-matches-challenger-10k",
+    "size_url": "https://datasets-server.huggingface.co/size?dataset=gptilt%2Flol-basic-matches-challenger-10k",
+    "tree_url": "https://huggingface.co/api/datasets/gptilt/lol-basic-matches-challenger-10k/tree/af4114853dee536a25dc731b6e7ec1336db13196/matches?recursive=false&expand=false",
+    "viewer_url": "https://huggingface.co/datasets/gptilt/lol-basic-matches-challenger-10k/viewer/matches/region_americas",
+    "config": "matches",
+    "schema_columns": 49,
+    "current_config_parquet_bytes": 599122,
+    "metadata_rows": 10002,
+    "query": "SELECT COALESCE(region, 'ALL') AS region, COUNT(*) AS metadata_rows, COUNT(DISTINCT matchId) AS unique_match_ids, MIN(gameStartTimestamp) AS earliest_start_ms, MAX(gameStartTimestamp) AS latest_start_ms, COUNT(*) FILTER (WHERE gameStartTimestamp > 1747341787584) AS after_v1_holdout_latest, STRING_AGG(DISTINCT split_part(gameVersion, '.', 1) || '.' || split_part(gameVersion, '.', 2), ', ') AS patches FROM (SELECT region, matchId, gameStartTimestamp, gameVersion FROM matches_region_americas UNION ALL SELECT region, matchId, gameStartTimestamp, gameVersion FROM matches_region_asia UNION ALL SELECT region, matchId, gameStartTimestamp, gameVersion FROM matches_region_europe) GROUP BY ROLLUP(region) ORDER BY region;",
+    "query_results": [
+      {
+        "region": "ALL",
+        "metadata_rows": 10002,
+        "unique_match_ids": 10002,
+        "earliest_start_ms": 1739799809211,
+        "latest_start_ms": 1747389097588,
+        "after_v1_holdout_latest": 1,
+        "patches": [
+          "15.3",
+          "15.4",
+          "15.5",
+          "15.6",
+          "15.7",
+          "15.8",
+          "15.9",
+          "15.10"
+        ]
+      },
+      {
+        "region": "americas",
+        "metadata_rows": 3334,
+        "unique_match_ids": 3334,
+        "earliest_start_ms": 1743465694202,
+        "latest_start_ms": 1745080267974,
+        "after_v1_holdout_latest": 0,
+        "patches": [
+          "15.6",
+          "15.7",
+          "15.8"
+        ]
+      },
+      {
+        "region": "asia",
+        "metadata_rows": 3334,
+        "unique_match_ids": 3334,
+        "earliest_start_ms": 1740794929343,
+        "latest_start_ms": 1745078262272,
+        "after_v1_holdout_latest": 0,
+        "patches": [
+          "15.4",
+          "15.5",
+          "15.6",
+          "15.7",
+          "15.8"
+        ]
+      },
+      {
+        "region": "europe",
+        "metadata_rows": 3334,
+        "unique_match_ids": 3334,
+        "earliest_start_ms": 1739799809211,
+        "latest_start_ms": 1747389097588,
+        "after_v1_holdout_latest": 1,
+        "patches": [
+          "15.3",
+          "15.4",
+          "15.9",
+          "15.10"
+        ]
+      }
+    ],
+    "queried_columns": [
+      "region",
+      "matchId",
+      "gameStartTimestamp",
+      "gameVersion"
+    ],
+    "outcome_columns_queried": [],
+    "notes": [
+      "COUNT(DISTINCT matchId) was executed on the three configured metadata views; counts are not inferred from event row totals.",
+      "The companion metadata is advertised as join-compatible, but one-to-one coverage in current enriched event files was not verified by reading events.",
+      "Dataset Viewer metadata endpoints track the current served revision; Hub revision was recorded during the same audit, not asserted as a cryptographic binding of the viewer response.",
+      "Three train_region metadata files exist at the pinned Hub revision but are not in the active matches config. Their row counts and date ranges remain unverified."
+    ],
+    "metadata_files": [
+      {
+        "path": "matches/region_americas-00000.parquet",
+        "bytes": 200152,
+        "lfs_sha256": "838bf3d9c18042617a1c642c96cf5c2922edf6b06ea60a4555b2811ea1f087d3",
+        "in_active_config": true
+      },
+      {
+        "path": "matches/region_asia-00000.parquet",
+        "bytes": 200602,
+        "lfs_sha256": "7e6c2484d6a19100e950f600a255d9331a6626ade093c5e2a1ddc55273fae906",
+        "in_active_config": true
+      },
+      {
+        "path": "matches/region_europe-00000.parquet",
+        "bytes": 198368,
+        "lfs_sha256": "4fad6f0e1e8365eba5a2510572b8f19609362ea0954573016ef5a3d49f93a037",
+        "in_active_config": true
+      },
+      {
+        "path": "matches/train_region_americas-00000.parquet",
+        "bytes": 197900,
+        "lfs_sha256": "9934089743d86ea60089270662f8e5bbacfcc777150f3a3db62a1e8d1a296667",
+        "in_active_config": false
+      },
+      {
+        "path": "matches/train_region_asia-00000.parquet",
+        "bytes": 198102,
+        "lfs_sha256": "6369d90635c54bec50d28e3fcb05e295910d427f81dcf127ec6b09e1c9b6403c",
+        "in_active_config": false
+      },
+      {
+        "path": "matches/train_region_europe-00000.parquet",
+        "bytes": 197154,
+        "lfs_sha256": "b67782705d69183e0e5da12d5fcccf9165641b17d20932e14795f02c71f13f58",
+        "in_active_config": false
+      }
+    ],
+    "unconfigured_file_query": {
+      "attempted": true,
+      "scope": "aggregate counts and timestamps on metadata parquet only",
+      "status": "blocked_by_dataset_viewer_configuration",
+      "reason": "Permission Error: file system operations are disabled by configuration",
+      "bypass_attempted": false,
+      "files_downloaded": false
+    }
+  },
+  "alternatives": [
+    {
+      "dataset": "gptilt/lol-ultimate-snapshot-challenger-15min",
+      "revision": "5ee3d277be1e26ce4fb9aa62dc8bbd522c0146a1",
+      "last_modified_utc": "2025-05-27T19:55:40.000Z",
+      "hub_url": "https://huggingface.co/api/datasets/gptilt/lol-ultimate-snapshot-challenger-15min",
+      "assessment": "15-minute snapshot source; not a direct replacement for the existing 10/20-minute feature contract; identity overlap not audited",
+      "training_v2_authorized": false
+    },
+    {
+      "dataset": "gptilt/lol-esports-matches",
+      "revision": "9546829ad1ac1faf3bdb28f20e10fb4374fa67a6",
+      "last_modified_utc": "2026-12-06T10:07:15.000Z",
+      "hub_url": "https://huggingface.co/api/datasets/gptilt/lol-esports-matches",
+      "configs": [
+        "games",
+        "tournaments",
+        "matches"
+      ],
+      "assessment": "Professional competition metadata, different population from Challenger ranked; compatible 10/20-minute state not verified",
+      "training_v2_authorized": false
+    },
+    {
+      "source": "Riot Games API Match-V5",
+      "documentation": [
+        "https://developer.riotgames.com/docs/portal",
+        "https://developer.riotgames.com/apis#match-v5/GET_getTimeline"
+      ],
+      "assessment": "Candidate collection route for fresh ranked matches plus timelines; requires an authorized API key, adapter, and a newly defined cohort/protocol",
+      "api_calls_to_match_data_performed": false,
+      "credentials_searched": false,
+      "training_v2_authorized": false
+    }
+  ],
+  "limitations": [
+    {
+      "kind": "execution_environment",
+      "operation": "Python venv startup",
+      "result": "uv trampoline failed to spawn Python child process: permission denied; base interpreter access denied"
+    },
+    {
+      "kind": "execution_environment",
+      "operation": "PowerShell public HTTPS request",
+      "result": "Socket access denied; browser metadata access succeeded"
+    },
+    {
+      "kind": "execution_environment",
+      "operation": "CIM physical memory query",
+      "result": "CIM resource access unavailable; user-reported RAM remains 31 GB"
+    },
+    {
+      "kind": "source_admission",
+      "result": "No v2 match-ID allowlist or real-data training authorization has been created"
+    }
+  ],
+  "side_effects": {
+    "event_rows_downloaded": false,
+    "raw_v1_holdout_opened": false,
+    "model_training_performed": false,
+    "dependencies_installed": false
+  }
+}

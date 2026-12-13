@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "frozen_rules_pending_real_cohort_enrollment",
+  "frozen_at_utc": "2026-12-12T02:31:49.3795125+00:00",
+  "files": [
+    {
+      "path": "data/manifests/v2/experiment-protocol.json",
+      "sha256": "c8b5d3c824ae4e3c9e6747bd19a89bfe736bc9d3204d6abb6b74e619f053ef0f"
+    },
+    {
+      "path": "data/manifests/v2/source-admission-policy.json",
+      "sha256": "a227c8fe8ee5d7f2d3796703a60930684ccad6e7b3a3fa6eb5ebe7ffd7c0c4da"
+    },
+    {
+      "path": "data/manifests/v2/memory-budget.json",
+      "sha256": "3da1196659f1e0036e1b4e491081df74e3e87387ddf8ab1e2f2a5616a7554e11"
+    },
+    {
+      "path": "data/contracts/model-input-v2.json",
+      "sha256": "2bd921c3672368158f78c208424971eee9f31a9c876ee49827e5fc983d05f1a6"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "data/manifests/v2/baseline-inventory.json",
+      "sha256": "1bfd150098cb5e16c6710afe3b43a8ebe2fd86a8d04f64e1db86196f0a2318f7"
+    },
+    {
+      "path": "data/manifests/v2/source-inventory.json",
+      "sha256": "cfe8905844773f64c42436ccc2f40a5712638849424c863b1377adf2f1396b9c"
+    },
+    {
+      "path": "data/manifests/v2/source-metadata-evidence.json",
+      "sha256": "c4f121c99d65d64b24f3be89f27b06adf4cdd849f17fe6547cdacafb006c30c9"
+    },
+    {
+      "path": "data/manifests/cohort-policy-v1.json",
+      "sha256": "5a2855bde8ad7db2697cb181ea4d8c1bb368d6c1007bea80fc1f2af993471598"
+    },
+    {
+      "path": "data/manifests/final-results-v1.json",
+      "sha256": "ca79208b7c51dccc7d9476d04551f093ed38ab18e94c3865698468258ac66048"
+    },
+    {
+      "path": "data/contracts/model-input-v1.json",
+      "sha256": "3d19206ca31ab18d0a6a9040ed4f739b84cd90142f75f2555c0e39b302cc93db"
+    },
+    {
+      "path": "data/sample/events.jsonl",
+      "sha256": "ac993783006a45dbf3e147c64accb7769393ebe38f9be5a099733a830cd251b5"
+    }
+  ],
+  "actual_cohort_membership_frozen": false,
+  "real_data_training_ready": false,
+  "v1_evidence_unchanged": true,
+  "raw_v1_holdout_accessed": false,
+  "training_performed": false
+}

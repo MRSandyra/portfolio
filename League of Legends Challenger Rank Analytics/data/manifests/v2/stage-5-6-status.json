@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-12T03:46:52.9681136+00:00",
+  "user_facing_date_wib": "2026-12-12",
+  "stage_5": {
+    "status": "implemented_pending_python_verification",
+    "accepted_complete": false,
+    "projected_input_columns": 67,
+    "default_batch_rows": 5000,
+    "max_batch_rows": 10000,
+    "default_part_matches": 256,
+    "max_part_matches": 512,
+    "state_store": "SQLite WAL synchronous FULL; JSON checkpoint is a replaceable export",
+    "active_state_spilled_to_disk": true,
+    "crash_resume_equivalence_verified": false,
+    "actual_pipeline_checkpoint_created": false
+  },
+  "stage_6": {
+    "status": "implemented_pending_python_verification",
+    "accepted_complete": false,
+    "feature_counts": {
+      "early_10m": 14,
+      "mid_20m": 28
+    },
+    "contract_changed": false,
+    "actual_feature_parquet_created": false,
+    "real_match_ids_enrolled": 0,
+    "real_match_count_extracted": 0
+  },
+  "runtime": {
+    "process_execution_policy_attempt": {
+      "requested": "Set-ExecutionPolicy Unrestricted -Scope Process",
+      "setting_succeeded": true,
+      "python_startup_succeeded": false,
+      "permanent_policy_change": false
+    },
+    "original_venv_error": "uv trampoline failed to spawn Python child process: permission denied (os error 5)",
+    "user_supplied_system_python_directory": "C:/Users/User/AppData/Local/Python/bin",
+    "system_python_directory_probe": "access denied",
+    "system_python_executable_probe": "python.exe at supplied directory not recognized as a runnable executable in this environment",
+    "rebuild_status": "blocked_at_preflight_before_any_environment_rename_or_creation",
+    "existing_venv_preserved": true,
+    "dependencies_installed": false,
+    "rebuild_script": "scripts/rebuild_training_v2_venv.ps1",
+    "rebuild_and_rollback_dynamically_verified": false,
+    "native_pipeline_launch": {
+      "worker_status": "worker_exit_nonzero",
+      "native_limit_verified": true,
+      "worker_limit_bytes": 10999996416,
+      "active_worker_processes_at_end": 0,
+      "pipeline_python_executed": false
+    }
+  },
+  "validation": {
+    "native_memory_checks_passed": 43,
+    "native_memory_check_names": [
+      "default-budget_assigned_before_worker_execution",
+      "default-budget_native_limit_installed_and_cleanup",
+      "default_12_GB_budget_uses_11_GB_job_plus_supervisor_reserve",
+      "default_control_thresholds_match_frozen_10_GB_and_11_GB_rules",
+      "thread_limits_applied_to_worker_environment",
+      "fixture_performs_no_training_or_raw_data_access",
+      "hard-limit_assigned_before_worker_execution",
+      "hard-limit_native_limit_installed_and_cleanup",
+      "kernel_rejects_allocation_without_cooperative_worker",
+      "denied_commit_does_not_increase_worker_private_commit",
+      "hard_limit_exercised_near_configured_commit_cap",
+      "shared-child-limit_assigned_before_worker_execution",
+      "shared-child-limit_native_limit_installed_and_cleanup",
+      "descendant_is_in_same_monitored_job",
+      "parent_and_child_share_one_commit_limit",
+      "parent_commit_reduces_child_capacity_and_failed_commit_is_not_retained",
+      "cooperative-stop_assigned_before_worker_execution",
+      "cooperative-stop_native_limit_installed_and_cleanup",
+      "soft_and_critical_control_signals_delivered",
+      "cooperative_fixture_checkpoints_and_stops",
+      "resource_checkpoint_is_not_misrepresented_as_pipeline_resume",
+      "noncooperative-grace_assigned_before_worker_execution",
+      "noncooperative-grace_native_limit_installed_and_cleanup",
+      "noncooperative_worker_terminated_after_grace",
+      "orphan-timeout_assigned_before_worker_execution",
+      "orphan-timeout_native_limit_installed_and_cleanup",
+      "supervisor_waits_for_descendant_after_root_exits",
+      "closing_job_handle_kills_remaining_descendants",
+      "invalid-budget_fails_before_worker_start",
+      "invalid-budget_creates_no_run_directory",
+      "real-data-gate_fails_before_worker_start",
+      "real-data-gate_creates_no_run_directory",
+      "untrusted-worker_fails_before_worker_start",
+      "untrusted-worker_creates_no_run_directory",
+      "existing-output_fails_before_worker_start",
+      "pipeline-untrusted-worker_fails_before_worker_start",
+      "pipeline-untrusted-worker_creates_no_run_directory",
+      "pipeline-resume-outside-v2_fails_before_worker_start",
+      "pipeline-resume-outside-v2_creates_no_run_directory",
+      "pipeline-missing-control_fails_before_worker_start",
+      "pipeline-missing-control_creates_no_run_directory",
+      "concurrent_heavy_run_rejected_by_named_mutex",
+      "concurrent_rejection_starts_no_worker_and_creates_no_output"
+    ],
+    "powershell_files_parsed": 6,
+    "powershell_parse_errors": 0,
+    "python_tests_status": "not_run_interpreter_startup_blocked",
+    "python_test_collection_performed": false,
+    "python_syntax_compiled": false,
+    "parquet_roundtrip_verified": false
+  },
+  "integrity": {
+    "status": "passed",
+    "tracked_v1_files_unchanged": 81,
+    "v1_manifest_bindings_unchanged": 11,
+    "frozen_v1_artifacts_unchanged": 8,
+    "frozen_v2_bindings_verified": 11,
+    "prior_stage_status_not_rewritten": true
+  },
+  "code_bindings": [
+    {
+      "path": "src/lol_analytics/training_v2/__init__.py",
+      "sha256": "d40f1c2ddbc1db401f799011d9718fae72194b356223ad74ac77bf4993dbfdaa"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/__main__.py",
+      "sha256": "4562a95b2dda4b35f5405883cfe50837b44e00c107720dfb53a73dbafa60bdf7"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/governance.py",
+      "sha256": "3ab571461fd40ec15d49a419b01ba7459c00a826a93b7794c1043fd3273a1035"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/features.py",
+      "sha256": "91d530cd929af6a971f52f69deb931a8f6c992bef4a115f71515488ad106b846"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/streaming.py",
+      "sha256": "8a2950177703d1ae094fa93bc89fe23490560b757c061c74747a1f80ae3ff074"
+    },
+    {
+      "path": "tests/test_training_v2_features.py",
+      "sha256": "63056d34fbfc78826c320074597de27b5b39d9f685d3f0df507fa0705052b6ac"
+    },
+    {
+      "path": "tests/test_training_v2_streaming.py",
+      "sha256": "dc8cfde8b9edcc3230351597e359b7e7037e8adbb46434155f5a2e7df81eacf7"
+    },
+    {
+      "path": "scripts/TrainingV2.Memory.psm1",
+      "sha256": "0f1e447143ca8e9367d507b2b6cbd9ef8fa1e9aea9885ac494046fbd5da5faf7"
+    },
+    {
+      "path": "scripts/invoke_training_v2_memory.ps1",
+      "sha256": "0a4b7937a2be9ebe67998cf102498271f9b1474da1f5de9a7129d27141cc97ff"
+    },
+    {
+      "path": "scripts/run_training_v2_fixture.ps1",
+      "sha256": "c31c4cf9caba22596c83780eaa1096c5377688ba4d0c889fb652dc06c01ea15e"
+    },
+    {
+      "path": "scripts/rebuild_training_v2_venv.ps1",
+      "sha256": "df853d55eb4a9d387b388d8af8bb28b07ec3f90684e7e8bae465411bc6378334"
+    },
+    {
+      "path": "tests/fixtures/v2_pipeline_worker.ps1",
+      "sha256": "2ee258eb389728463f5f79f115de2e77aa6ba94da73bd122f5b8fb8fc1b8b76c"
+    },
+    {
+      "path": "tests/test_training_v2_memory.ps1",
+      "sha256": "0bacf954cda8e46b5f325fc34412f800a8ea8d1b8d822dda3bee8b26abb0ef26"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "artifacts/training-v2/memory-tests-b43456ecf3cf47289078c3d3d0c3cdec/memory-tests.json",
+      "sha256": "2786a48152a11bc8458dd044c35a5cc97e26ddad99fa337468de9eea65de7c0f"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-preflight-c5c4292d0564484591caf0bcb59951f3/run-summary.json",
+      "sha256": "598b6287e5352dd4eafa87062617560dcd0a8db5acaf7d7aede689892ea80c33"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-preflight-c5c4292d0564484591caf0bcb59951f3/worker/python-output.log",
+      "sha256": "bc6c9e3c5752c5a3df11dfa2d5594655879a74e02da83ff45798dd1576f87eb4"
+    },
+    {
+      "path": "reports/training-v2/stage-5-6-report.md",
+      "sha256": "93b3de36f4ff779076900414da23940784061add0903d9a282177566033927cc"
+    }
+  ],
+  "side_effects": {
+    "event_download_performed": false,
+    "real_training_performed": false,
+    "raw_v1_holdout_opened": false,
+    "models_deserialized": false,
+    "v1_files_modified": false,
+    "dependency_lock_changed": false
+  },
+  "next_required": [
+    "Obtain read/execute access to an installed system CPython 3.11 or 3.12 x64",
+    "Rebuild project environment with locked dependencies",
+    "Run new Python tests and fix failures",
+    "Verify full synthetic pipeline and exact crash/resume equivalence under the Windows limiter",
+    "Complete real source allowlist before any real data work"
+  ]
+}

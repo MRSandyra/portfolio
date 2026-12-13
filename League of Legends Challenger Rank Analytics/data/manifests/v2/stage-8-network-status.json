@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-12T06:28:13.0497314+00:00",
+  "user_facing_date_wib": "2026-12-12",
+  "status": "permanent_network_configuration_applied_sandbox_activation_unverified_stage_8_blocked",
+  "fix_applied": true,
+  "network_access_restored": false,
+  "network_access_scope": "sandbox access unverified; earlier approved outside-sandbox commands passed",
+  "sandbox_network_access": "restricted",
+  "permanent_network_policy_changed": true,
+  "diagnosis": {
+    "status": "effective_configuration_verified_windows_sandbox_provisioning_unavailable",
+    "permanent_configuration": {
+      "schema_version": 1,
+      "user_config": "C:\\Users\\User\\.codex\\config.toml",
+      "project_config": "D:\\My Life\\Projects\\portfolio\\League of Legends Challenger Rank Analytics\\.codex\\config.toml",
+      "original_user_sha256": "ffdbcd227e0c9c53668f8ad9ce4a74074e6cf049bfae522740de9455110a2e50",
+      "proposed_user_sha256": "52676dd49776eabf71e70ca74c3807c0a67f190a8a2a9bc1967edeaa2d8fab63",
+      "proposed_project_sha256": "fe56f97fe3337780e0fba38b502ac2a289a6a0bf47ed14048c89c92a75be1fa4",
+      "default_permissions": "managed",
+      "inherits": ":workspace",
+      "network_enabled": true,
+      "project_network_proxy": true,
+      "project_allowed_domains": [
+        "**.huggingface.co",
+        "**.hf.co"
+      ],
+      "user_network_default_preserved": true,
+      "unrelated_user_settings_preserved": true,
+      "admin_requirements_modified": false,
+      "applied_at_utc": "2026-12-12T13:18:21.758351+07:00",
+      "backup": "C:\\Users\\User\\.codex\\config.toml.before-huggingface-20261212T061821744743Z.bak",
+      "configuration_written": true,
+      "active_session_network_verified": false
+    },
+    "effective_profile": {
+      "default_permissions": "managed",
+      "sandbox_mode": null,
+      "sandbox_workspace_write": null,
+      "permissions": {
+        "managed": {
+          "description": "Workspace editing with network access; project rules may limit destinations.",
+          "extends": ":workspace",
+          "workspace_roots": null,
+          "filesystem": null,
+          "network": {
+            "enabled": true,
+            "proxy_url": null,
+            "enable_socks5": null,
+            "transparent_tcp": null,
+            "socks_url": null,
+            "enable_socks5_udp": null,
+            "allow_upstream_proxy": null,
+            "dangerously_allow_non_loopback_proxy": null,
+            "dangerously_allow_all_unix_sockets": null,
+            "mode": null,
+            "domains": {
+              "**.hf.co": "allow",
+              "**.huggingface.co": "allow"
+            },
+            "unix_sockets": null,
+            "allow_local_binding": null,
+            "mitm": null
+          },
+          "credentials": null
+        }
+      },
+      "network_proxy": true
+    },
+    "requirements": {
+      "supportsIndependentSpeedModes": true,
+      "requirements": null
+    },
+    "sandbox_probe": {
+      "rpc_error": {
+        "code": -32603,
+        "message": "exec failed: windows sandbox: app runtime provisioning service is unavailable; refusing helper fallback"
+      }
+    },
+    "sandbox_https_verified": false,
+    "active_session_still_restricted": true,
+    "next_required": "Restart Codex and open a new project session, then verify HTTPS and metadata preflight inside the sandbox",
+    "actual_real_matches_processed": 0,
+    "firewall_modified": false,
+    "source_policy_changed": false
+  },
+  "stage_8_preflight": {
+    "actual_real_matches_processed": 0,
+    "actual_real_training_performed": false,
+    "blockers": [
+      "No exact real match-ID allowlist and cohort membership enrolled",
+      "Frozen policy does not authorize real event parsing",
+      "Real-source enrollment verifier and Hugging Face event adapter are not integrated"
+    ],
+    "disk_free_bytes": 562235060224,
+    "enrolled_real_cohorts": 0,
+    "frozen_policy_changed": false,
+    "holdout_opened": false,
+    "metadata_network_probe": {
+      "endpoint": "https://huggingface.co/api/datasets/gptilt/lol-basic-matches-challenger-10k/revision/af4114853dee536a25dc731b6e7ec1336db13196",
+      "event_data_requested": false,
+      "revision": "af4114853dee536a25dc731b6e7ec1336db13196",
+      "status": "passed"
+    },
+    "planned_development_matches_max": 500,
+    "planned_development_matches_min": 200,
+    "profiling_performed": false,
+    "required_before_profiling": [
+      "Worker HTTPS access",
+      "Exact source allowlist disjoint from all excluded v1 IDs",
+      "Immutable new enrollment manifest and metadata-only temporal memberships",
+      "Tested real-source verifier/adapter and Windows limited worker"
+    ],
+    "schema_version": 1,
+    "source_candidate": {
+      "authorized": false,
+      "dataset": "gptilt/lol-basic-matches-challenger-10k",
+      "revision": "af4114853dee536a25dc731b6e7ec1336db13196",
+      "role": "metadata_index_candidate_only"
+    },
+    "source_event_open_attempted": false,
+    "stage": 8,
+    "status": "blocked",
+    "training_ready": false
+  },
+  "profiling_performed": false,
+  "actual_real_matches_processed": 0,
+  "execution_environment_change_required": true,
+  "authorized_execution_required_for_network_commands": true,
+  "specific_firewall_rule_identified": false,
+  "implementation_code_changed": false,
+  "tests_rerun": false,
+  "previous_stage7_checks_passed": 251,
+  "supersedes_status_archive": "artifacts/training-v2/network-permissions/previous-network-status.json",
+  "evidence_bindings": [
+    {
+      "path": "artifacts/training-v2/network-permissions/configuration-plan.json",
+      "sha256": "6e0f9f6acdfeccc8e94b87ecba618d122706f45606e36a51bafa113a52646a12"
+    },
+    {
+      "path": "artifacts/training-v2/network-permissions/configuration-applied.json",
+      "sha256": "8f7c4d89a59ee142a5fe29638e7420cdce4fed4a2e00ffa0249bfa5215fde8c6"
+    },
+    {
+      "path": "artifacts/training-v2/network-permissions/effective-verification.json",
+      "sha256": "42f791deb872112406907c873b36894b466bffe409ce6ab1b8094450a04aea17"
+    },
+    {
+      "path": "artifacts/training-v2/network-permissions/previous-network-status.json",
+      "sha256": "d8fcead67411a23241ef12e6e952480967aca52de72d6d229fdad976264867e9"
+    },
+    {
+      "path": ".codex/config.toml",
+      "sha256": "fe56f97fe3337780e0fba38b502ac2a289a6a0bf47ed14048c89c92a75be1fa4"
+    },
+    {
+      "path": "reports/training-v2/stage-8-network-permanent-config.md",
+      "sha256": "884bd0b5fe8824747798697a7a1910dbb7a2f9f7bb6d897d5674597d535807a3"
+    },
+    {
+      "path": "data/manifests/v2/protocol-freeze.json",
+      "sha256": "ed50389bd325792708b389d6660c3b6d15d3b1c1f76b1acf600c67986aa1d5f4"
+    },
+    {
+      "path": "artifacts/training-v2/stage8-network-authorized-20261212-01/preflight.json",
+      "sha256": "96693099899c6c19cfbca6f00b0900488a0e7fbcb55f0166e1772340ad27b35a"
+    }
+  ],
+  "permanent_configuration_applied": true,
+  "sandbox_https_verified": false,
+  "approved_outside_sandbox_https_verified": true,
+  "stage_8_preflight_execution_context": "previous approved outside-sandbox execution; does not verify newly configured sandbox"
+}

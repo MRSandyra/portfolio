@@ -3,7 +3,7 @@
 > **A time-aware, leakage-resistant ML case study that turns an exploratory notebook into an auditable prediction system.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/local_tests-105%20passed-2EA44F)
+![Tests](https://img.shields.io/badge/local_checks-357%20passed-2EA44F)
 ![Dependencies](https://img.shields.io/badge/dependencies-uv.lock-6F42C1)
 ![Final state](https://img.shields.io/badge/holdout-final__holdout__consumed-1F6FEB)
 
@@ -13,31 +13,142 @@ The work goes beyond fitting a classifier. It demonstrates how I design ML evide
 
 **Stack:** Python · pandas · scikit-learn · PyArrow · joblib · uv · pytest · Jupyter · GitHub Actions
 
-**Project status:** Complete case study · final holdout consumed once · results frozen · post-release tuning locked
+**Project status:** V3 Americas augmentation complete · v1/v2 preserved · paired evaluation frozen · native 12 GB memory budget
 
 ## Results at a glance
 
-These are the final one-time results on the strictly later Europe holdout from May 2025:
+### V3 — actual Americas data augmentation
+
+The original **2,000 Americas matches + 1,229 new Americas matches = 3,229 source matches** were used for the augmented arm. The control was retrained on the original 2,000 matches with the same pipeline. Both arms were evaluated once on the same **778 previously unused future-Europe matches**.
+
+| Horizon | Arm | Eligible fit | Eligible test | ROC-AUC | CI 95% | Accuracy | Log loss | Brier |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| early_10m | baseline | 1964 | 765 | 0.799308 | [0.767528, 0.829236] | 0.724183 | 0.547148 | 0.184142 |
+| early_10m | augmented | 3183 | 765 | 0.802644 | [0.770868, 0.832263] | 0.725490 | 0.541597 | 0.182120 |
+| mid_20m | baseline | 1636 | 630 | 0.873998 | [0.847500, 0.899144] | 0.782540 | 0.441335 | 0.145498 |
+| mid_20m | augmented | 2640 | 630 | 0.878161 | [0.852098, 0.903189] | 0.784127 | 0.434244 | 0.142964 |
+
+Preregistered primary assessment: **established_conditional_early_auc_improvement**. This label follows the paired 95% interval for the augmented-minus-baseline 10-minute ROC-AUC; adding data does not itself establish a performance improvement. The [v3 report](reports/training-v3/upgrade-report.md) includes all paired metric differences, cohort exclusions, selected models and memory evidence. [Final v3 results](data/manifests/v3/final-results-v3.json) and [completion](data/manifests/v3/completion.json) bind the frozen evidence.
+
+Both arms used the same three chronological validation cohorts, C grid, feature/quality rules and preprocessing family, with training-only fitted statistics. New training IDs entered a fold only before its validation boundary. This comparison addresses the effect of adding Americas data; the earlier v2 Asia experiment remains separate. Protected old cohort files were accessed through identity/time-only reads for role exclusion, while the original Americas development file was reused for training under the new v3 authorization.
+
+The [13 December 2026 independent re-audit](reports/training-v3/reaudit-2026-12-13.md) passed 17 audit gates and reran all **283 Python + 74 native/protocol checks = 357 checks** successfully. It verified the original 2,000 IDs, 1,229 distinct additions from the pinned source, zero duplicate/conflicting development events, fitted preprocessing statistics, and identical evaluation IDs between arms. The **12 GB** budget remained enforced: about 11 GB for workers and descendants plus a 1 GB supervisor reserve. The largest sampled total private memory across the verified v3 phases/regression runs was **475.21 MB**; the independent audit used **331.04 MB**. These counters do not cap the entire computer's physical RAM.
+
+#### V1 versus v3: historical final results
+
+| Horizon | Version | Eligible test matches | ROC-AUC | Accuracy | Log loss | Brier |
+|---|---|---:|---:|---:|---:|---:|
+| 10 minutes | v1 | 498 | 0.784394 | 72.09% | 0.557370 | 0.189653 |
+| 10 minutes | v3 augmented | 765 | 0.802644 | 72.55% | 0.541597 | 0.182120 |
+| 20 minutes | v1 | 404 | 0.866650 | 79.95% | 0.465198 | 0.149969 |
+| 20 minutes | v3 augmented | 630 | 0.878161 | 78.41% | 0.434244 | 0.142964 |
+
+V1 used **2,000 Americas source matches**; v3 retained all of them and added **1,229 Americas matches from the same pinned dataset**, for **3,229 unique source matches**. Both experiments trained on Americas and evaluated on later Europe games. V1's 500-match holdout and v3's new 778-match evaluation contain different games; extraction/quality rules and model-selection designs also differ. The higher v3 AUC and lower probability losses are descriptive historical results. Their full difference cannot be attributed to the additional data, and v3's 20-minute accuracy is lower than v1's. Values come from the [frozen v1 results](data/manifests/final-results-v1.json) and [frozen v3 results](data/manifests/v3/final-results-v3.json).
+
+#### Fair baseline evaluation: effect of adding 1,229 Americas matches
+
+The controlled comparison is the **v3 retrained original-data baseline versus v3 augmented model** in the first table. Both arms share the 14/28-feature contracts, quality rules, median imputation, StandardScaler, LogisticRegression family, C grid, three chronological validation cohorts and pooled validation log-loss selection rule. Each arm learns its preprocessing only from its own fit data. Additional games enter a validation fold's training set only when they precede that fold. All four final classifiers selected **C = 0.01** before the one-time evaluation.
+
+All 2,000 original games remain in the processed source cohort. Applying the same duration/snapshot eligibility rules gives **1,964 baseline versus 3,183 augmented fit games at 10 minutes**, and **1,636 versus 2,640 at 20 minutes**. Both arms are scored on exactly the same **765 / 630 eligible future-Europe games**, disjoint from training and protected old evaluation cohorts. The original v1/v2 holdouts are not rescored.
+
+| Horizon | Baseline AUC | Augmented AUC | Paired AUC difference | 95% CI for the difference |
+|---|---:|---:|---:|---|
+| 10 minutes — preregistered primary | 0.799308 | 0.802644 | **+0.003336** | **[+0.000615, +0.006002]** |
+| 20 minutes — secondary | 0.873998 | 0.878161 | **+0.004162** | **[+0.000805, +0.007731]** |
+
+Both paired AUC intervals are above zero; the primary 10-minute improvement rule is met. **Log loss and Brier also improve**: augmented-minus-baseline differences are **-0.005550 / -0.002022** at 10 minutes and **-0.007091 / -0.002534** at 20 minutes. Their paired 95% intervals are entirely below zero; lower values are better for these losses. The [v3 report](reports/training-v3/upgrade-report.md) records all metric differences and intervals.
+
+Accuracy rises by only **0.13 percentage points at 10 minutes** and **0.16 points at 20 minutes**. Both accuracy-difference intervals include zero, so an accuracy improvement is not established. Ten-bin ECE has no clear improvement either: its difference is -0.000054 at 10 minutes and +0.004177 at 20 minutes, with both intervals including zero.
+
+**Conclusion:** the additional Americas data provides evidence of a **small improvement in ranking and probability quality on this evaluation cohort**. The preregistered assessment is `established_conditional_early_auc_improvement`; it does not establish better performance on every metric, region or patch. Intervals use 2,000 paired stratified prediction-bootstrap iterations, seed 42, conditional on the fitted models. They do not include training/refit uncertainty or player-cluster dependence, and secondary metrics are supporting evidence rather than separately multiplicity-adjusted claims. The data increase changes sample size and composition together; this experiment does not isolate the contribution of individual new games or guarantee further gains from more data.
+
+The [documentation revision record](data/manifests/v3/readme-comparison-update-2026-12-13.json) binds this update to an archived release-time README. Historical experiment manifests, model artifacts, predictions and result metrics remain frozen.
+
+To verify this revision and the frozen evidence, run `python -B artifacts/training-v3/readme-comparison-2026-12-13/verify-documentation.py`. The frozen v3 verifier retains its release-time README checksum; the documentation-aware check verifies that exact archived snapshot and the current README separately.
+
+### V2 — completed stages 1–12, historical Asia holdout
+
+The v2 experiment is complete: one holdout release, frozen results, and post-release real-data training locked. The same pinned v2 source and enrollment were reused from stage 8 through stage 12; no new matches were added during scaling, refit or evaluation.
+
+| Decision point | Eligible holdout | ROC-AUC | 95% bootstrap CI | Accuracy | Brier score | Log loss |
+|---|---:|---:|---:|---:|---:|---:|
+| **Early game — 10 minutes** | 421 | **0.8047** | [0.7620, 0.8444] | 0.7458 | 0.1804 | 0.5395 |
+| **Mid game — 20 minutes** | 329 | **0.8670** | [0.8241, 0.9036] | 0.7781 | 0.1482 | 0.4489 |
+
+On the same **329 matches** eligible at 20 minutes, the 10-minute ROC-AUC was **0.7335** and the 20-minute ROC-AUC was **0.8670**. The paired 20m-minus-10m difference was **+0.1335**, CI 95% **[+0.0837, +0.1862]**. This secondary comparison does not replace the primary 10-minute estimate on all 421 eligible matches.
+
+Both LogisticRegression models retained the **C = 0.1** selected on validation in stage 9. Stage 10 refit median imputation, scaling and the fixed classifiers on eligible train+validation only: **2,327** matches at 10 minutes and **1,767** at 20 minutes. Stage 11 performed zero fits and one inference call per horizon. Probabilities remain uncalibrated; the decision threshold is **0.5**. Confidence intervals use **2,000 sequential stratified prediction-bootstrap iterations**, seed **42**, and percentile **95%** intervals, conditional on the fitted models.
+
+#### V2 data provenance and accounting
+
+- Source: the same Hugging Face repository as v1, `gptilt/lol-ultimate-events-challenger-10m`, pinned revision `b7f92499d7efd7990e40c992d305e099c12e8374`, split `train_region_asia`.
+- Immutable enrollment: **2,983 unique matches**: 2,088 train, 447 validation, 448 holdout. Enrollment SHA-256: `8e96af1996c8b651bc4f7ac8e3c6b8a0f5fe7a72f959a2eeced59f73fb3e9d20`.
+- The **450-match resource profile is a subset** of the same development cohort. Stage 9 processed **2,469** complete-coverage development matches, excluding 66 whose full event coverage required decoding shared protected blocks. Stage 10 reused its sealed feature parts.
+- Of the **448** enrolled holdout matches, **441** had complete protected-ID-free coverage; **7** were excluded using identity metadata before payload access. Frozen quality rules yielded **421** eligible 10-minute matches and **329** eligible 20-minute matches. These horizon cohorts overlap and must not be added together.
+- The pinned cache comprises **95 shards**, **3,879,978 event rows** and **738,744,197 compressed bytes**. Companion metadata verifies identity and chronology; it does not add training examples.
+
+V1 used Americas development data and a later Europe holdout. V2 uses a historical Asia temporal split. The shared repository does **not** make their populations, split design or eligibility identical, so the two result tables are **not a controlled improvement comparison**. Per-match `queueId`, `mapId` and `gameMode` are unavailable for independent verification. Matches are identified through Challenger players; this does not guarantee every participant is Challenger.
+
+#### V2 completion, verification and memory
+
+At the v2 freeze, the local suite passed **260 Python tests, 17 protocol checks and 53 native memory checks: 330 total**. Stages 11–12 also pass **22 completion gates**. These are local Windows verification results; they do not claim that the v2 Windows supervisor ran in GitHub Actions.
+
+| Stages | Completed work | Evidence |
+|---|---|---|
+| 1–2 | Runtime/baseline audit and pinned source identity inventory | [Stages 1–8 acceptance](reports/training-v2/stages-1-8-audit.md) |
+| 3–4 | Frozen temporal protocol, feature contracts and native memory limiter | [Protocol](data/manifests/v2/experiment-protocol.json), [memory budget](data/manifests/v2/memory-budget.json) |
+| 5–7 | Transactional extraction/resume, feature oracles and regression audit | [Stages 1–8 acceptance](reports/training-v2/stages-1-8-audit.md) |
+| 8 | 450-match real development resource profile | [Stage 8](reports/training-v2/stage-8-completion-audited-report.md) |
+| 9 | Full eligible development extraction and validation selection | [Stage 9](reports/training-v2/stage-9-completion-report.md) |
+| 10 | Fixed-parameter train+validation refit | [Stage 10](reports/training-v2/stage-10-completion-report.md) |
+| 11 | One-time holdout inference and conditional bootstrap | [Stage 11](reports/training-v2/stage-11-completion-report.md) |
+| 12 | Final artifact/metric freeze without rescoring | [Stage 12](reports/training-v2/stage-12-final-report.md) |
+
+| Real-data stage | Sampled peak total private memory | Total budget |
+|---|---:|---:|
+| 8 | 420.84 MB | 12 GB |
+| 9 | 606.74 MB | 12 GB |
+| 10 | 362.84 MB | 12 GB |
+| 11 | 384.29 MB | 12 GB |
+| 12 | 269.52 MB | 12 GB |
+
+The native Windows Job Object caps the worker and descendants at **10,999,996,416 bytes**, rounded down from 11 GB, with a **1 GB supervisor reserve** in the **12,000,000,000-byte** total budget. The limiter is installed before the worker resumes; heavy jobs run sequentially. Private-memory samples, working sets and physical machine RAM are different counters; sampled peaks are not an atomic historical maximum or a cap on the entire computer.
+
+The [stages 1–12 review](reports/training-v2/stages-1-12-audit.md) records current checksums, source/membership accounting, post-release lock checks and the authorized README documentation update. Historical completion manifests and final model/result artifacts remain frozen. The original README is archived with its baseline checksum; its requested documentation update is recorded separately rather than rewriting the old experiment snapshots.
+
+Review the [final v2 manifest](data/manifests/v2/final-results-v2.json) and [stage 12 completion](data/manifests/v2/stage-12-completion.json). The release has already been consumed; review uses sealed evidence and byte checksums without repeating inference.
+
+To rerun synthetic regression and native checks locally, run these PowerShell commands sequentially:
+
+```powershell
+.\scripts\run_training_v2_audit.ps1 -OutputDirectory ("artifacts/training-v2/review-" + [guid]::NewGuid().ToString("N"))
+.\tests\test_training_v2_protocol.ps1
+.\tests\test_training_v2_memory.ps1
+```
+
+### V1 — frozen Americas-to-Europe future-holdout experiment
+
+These are the v1 final one-time results on the strictly later Europe holdout from May 2025:
 
 | Decision point | Eligible matches | ROC-AUC | 95% bootstrap CI | Accuracy | Brier score | Interpretation |
 |---|---:|---:|---:|---:|---:|---|
 | **Early game — 10 minutes** | 498 | **0.7844** | [0.7424, 0.8227] | 0.7209 | 0.1897 | Useful earlier signal with more uncertainty |
-| **Mid game — 20 minutes** | 404 | **0.8667** | [0.8305, 0.8997] | 0.7995 | Stronger signal, but later and conditional on reaching 20m |
+| **Mid game — 20 minutes** | 404 | **0.8667** | [0.8305, 0.8997] | 0.7995 | 0.1500 | Stronger signal, but later and conditional on reaching 20m |
 
 On the same 404 matches that reached 20 minutes, ROC-AUC increased from **0.7218 at 10 minutes** to **0.8667 at 20 minutes**. The paired difference was **+0.1449**, with a 95% bootstrap interval of **[+0.0985, +0.1903]**.
 
 > [!IMPORTANT]
 > The 0.8667 score is a **mid-game result**, not an early-game claim. Earlier values near 0.90 in the project are also reported only for 20-minute models.
 
-### Reproducible visual summary
+### Reproducible v1 visual summary
 
 ```bash
 uv run --locked lol-analytics generate-portfolio-visuals --output reports/generated/portfolio-visuals
 ```
 
-The command renders three small, versioned SVG charts from the frozen final manifest: ROC-AUC with bootstrap intervals, probability-quality metrics, and the paired 10-versus-20-minute comparison. They are safe review artifacts rather than model outputs: the generator does not read raw holdout rows or recompute predictions. Other reports, models, predictions, and raw data remain ignored.
+The command renders three small, versioned SVG charts from the frozen v1 final manifest: ROC-AUC with bootstrap intervals, probability-quality metrics, and the paired 10-versus-20-minute comparison. They are safe review artifacts rather than model outputs: the generator does not read raw holdout rows or recompute predictions. Other reports, models, predictions, and raw data remain ignored.
 
-### What the result means
+### What the v1 result means
 
 - Waiting until minute 20 materially improves ranking performance, but reduces decision lead time and excludes matches that ended earlier.
 - The 10-minute model remains the honest early-game estimate; it never receives 20-minute features.
@@ -52,7 +163,7 @@ The command renders three small, versioned SVG charts from the frozen final mani
 | Evaluate a changing game environment | Absolute-time splits, expanding-window CV, rolling drift checks | Temporal folds, bootstrap intervals, PSI/KS reports |
 | Keep evaluation cohorts from becoming training data | Checksum-bound cohort roles and pre-read authorization | Frozen policy and operation guards |
 | Avoid tuning on the final answer | Explicit one-time holdout release and post-release lockout | Release ledgers and `final_holdout_consumed` manifest |
-| Make the analysis reviewable by another engineer | Modular CLI, dependency lock, deterministic fixture, CI notebook | [`src/lol_analytics/`](src/lol_analytics/), [`uv.lock`](uv.lock), [105 tests](tests/), [GitHub Actions](.github/workflows/ci.yml) |
+| Make the analysis reviewable by another engineer | Modular CLI, dependency lock, deterministic fixture, CI notebook | [`src/lol_analytics/`](src/lol_analytics/), [`uv.lock`](uv.lock), [260 Python tests plus 70 native checks](tests/), [GitHub Actions](.github/workflows/ci.yml) |
 | Report an inconvenient result honestly | Rejected harmful calibration and retained base probabilities | Frozen calibration decision and null calibrator artifacts |
 
 ## System design
@@ -80,6 +191,11 @@ The dashed path is intentionally blocked: after the future holdout is consumed, 
 
 | Artifact | What it proves |
 |---|---|
+| [`final-results-v3.json`](data/manifests/v3/final-results-v3.json) | Original Americas baseline versus augmented training on identical unseen future-Europe cases |
+| [`upgrade-report.md`](reports/training-v3/upgrade-report.md) | Paired metric differences, confidence intervals, cohort accounting and interpretation limits |
+| [`reaudit-2026-12-13.json`](data/manifests/v3/reaudit-2026-12-13.json) | Independent source/model/evaluation audit, 357 passed checks and native memory evidence |
+| [`final-results-v2.json`](data/manifests/v2/final-results-v2.json) | Frozen Asia holdout metrics, uncertainty, source and cohort accounting |
+| [`stages-1-12-audit.json`](data/manifests/v2/stages-1-12-audit.json) | Current acceptance review, unchanged cohort, memory evidence and documentation authorization |
 | [`final-results-v1.json`](data/manifests/final-results-v1.json) | Final metrics, intervals, artifact hashes, and `final_holdout_consumed` state |
 | [`cohort-policy-v1.json`](data/manifests/cohort-policy-v1.json) | Immutable roles and allowed operations for every cohort |
 | [`model-input-v1.json`](data/contracts/model-input-v1.json) | Separate runtime feature contracts for 10-minute and 20-minute models |
@@ -88,9 +204,12 @@ The dashed path is intentionally blocked: after the future holdout is consumed, 
 
 ## Recruiter quick navigation
 
+- [Compare final v1/v3 results](#v1-versus-v3-historical-final-results)
+- [Review the controlled effect of additional Americas data](#fair-baseline-evaluation-effect-of-adding-1229-americas-matches)
+- [Review v2 results and stages 1–12](#v2--completed-stages-112-historical-asia-holdout)
 - [Run the project locally](#quickstart--reproduce-locally)
-- [Review the final holdout result](#one-time-future-holdout-release)
-- [Inspect methodology and validation](#methodology)
+- [Review the v1 final holdout result](#one-time-future-holdout-release)
+- [Inspect v1 methodology and validation](#v1-methodology-and-validation-history)
 - [See final audit and CI guardrails](#final-audit-and-ci-guardrails)
 - [Review tests](#tests-and-notebook-smoke-test)
 - [Understand limitations](#limitations)
@@ -129,7 +248,7 @@ artifacts/sample/
 
 The default run trains two distinct logistic-regression pipelines: an early-game model restricted to the 10-minute contract and a mid-game model allowed to use 20-minute state. Each has its own eligible cohort, absolute-time split, feature list, leakage audit, model bundle, predictions, and metrics. Use `--horizon 10` or `--horizon 20` only when an isolated run is desired. The implementation is intentionally inspectable and deterministic; it is not presented as a production model.
 
-## Full real-data evidence trail
+## V1 historical real-data evidence trail
 
 The remote source is [`gptilt/lol-ultimate-events-challenger-10m`](https://huggingface.co/datasets/gptilt/lol-ultimate-events-challenger-10m), config `events`, split `train_region_americas`. The commands below document the historical real-data workflow from acquisition through final audit. They require network access and larger local files.
 
@@ -223,7 +342,7 @@ The operation guard runs before data loading in external, shift, nested/robustne
 
 The completed integrity audit verified all six manifest hashes, raw-file sizes, and raw-file SHA-256 values. For the future holdout, this means reading bytes only to recompute its checksum: no Parquet rows were parsed, no labels were read, no predictions were written, and no metric was computed. The manifest-bound separation evidence remains zero overlap with development and the three Riot diagnostic cohorts; the Diamond adapter uses a separate prefixed identity namespace.
 
-## Methodology
+## V1 methodology and validation history
 
 The feature registry supports 10- and 20-minute horizons. Features include team differences for gold, XP, CS, jungle CS, level, kills, towers, dragons, Heralds, and Barons plus cutoff-aware first-objective side indicators. End-of-match totals and duration are retained only as descriptive metadata.
 
@@ -412,12 +531,12 @@ CI now performs dependency-lock verification, the complete test suite, the manif
 
 ## Tests and notebook smoke test
 
-Latest local verification:
+Historical v2 verification: **260 Python + 17 protocol + 53 native memory checks = 330 passed**; the current v3 verification is reported above. See the [stages 1–12 review](reports/training-v2/stages-1-12-audit.md) for the post-release audit. The additional notebook, visualization and v1 audit rows below describe the preserved v1 verification trail.
 
 | Check | Result |
 |---|---|
 | Dependency lock | `uv lock --check` passed |
-| Automated tests | **105 passed** |
+| Automated tests | **260 Python passed; 17 protocol + 53 native memory checks passed** |
 | Final evidence audit | Passed; 5 manifest hashes and 2 horizon records verified without raw holdout access |
 | Local artifact audit | Passed; 8 ignored artifacts matched byte size and SHA-256 |
 | Portfolio visual generation | Rendered 3 SVG charts from frozen result evidence only |
@@ -475,7 +594,7 @@ src/lol_analytics/          reusable pipeline modules
 tests/                      unit and integration tests
 data/sample/events.jsonl    small deterministic event fixture
 data/manifests/             acquisition provenance and quality manifests
-scripts/                    fixture generator
+scripts/                    fixture, v2 audit and native memory runners
 notebooks/case_study.ipynb  thin, CI-executed narrative
 LoL Analytics.ipynb         legacy exploratory notebook
 .github/workflows/ci.yml    locked tests + notebook smoke test
@@ -486,11 +605,12 @@ pyproject.toml / uv.lock    package metadata + dependency lock
 
 The main boundaries are properties of the available data and study design, not issues that can be removed by another code change:
 
-- The future holdout changes **time, patch, and region simultaneously**, so their individual effects cannot be isolated.
+- The v1 future holdout changes **time, patch, and region simultaneously**, so their individual effects cannot be isolated. V2's Asia temporal holdout is a different population and design, not a controlled v1 comparison.
+- V3 compares both arms on the same new future-Europe cohort, but its scores cannot be directly attributed against v1's different holdout. Its small paired improvements remain conditional on one cohort and fitted models; accuracy and ten-bin ECE improvements are not established.
 - The Diamond dataset has no per-match timestamp, patch, or exact season; it supports only a historical-era proxy.
-- Americas-test and Asia contain only 105 matches each, leaving regional comparisons imprecise.
+- The v1 Americas-test and Asia diagnostic cohorts contain only 105 matches each, leaving those regional comparisons imprecise. V2 uses the separate 2,983-match Asia enrollment documented above.
 - PSI, KS, missingness, and range thresholds are monitoring heuristics rather than universal significance cutoffs.
-- The final holdout has been consumed. A future model iteration requires a newly collected, later, identity-disjoint cohort.
+- All v1/v2/v3 final holdouts have been consumed and cannot be reused for tuning. The completed v2 experiment is historical, not a prospective post-v1 test; future prospective evaluation requires a new, later, identity-disjoint cohort.
 
 <details>
 <summary><strong>Show extended methodological limitations</strong></summary>
@@ -499,7 +619,7 @@ The main boundaries are properties of the available data and study design, not i
 
 - The committed fixture is synthetic and too small for scientific interpretation.
 - Training covers one Challenger regional split and a narrow patch window.
-- The 20-minute cohort excludes 308/2,000 short matches, so its metrics describe games that survive to 20 minutes rather than all games observed at 10 minutes.
+- V1's 20-minute training cohort excludes 308/2,000 short matches. V3 applies duration and snapshot-quality eligibility to both arms as documented above. Each horizon describes its eligible population rather than all source games.
 - Prediction-bootstrap intervals condition on fitted models. Block-bootstrap refits remain conditional on the observed temporal blocks and fixed outer test cohorts.
 - Expanding temporal folds reuse earlier training observations and are not independent experiments.
 - The same-period Americas-versus-Asia comparison remains observational; patch proportions, platforms, teams, and other covariates are not exactly matched.

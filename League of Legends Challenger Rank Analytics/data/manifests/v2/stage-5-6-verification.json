@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "record_kind": "stage_5_6_acceptance",
+  "status": "complete_synthetic_verification",
+  "captured_at_utc": "2026-12-12T04:16:44.665053+00:00",
+  "user_facing_date_wib": "2026-12-12",
+  "supersedes": "data/manifests/v2/stage-5-6-status.json",
+  "prior_record_preserved": true,
+  "scope": "Implementation and acceptance on synthetic fixtures; real-data enrollment and profiling pending",
+  "stage_5": {
+    "accepted_complete": true,
+    "streaming_verified": true,
+    "disk_state_and_event_dedup_verified": true,
+    "checkpoint_and_committed_part_integrity_verified": true,
+    "exception_crash_points_verified": 7,
+    "abrupt_process_exit_points_verified": 7,
+    "resume_without_missing_or_duplicate_output_verified": true,
+    "projected_parquet_replay_verified": true
+  },
+  "stage_6": {
+    "accepted_complete": true,
+    "feature_counts": {
+      "early_10m": 14,
+      "mid_20m": 28
+    },
+    "reference_calculations_verified": true,
+    "null_quality_and_parquet_roundtrip_verified": true,
+    "cutoff_freshness_and_short_match_rules_verified": true,
+    "tower_and_ambiguous_ownership_rules_verified": true,
+    "counts_reconciled": true,
+    "contract_changed": false
+  },
+  "runtime": {
+    "venv_startup": "passed",
+    "details": {
+      "executable": "D:\\My Life\\Projects\\portfolio\\League of Legends Challenger Rank Analytics\\.venv\\Scripts\\python.exe",
+      "version": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+      "base_prefix": "C:\\Users\\User\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none",
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "sklearn": "1.9.1",
+        "pytest": "9.2.0"
+      },
+      "sqlite_version": "3.53.1"
+    },
+    "venv_rebuilt_this_turn": false,
+    "dependencies_installed": false,
+    "permanent_security_policy_changed": false
+  },
+  "validation": {
+    "new_python_tests_passed": 67,
+    "relevant_v1_regressions_passed": 32,
+    "total_python_tests_passed": 99,
+    "new_test_cases": [
+      "test_hand_calculated_statistics_and_observed_zero",
+      "test_future_snapshot_and_objective_cannot_change_ten_minute_features",
+      "test_snapshot_freshness_boundary[29999-True]",
+      "test_snapshot_freshness_boundary[30000-True]",
+      "test_snapshot_freshness_boundary[30001-False]",
+      "test_missing_statistics_preserve_null_instead_of_zero[xp_1]",
+      "test_missing_statistics_preserve_null_instead_of_zero[minionsKilled_6]",
+      "test_missing_statistics_preserve_null_instead_of_zero[jungleMinionsKilled_4]",
+      "test_missing_statistics_preserve_null_instead_of_zero[level_10]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[None]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[-1]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[nan]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[inf]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[1000]",
+      "test_all_ten_gold_values_must_be_finite_nonnegative_numbers[True]",
+      "test_conflicting_statistics_at_same_timestamp_invalidate_point",
+      "test_tower_only_and_destroyed_structure_side",
+      "test_unknown_or_conflicting_tower_owner_is_null[extra0]",
+      "test_unknown_or_conflicting_tower_owner_is_null[extra1]",
+      "test_unknown_or_conflicting_tower_owner_is_null[extra2]",
+      "test_unknown_monster_owner_and_unknown_category_are_not_zero",
+      "test_same_time_first_events_on_opposite_sides_are_ambiguous",
+      "test_short_match_horizon_eligibility[599999-False-False]",
+      "test_short_match_horizon_eligibility[600000-True-False]",
+      "test_short_match_horizon_eligibility[1199999-True-False]",
+      "test_short_match_horizon_eligibility[1200000-True-True]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[incomplete]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[multiple_end]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[winner]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[metadata]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[after_end]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[timestamp]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[queue]",
+      "test_invalid_match_is_reported_and_cannot_become_training_row[event_type]",
+      "test_coverage_cannot_be_inferred_from_game_end_alone",
+      "test_integer_ids_above_float_precision_are_not_rounded",
+      "test_bad_metadata_retains_stable_nullable_output_schema",
+      "test_registered_fixture_matches_small_reference_and_accounting",
+      "test_pause_resume_reproduces_all_features_without_duplicates",
+      "test_crash_boundaries_recover_exactly_once[ingest_before_commit]",
+      "test_crash_boundaries_recover_exactly_once[ingest_after_commit]",
+      "test_crash_boundaries_recover_exactly_once[part_after_temp_write]",
+      "test_crash_boundaries_recover_exactly_once[part_after_rename]",
+      "test_crash_boundaries_recover_exactly_once[part_before_commit]",
+      "test_crash_boundaries_recover_exactly_once[part_after_commit]",
+      "test_crash_boundaries_recover_exactly_once[complete_after_commit]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[ingest_before_commit]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[ingest_after_commit]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[part_after_temp_write]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[part_after_rename]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[part_before_commit]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[part_after_commit]",
+      "test_abrupt_process_exit_recovers_wal_and_outputs_exactly_once[complete_after_commit]",
+      "test_committed_feature_corruption_is_rejected",
+      "test_changed_implementation_identity_is_rejected_on_resume",
+      "test_forbidden_source_rejected_before_any_source_loader[future_europe_500]",
+      "test_forbidden_source_rejected_before_any_source_loader[diagnostic_asia_105]",
+      "test_forbidden_source_rejected_before_any_source_loader[not-enrolled]",
+      "test_fixture_key_cannot_authorize_an_arbitrary_path",
+      "test_interleaved_matches_late_rows_and_deduplication_stay_on_disk",
+      "test_missing_event_identity_is_flagged_instead_of_assumed_unique",
+      "test_projected_parquet_reader_replays_rows_and_bounds_batches",
+      "test_reduce_signal_is_applied_once_and_control_stop_is_resumable",
+      "test_existing_output_and_concurrent_run_are_rejected",
+      "test_source_change_at_eof_prevents_feature_extraction",
+      "test_oversized_selected_field_rejected_before_batch_accumulation",
+      "test_parquet_quality_catalog_preserves_null_and_reconciles_invalid_matches"
+    ],
+    "regression_test_cases": [
+      "test_interleaved_matches_get_completion_order_and_incomplete_is_dropped",
+      "test_batch_collection_preserves_completion_order",
+      "test_acquisition_rejects_when_requested_complete_match_count_is_unavailable",
+      "test_batch_acquisition_rejects_when_complete_match_count_is_unavailable",
+      "test_batch_acquisition_skips_complete_matches_without_resetting_order",
+      "test_missing_global_start_timestamp_is_rejected",
+      "test_inconsistent_global_start_timestamp_is_rejected",
+      "test_snapshot_uses_last_row_at_or_before_cutoff",
+      "test_future_events_do_not_enter_ten_minute_features",
+      "test_match_ending_before_horizon_is_excluded",
+      "test_ten_minute_contract_excludes_twenty_minute_features",
+      "test_sample_fixture_passes_quality_gates",
+      "test_committed_cohort_policy_matches_source_manifests",
+      "test_roles_authorize_only_declared_operations",
+      "test_future_holdout_allows_only_integrity_before_release",
+      "test_file_authorization_is_checksum_bound_to_registered_role",
+      "test_allowed_operation_rejects_changed_raw_checksum",
+      "test_frozen_policy_refuses_changed_manifest_evidence",
+      "test_identity_evidence_is_bound_and_zero_overlap",
+      "test_workflows_enforce_roles_before_reading_forbidden_cohorts",
+      "test_artifact_verification_rejects_changed_bytes",
+      "test_existing_final_results_are_write_once_and_evidence_bound",
+      "test_consumed_holdout_rejects_every_declared_tuning_operation[model_selection]",
+      "test_consumed_holdout_rejects_every_declared_tuning_operation[fit_base_model]",
+      "test_consumed_holdout_rejects_every_declared_tuning_operation[fit_calibrator]",
+      "test_consumed_holdout_rejects_every_declared_tuning_operation[feature_selection]",
+      "test_consumed_holdout_rejects_every_declared_tuning_operation[threshold_tuning]",
+      "test_real_development_tuning_is_blocked_before_raw_file_read",
+      "test_ci_checks_lock_and_sample_without_releasing_holdout",
+      "test_manifest_only_final_audit_does_not_require_ignored_artifacts",
+      "test_final_audit_rejects_changed_frozen_metric",
+      "test_committed_final_results_match_consumed_release"
+    ],
+    "native_pipeline_run": "completed",
+    "native_resume_run": "completed",
+    "completed_resume_part_hashes_unchanged": true,
+    "completed_resume_counts_unchanged": true,
+    "sqlite_integrity": "ok",
+    "pytest_temp_and_cache": "fresh project artifact directories; original directories untouched"
+  },
+  "synthetic_pipeline": {
+    "source": "data/sample/events.jsonl",
+    "source_revision": "fixture-sha256:ac993783006a45dbf3e147c64accb7769393ebe38f9be5a099733a830cd251b5",
+    "counts": {
+      "committed_parts": 1,
+      "conflicting_events": 0,
+      "duplicate_events": 0,
+      "eligible_10m": 12,
+      "eligible_20m": 12,
+      "excluded_10m": 0,
+      "excluded_20m": 0,
+      "invalid_matches": 0,
+      "matches_pending": 0,
+      "matches_seen": 12,
+      "matches_written": 12,
+      "rows_seen": 96,
+      "unique_events": 96,
+      "valid_matches": 12
+    },
+    "feature_part_sha256": "31605175bac79b1711e4c2bb3e7fef8b4c90ef6507a1dd5868e9047e9eeeeee8",
+    "output_audit": "artifacts/training-v2/stage-5-6-acceptance-f92e7612b2b446db916d1cb2ce312fd6/output-audit.json",
+    "scientific_model_evaluation_evidence": false
+  },
+  "resources": {
+    "total_budget_bytes": 12000000000,
+    "worker_job_limit_bytes": 10999996416,
+    "supervisor_reserve_bytes": 1000000000,
+    "peak_worker_private_bytes_sampled": 165441536,
+    "peak_total_private_bytes_sampled": 251047936,
+    "peak_total_working_set_bytes_sampled": 454889472,
+    "duration_seconds": 2.2738407,
+    "active_worker_processes_at_end": 0
+  },
+  "resources_measurement_scope": "12 synthetic matches; not a real-data training profile",
+  "integrity": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-12T04:10:51.5015488+00:00",
+    "tracked_v1_files_unchanged": 81,
+    "v1_manifest_bindings_unchanged": 11,
+    "frozen_v1_artifacts_unchanged": 8,
+    "frozen_v2_bindings_verified": 11,
+    "raw_v1_holdout_opened": false,
+    "models_deserialized": false
+  },
+  "code_bindings": [
+    {
+      "path": "src/lol_analytics/training_v2/__init__.py",
+      "sha256": "d40f1c2ddbc1db401f799011d9718fae72194b356223ad74ac77bf4993dbfdaa"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/__main__.py",
+      "sha256": "4562a95b2dda4b35f5405883cfe50837b44e00c107720dfb53a73dbafa60bdf7"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/governance.py",
+      "sha256": "3ab571461fd40ec15d49a419b01ba7459c00a826a93b7794c1043fd3273a1035"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/features.py",
+      "sha256": "91d530cd929af6a971f52f69deb931a8f6c992bef4a115f71515488ad106b846"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/streaming.py",
+      "sha256": "8a2950177703d1ae094fa93bc89fe23490560b757c061c74747a1f80ae3ff074"
+    },
+    {
+      "path": "tests/test_training_v2_features.py",
+      "sha256": "63056d34fbfc78826c320074597de27b5b39d9f685d3f0df507fa0705052b6ac"
+    },
+    {
+      "path": "tests/test_training_v2_streaming.py",
+      "sha256": "89f15550d33333511cab19e14fd97ec2c0d7559012ec0b4f83a154a55b4feb63"
+    },
+    {
+      "path": "scripts/TrainingV2.Memory.psm1",
+      "sha256": "0f1e447143ca8e9367d507b2b6cbd9ef8fa1e9aea9885ac494046fbd5da5faf7"
+    },
+    {
+      "path": "scripts/invoke_training_v2_memory.ps1",
+      "sha256": "0a4b7937a2be9ebe67998cf102498271f9b1474da1f5de9a7129d27141cc97ff"
+    },
+    {
+      "path": "scripts/run_training_v2_fixture.ps1",
+      "sha256": "c31c4cf9caba22596c83780eaa1096c5377688ba4d0c889fb652dc06c01ea15e"
+    },
+    {
+      "path": "scripts/rebuild_training_v2_venv.ps1",
+      "sha256": "df853d55eb4a9d387b388d8af8bb28b07ec3f90684e7e8bae465411bc6378334"
+    },
+    {
+      "path": "tests/fixtures/v2_pipeline_worker.ps1",
+      "sha256": "2ee258eb389728463f5f79f115de2e77aa6ba94da73bd122f5b8fb8fc1b8b76c"
+    },
+    {
+      "path": "tests/test_training_v2_memory.ps1",
+      "sha256": "0bacf954cda8e46b5f325fc34412f800a8ea8d1b8d822dda3bee8b26abb0ef26"
+    },
+    {
+      "path": "scripts/windows/V2MemoryJob.cs",
+      "sha256": "7034e2a02535e651646408d347d46f8d00eac308bd104baaf2d09fde0b1e59cf"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "artifacts/training-v2/python-tests-final-cdd49aaf2f8f4d68a692fd92551274e5/junit.xml",
+      "sha256": "c3eb9975b6b835be36728c32b035225cda0f32e259a6fbc7061255f889700d9d"
+    },
+    {
+      "path": "artifacts/training-v2/regression-tests-a02a5663ff46444399158e064824c3f9/junit.xml",
+      "sha256": "d3e07e578a1289495973a008fcd629641420cc8582413c6845f1ad6ac5443d57"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/run-summary.json",
+      "sha256": "defdeddf60263fe9eb738ee0e0a3cdbb0d4662178fc3fdec5b7a6cc7c885bb05"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/worker/worker-summary.json",
+      "sha256": "1e71f8417b3b34df2ca381dabc0bc613231517853bf80e9f2b91e3f83f149772"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/worker/pipeline/quality-report.json",
+      "sha256": "9dd2f04cf7f0a34a59a19d60fdd5ca6f804c0c02b57e76df7a787206212c0274"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/worker/pipeline/checkpoint.json",
+      "sha256": "c48bedfdfd05acd746a99c2fcd6d2a30c365a0a477993517b081daaa41a24726"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/worker/pipeline/state.sqlite",
+      "sha256": "68ab15254feb5e00c569bcbe064b5bb79d2bdf7023bfcd3467f49b15d39e557a"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-verified-dd4c431a312343be8768996ef7d99667/worker/pipeline/features/part-000000.parquet",
+      "sha256": "31605175bac79b1711e4c2bb3e7fef8b4c90ef6507a1dd5868e9047e9eeeeee8"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-resume-verified-2ba6c47758704e1b8a32c0a25c67be56/run-summary.json",
+      "sha256": "d689fbd071f896d735983f2c37dd54f02fab18108ddeb3e1ffe3cbf75e9dd8df"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-resume-verified-2ba6c47758704e1b8a32c0a25c67be56/worker/worker-summary.json",
+      "sha256": "1e71f8417b3b34df2ca381dabc0bc613231517853bf80e9f2b91e3f83f149772"
+    },
+    {
+      "path": "artifacts/training-v2/pipeline-resume-verified-2ba6c47758704e1b8a32c0a25c67be56/resume-verification.json",
+      "sha256": "52bb5a5ece86f9de5cf075c9b0514673cf41274f8f7600b34761fb962563f0fa"
+    },
+    {
+      "path": "artifacts/training-v2/stage-5-6-acceptance-f92e7612b2b446db916d1cb2ce312fd6/runtime.json",
+      "sha256": "837ba9a7cc29f0672dab589b6fd81cbcfeade64884bbd2467b150938f209f5c4"
+    },
+    {
+      "path": "artifacts/training-v2/stage-5-6-acceptance-f92e7612b2b446db916d1cb2ce312fd6/output-audit.json",
+      "sha256": "e0b7c88e1c1d509ced643a125a3e368cb7c07f1b00318dd3f326a2d20135966b"
+    },
+    {
+      "path": "artifacts/training-v2/stage-5-6-acceptance-f92e7612b2b446db916d1cb2ce312fd6/integrity.json",
+      "sha256": "a4acd8935b9b1080abf020c46eb7fdd7604ad4efe080e5b42d5e85421a9a5f99"
+    },
+    {
+      "path": "reports/training-v2/stage-5-6-verification.md",
+      "sha256": "67e5ab77b07dd17542842b1c2228b68b1853763e1c8841627c4c797c791d6464"
+    },
+    {
+      "path": "data/manifests/v2/stage-5-6-status.json",
+      "sha256": "215cd8208d8e468e22e4e71aca452d17362ba16572d83918a86d973d3ee0db8e"
+    }
+  ],
+  "real_data_training_ready": false,
+  "enrolled_real_cohorts": 0,
+  "stage_7_comprehensive_audit_complete": false,
+  "side_effects": {
+    "event_download_performed": false,
+    "real_training_performed": false,
+    "raw_v1_holdout_opened": false,
+    "models_deserialized": false,
+    "v1_files_modified": false,
+    "dependency_lock_changed": false
+  },
+  "next_steps": [
+    "Stage 7 comprehensive fixture/regression audit",
+    "Complete exact real-source allowlist and cohorts",
+    "Stage 8 development profiling after source admission"
+  ]
+}

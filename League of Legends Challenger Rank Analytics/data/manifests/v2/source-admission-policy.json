@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "policy_name": "training_v2_source_admission",
+  "status": "frozen_rules_no_real_cohort_enrolled",
+  "real_data_access_allowed": false,
+  "real_model_fit_allowed": false,
+  "enrolled_real_cohorts": [],
+  "synthetic_fixture": {
+    "key": "synthetic_integrity_fixture_v1",
+    "path": "data/sample/events.jsonl",
+    "allowed_operations": [
+      "schema_validation",
+      "split_validation",
+      "pipeline_integrity_test"
+    ],
+    "scientific_or_user_benefit_evidence": false
+  },
+  "candidate_sources": [
+    {
+      "dataset": "gptilt/lol-ultimate-events-challenger-10m",
+      "revision": "b7f92499d7efd7990e40c992d305e099c12e8374",
+      "candidate_splits": [
+        "train_region_americas",
+        "train_region_asia"
+      ],
+      "role": "historical_expansion_candidate_only",
+      "authorized": false
+    },
+    {
+      "dataset": "gptilt/lol-basic-matches-challenger-10k",
+      "revision": "af4114853dee536a25dc731b6e7ec1336db13196",
+      "role": "metadata_index_candidate_only",
+      "authorized": false
+    }
+  ],
+  "excluded_v1_cohort_keys": [
+    "development_americas_2000",
+    "diagnostic_americas_test_105",
+    "diagnostic_asia_105",
+    "diagnostic_europe_test_300",
+    "diagnostic_diamond_historical_9879",
+    "future_europe_500"
+  ],
+  "prohibited_bulk_source_splits": [
+    "train_region_europe",
+    "test_region_americas",
+    "test_region_europe"
+  ],
+  "excluded_sources_for_this_protocol": [
+    "15-minute-only snapshots",
+    "professional esports metadata",
+    "unconfigured Hub files with unverified contents"
+  ],
+  "enrollment_requires": [
+    "A new immutable cohort manifest bound to source revision and exact metadata allowlist",
+    "Individual identities proven disjoint from v1 protected/development/diagnostic IDs without reopening raw v1 holdout",
+    "Upstream split roles and event coverage verified before event parsing",
+    "Timestamp split memberships and boundaries frozen without outcomes",
+    "All relevant protocol/contract/evidence hashes verified",
+    "Separate enrollment evidence; never toggle this existing frozen policy in place"
+  ],
+  "operation_order": [
+    "verify frozen protocol hashes",
+    "authorize cohort key and requested operation",
+    "reject unknown/protected source before opening it",
+    "verify exact registered path and checksum",
+    "parse admitted source only"
+  ],
+  "frozen_v1_policy_may_be_weakened": false,
+  "raw_v1_holdout_may_be_read": false,
+  "metadata_count_is_not_admission": true
+}

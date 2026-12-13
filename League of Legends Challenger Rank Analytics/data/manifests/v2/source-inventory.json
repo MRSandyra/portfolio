@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "audit_kind": "training_v2_stage_2_source_inventory",
+  "captured_at_utc": "2026-12-12T02:13:31.6848881+00:00",
+  "status": "metadata_audit_complete_cohort_admission_pending",
+  "stage_1_complete": true,
+  "stage_2_metadata_audit_complete": true,
+  "v2_cohort_selection_complete": false,
+  "real_data_training_ready": false,
+  "memory_budget_bytes": 12000000000,
+  "evidence_file": "data/manifests/v2/source-metadata-evidence.json",
+  "evidence_sha256": "c4f121c99d65d64b24f3be89f27b06adf4cdd849f17fe6547cdacafb006c30c9",
+  "configured_companion_unique_match_ids": 10002,
+  "event_rows_are_not_match_counts": true,
+  "candidate_counts": [
+    {
+      "region": "americas",
+      "configured_metadata_unique_ids": 3334,
+      "v1_registered_riot_units": 2105,
+      "arithmetic_remainder_if_v1_ids_are_present_and_disjoint": 1229,
+      "known_v1_cohorts": [
+        "development_americas_2000",
+        "diagnostic_americas_test_105"
+      ],
+      "individual_new_ids_verified": false,
+      "enriched_event_coverage_verified": false,
+      "eligible_at_10_or_20_minutes_verified": false,
+      "authorized_training_v2_matches": 0
+    },
+    {
+      "region": "asia",
+      "configured_metadata_unique_ids": 3334,
+      "v1_registered_riot_units": 105,
+      "arithmetic_remainder_if_v1_ids_are_present_and_disjoint": 3229,
+      "known_v1_cohorts": [
+        "diagnostic_asia_105"
+      ],
+      "individual_new_ids_verified": false,
+      "enriched_event_coverage_verified": false,
+      "eligible_at_10_or_20_minutes_verified": false,
+      "authorized_training_v2_matches": 0
+    },
+    {
+      "region": "europe",
+      "configured_metadata_unique_ids": 3334,
+      "v1_registered_riot_units": 800,
+      "arithmetic_remainder_if_v1_ids_are_present_and_disjoint": 2534,
+      "known_v1_cohorts": [
+        "diagnostic_europe_test_300",
+        "future_europe_500"
+      ],
+      "individual_new_ids_verified": false,
+      "enriched_event_coverage_verified": false,
+      "eligible_at_10_or_20_minutes_verified": false,
+      "authorized_training_v2_matches": 0
+    }
+  ],
+  "arithmetic_remainder_total_if_all_v1_membership_assumptions_hold": 6992,
+  "verified_new_training_match_ids": null,
+  "authorized_training_v2_matches": 0,
+  "chronology": {
+    "configured_metadata_earliest_start_ms": 1739799809211,
+    "configured_metadata_latest_start_ms": 1747389097588,
+    "configured_metadata_latest_start_utc": "2025-05-16T09:51:37.5880000+00:00",
+    "v1_holdout_latest_start_ms_from_manifest": 1747341787584,
+    "v1_diagnostic_latest_start_ms_from_manifest": 1747389097588,
+    "configured_metadata_matches_strictly_after_v1_holdout_latest": 1,
+    "configured_metadata_matches_strictly_after_latest_v1_observed_start": 0,
+    "inference": "The single metadata record after the v1 holdout end has the same maximum start timestamp already recorded by the v1 Europe diagnostic cohort; no newer time window is verified in the configured metadata.",
+    "scope": "Configured companion metadata only; unconfigured files and enriched event identity coverage are not proven.",
+    "not_a_blanket_ban_on_historical_v2": true
+  },
+  "source_split_assessments": [
+    {
+      "split": "train_region_americas",
+      "v1_overlap": "contains development_americas_2000",
+      "status": "potential_extra_historical_ids_pending_explicit_v2_allowlist",
+      "permitted_now": "metadata_only"
+    },
+    {
+      "split": "test_region_americas",
+      "v1_overlap": "diagnostic_americas_test_105",
+      "status": "keep_diagnostic_role",
+      "permitted_now": "metadata_only"
+    },
+    {
+      "split": "train_region_asia",
+      "v1_overlap": "contains diagnostic_asia_105",
+      "status": "exclude_diagnostic_ids_and_verify_remaining_ids_before_any_admission",
+      "permitted_now": "metadata_only"
+    },
+    {
+      "split": "test_region_asia",
+      "v1_overlap": "not_registered_as_a_v1_cohort",
+      "status": "upstream_test_role_and_id_overlap_require_review",
+      "permitted_now": "metadata_only"
+    },
+    {
+      "split": "train_region_europe",
+      "v1_overlap": "contains consumed future_europe_500",
+      "status": "do_not_bulk_fetch_or_parse_protected_partition",
+      "permitted_now": "metadata_only"
+    },
+    {
+      "split": "test_region_europe",
+      "v1_overlap": "contains diagnostic_europe_test_300",
+      "status": "keep_existing_diagnostic_ids_excluded_from_training",
+      "permitted_now": "metadata_only"
+    }
+  ],
+  "next_source_routes": [
+    {
+      "route": "historical_expansion",
+      "status": "conditional",
+      "requirements": [
+        "Explicit new-ID allowlist without reopening protected data",
+        "Verify event coverage and original split roles",
+        "Temporal train/validation/new-holdout design within available dates",
+        "Do not claim a later-than-v1 prospective test"
+      ]
+    },
+    {
+      "route": "fresh_ranked_collection_via_riot_match_v5",
+      "status": "candidate_not_collected",
+      "requirements": [
+        "Authorized API key configured securely",
+        "New ranked match IDs and timelines",
+        "Source adapter and metadata validation",
+        "A later identity-disjoint evaluation window"
+      ]
+    }
+  ],
+  "unresolved": [
+    "Individual unused match IDs, upstream split mapping, quality, and horizon eligibility are not verified.",
+    "Three unconfigured metadata files exist; the hosted SQL console disallows direct external file access. Counts and dates are unknown, not additional samples.",
+    "A fresh time window beyond the last v1-observed match is not available in the configured companion metadata.",
+    "Python interpreter startup and shell networking are restricted in the current executor; installed metadata does not prove executability.",
+    "The 12 GB process limiter is not implemented or tested yet (planned stage 4)."
+  ],
+  "side_effects": {
+    "raw_v1_holdout_opened": false,
+    "event_rows_downloaded": false,
+    "training_performed": false,
+    "model_deserialized": false,
+    "dependencies_installed": false,
+    "v1_roles_changed": false
+  }
+}

@@ -20,7 +20,7 @@ The same portfolio supports several role paths. This overview summarizes the wor
 |---|---|---|
 | **Data Engineering / Analytics Engineering** | Replay-safe data pipelines, governed transformations, data-quality checks, and analytical dashboards. | FulfillIQ reconciled local and AWS results across **98,665 orders**; PanganWatch migration matched **164,750 price** and **269,496 weather** records. [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
 | **Data Analyst / BI Analyst** | Auditable multi-source analysis, controlled comparisons, and reports that state assumptions and data limits. | Corporate travel data reconciles to **135,944 round trips** (synthetic dataset); the inequality report is reproducible from a documented **1,600-row sample**. [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
-| **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and time-aware ML projects with explicit evaluation. | NusaLens retrieval nDCG@10 improved **0.390 → 0.630**, while answer fact coverage remains **68.6% vs. the 80% target**; LoL prediction reached **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
+| **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and time-aware ML projects with explicit evaluation. | NusaLens source-backed fact coverage reached **97.1% and 100% on AI-created simulated question sets**, with human user validation pending; LoL prediction reached **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
 
 ---
 
@@ -55,10 +55,10 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
     </td>
     <td width="50%">
       <a href="https://github.com/MRSandyra/NusaLens">
-        <img src="https://raw.githubusercontent.com/MRSandyra/NusaLens/main/reports/figures/11_ui_sql.png" alt="NusaLens answering an Indonesian public-data question and charting the result" />
+        <img src="https://raw.githubusercontent.com/MRSandyra/NusaLens/main/reports/figures/20_ui_sql_chart.png" alt="NusaLens displaying an Indonesian public-data answer with a chart and supporting sources" />
       </a>
       <br />
-      <sub><b>NusaLens</b>: an Indonesian-language assistant that shows its sources and generated SQL.</sub>
+      <sub><b>NusaLens</b>: a local research assistant for students, researchers, and policy analysts, with answers linked to their sources.</sub>
     </td>
   </tr>
 </table>
@@ -93,11 +93,12 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 #### NusaLens: AI assistant for Indonesian public data
 
-- **Problem:** Public-policy questions often require both structured indicators and supporting documents, while a language model alone can produce plausible but unsupported answers.
-- **Built:** A local assistant that routes Indonesian questions to SQL, document search, or both; every answer can expose its citations, SQL, and confidence.
-- **Evidence:** Search quality improved from **0.390 to 0.630 nDCG@10**, SQL execution passed **35/35** cases, and the router passed **119/120**. The answer-writing layer remains below its release target (**68.6% vs 80% fact coverage**), so the project is presented as evaluated research rather than a production-ready policy tool. A lightweight offline smoke check reviews the stored evidence and failure states without Docker, Ollama, models, or datasets, while preserving the `NOT_MET` production gate.
+- **Problem:** Students, researchers, and policy analysts need to combine public indicators with explanatory documents, check countries and years, and retain sources for their research.
+- **Built:** A local Indonesian-language assistant that combines World Bank figures and indexed Indonesian Wikipedia articles. It exposes supporting sources, flags partially answered questions, and abstains when evidence is insufficient.
+- **Evidence:** On two simulated sets of **120 and 40 questions**, source-backed fact coverage reached **68/70 points (97.1%)** and **24/24 (100%)**; all **72 numerical checks** matched. The sets were created and reviewed by AI assistants, so these results still require validation with human participants.
+- **Local readiness:** The repository reports **236 passing tests**, all 30 requests completing within 30 seconds in a five-user concurrency check, and 60 successful requests during a ten-minute run. Human user sessions and checks in the target hosting environment remain pending before public service.
 
-[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/11_ui_sql.png) · [Offline review](https://github.com/MRSandyra/NusaLens#lightweight-offline-review)
+[Source & case study](https://github.com/MRSandyra/NusaLens) · [UI preview](https://github.com/MRSandyra/NusaLens/blob/main/reports/figures/20_ui_sql_chart.png) · [Latest evaluation](https://github.com/MRSandyra/NusaLens/blob/main/reports/22_local_operations.md) · [Run locally](https://github.com/MRSandyra/NusaLens#mencoba-nusalens)
 
 **Stack:** Python · PostgreSQL · pgvector · Ollama · FastAPI · Streamlit · Docker
 
@@ -107,9 +108,9 @@ These projects show the range of my work: applied AI, cloud analytics, governed 
 
 - **Problem:** Genre filters alone do not capture the story, themes, and tone that make one title feel similar to another.
 - **Built:** A FastAPI and Streamlit experience where viewers choose up to three familiar titles, search a catalog of **more than 27,000 anime**, and receive visual suggestions with plain-language reasons based on shared genres, themes, or story signals. A popularity-based fallback handles cases without a close content match.
-- **Evidence:** A fresh clone can build and run a deterministic 12-title demo, while tests cover invalid, duplicate, unknown, empty, ranking, and fallback states. The recommender remains content-based: it stores no accounts, watch history, or personal ratings, and full-catalog quality depends on available descriptions and tags.
+- **Evidence:** A fresh clone can build and run a deterministic 12-title demo, with tests for validation, ranking, and fallback states. Offline evaluation reports Precision@K, Recall@K, NDCG@K, coverage, and diversity using **genre overlap as a relevance proxy**; these metrics do not measure observed viewer satisfaction.
 
-[Source](https://github.com/MRSandyra/anime-recommender) · [UI preview](https://github.com/MRSandyra/anime-recommender/blob/master/docs/screenshots/anime-recommender.png) · [Development guide](https://github.com/MRSandyra/anime-recommender/docs/DEVELOPMENT.md)
+[Source](https://github.com/MRSandyra/anime-recommender) · [UI preview](https://github.com/MRSandyra/anime-recommender/blob/master/docs/screenshots/anime-recommender.png) · [Development & evaluation guide](https://github.com/MRSandyra/anime-recommender/blob/master/docs/DEVELOPMENT.md)
 
 **Stack:** Python · TF-IDF · Qdrant · scikit-learn · FastAPI · Streamlit
 
@@ -123,9 +124,9 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 
 | Project | What it demonstrates | Explore |
 |---|---|---|
-| [Fraud & Transaction Risk Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) | Contract-checked Kafka/Spark and Airflow/dbt paths feeding an investigation dashboard; analysis separates a rate spike from its true volume cause. | [Source](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) · [Preview](https://github.com/MRSandyra/fraud-transaction-risk-pipeline/blob/main/docs/dashboard.png) |
+| [Fraud & Transaction Risk Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) | PaySim demonstration with contract-checked Kafka/Spark and Airflow/dbt paths; investigates volume-driven fraud-rate spikes and a misleading NULL merchant bucket. | [Source](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) · [Preview](https://github.com/MRSandyra/fraud-transaction-risk-pipeline/blob/main/docs/dashboard.png) |
 | [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) | Hourly OpenAQ/BMKG pipeline whose quality checks found **25 of 27 nearby stations stale**, turning data quality into a maintenance priority. | [Case study / local app](./jakarta-air-quality-pipeline) |
-| [Wikipedia Edit Stream Analytics](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) | Explainable moderation queue using six transparent signals, a 0–100 score, and 60-second dashboard refreshes. | [Source / local app](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) |
+| [Wikipedia Edit Stream Analytics](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) | Explainable moderation queue with six rules, a 0–100 score, and a triage-quality evaluator. The bundled 20-row evaluation uses synthetic labels; live detection quality needs human-reviewed edits. | [Source / local app](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) · [Evaluation guide](https://github.com/MRSandyra/wikipedia-edit-stream-analytics#evaluating-detection-and-review-recommendations) |
 
 ### Analytics & decision support
 
@@ -142,8 +143,8 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 |---|---|---|
 | [League of Legends Challenger Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) | Time-aware win prediction with a one-time future holdout: **0.784 ROC-AUC at 10 minutes** and **0.867 at 20 minutes**. | [Case study](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Preview](./League%20of%20Legends%20Challenger%20Rank%20Analytics/reports/generated/portfolio-visuals/final_holdout_auc.svg) |
 | [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) | Three-class review triage across **65,543 reviews**; shows why 81.68% accuracy can still mean only **44.91% macro-F1** under heavy imbalance. | [Case study](./Sentiment%20Analysis%20Tokopedia) · [Preview](./Sentiment%20Analysis%20Tokopedia/docs/assets/benchmark-overview.svg) |
-| [Chest X-ray Analysis Research Prototype](./lung-diagnosis) | Laravel/Flask prototype that returns scores for 11 labels from an X-ray and 13 symptom inputs; the reported **0.7586 validation AUC** is internal evidence, not an independent or clinical evaluation. | [Case study / local app](./lung-diagnosis) |
-| [NusaLens](https://github.com/MRSandyra/NusaLens) | Indonesian-language assistant combining SQL and document retrieval, with a clearly documented answer-quality gate that remains unmet. | [Case study](https://github.com/MRSandyra/NusaLens) |
+| [Chest X-ray Web and Model Integration Prototype](./lung-diagnosis) | Connects Laravel uploads and 13 symptom inputs to a Flask/DenseNet-169 service returning scores for 11 labels. Demonstrates component integration; clinical performance remains unvalidated. | [Case study / local app](./lung-diagnosis) |
+| [NusaLens](https://github.com/MRSandyra/NusaLens) | Local research assistant combining public figures and document context, with source inspection and partial-answer flags; simulated evaluation and local operations passed, with human validation and public hosting checks pending. | [Case study](https://github.com/MRSandyra/NusaLens) |
 
 ---
 

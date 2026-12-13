@@ -1,0 +1,9 @@
+# Hugging Face command networking for this trusted project.
+default_permissions = "managed"
+
+[features]
+network_proxy = true
+
+[permissions.managed.network.domains]
+"**.huggingface.co" = "allow"
+"**.hf.co" = "allow"

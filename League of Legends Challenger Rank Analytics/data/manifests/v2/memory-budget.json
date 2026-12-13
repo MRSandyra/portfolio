@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "config_name": "training_v2_memory_budget",
+  "unit": "decimal_bytes",
+  "total_budget_bytes": 12000000000,
+  "worker_job_limit_bytes": 11000000000,
+  "supervisor_reserve_bytes": 1000000000,
+  "normal_total_private_target_bytes": 8000000000,
+  "soft_total_private_bytes": 10000000000,
+  "stop_total_private_bytes": 11000000000,
+  "supervisor_private_stop_bytes": 900000000,
+  "poll_interval_ms": 200,
+  "checkpoint_grace_seconds": 15,
+  "timeout_seconds": 0,
+  "max_parallel_heavy_workers": 1,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "native_limit": {
+    "platform": "Windows x64",
+    "mechanism": "Job Object JOB_OBJECT_LIMIT_JOB_MEMORY",
+    "counter": "worker-and-descendant committed virtual memory",
+    "kill_all_on_supervisor_close": true,
+    "child_breakaway_allowed": false,
+    "assign_before_worker_runs": true
+  },
+  "measurement_notes": [
+    "Worker job capped at 11 GB, reserving 1 GB for the supervisor within the 12 GB budget.",
+    "Committed/private bytes, working set, OS file cache, and shared pages are different counters.",
+    "Supervisor overhead is monitored; the reserve is not a second OS job limit on the shared executor.",
+    "Soft signals require cooperative worker handling; hard job limit remains effective without cooperation.",
+    "Failure to install or verify the job limit must prevent worker startup."
+  ]
+}

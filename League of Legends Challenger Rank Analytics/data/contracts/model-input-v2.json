@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "contract_name": "lol_model_input_features_v2",
+  "status": "preregistered_pending_extractor_implementation",
+  "target": {
+    "name": "win",
+    "definition": "1 iff winningTeam == 100; 0 iff winningTeam == 200",
+    "allowed_values": [
+      0,
+      1
+    ]
+  },
+  "metadata_columns_allowed": [
+    "matchId",
+    "win"
+  ],
+  "models": {
+    "early_10m": {
+      "horizon_minutes": 10,
+      "required_features": [
+        "gold_diff_10",
+        "xp_diff_10",
+        "cs_diff_10",
+        "jungle_cs_diff_10",
+        "level_diff_10",
+        "kill_diff_10",
+        "tower_diff_10",
+        "dragon_diff_10",
+        "herald_diff_10",
+        "baron_diff_10",
+        "first_blood_side_10",
+        "first_dragon_side_10",
+        "first_tower_side_10",
+        "first_herald_side_10"
+      ],
+      "features": {
+        "gold_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "xp_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "cs_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "jungle_cs_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "level_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "kill_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "tower_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "dragon_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "herald_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "baron_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_blood_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_dragon_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_tower_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_herald_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        }
+      },
+      "rules": {
+        "non_numeric_values": "reject",
+        "infinite_values": "reject",
+        "unregistered_model_input_columns": "reject",
+        "outcome_and_metadata_as_predictors": "reject",
+        "all_missing_training_feature": "reject",
+        "partial_missing_values": "train_only_median_imputation",
+        "side_indicator_allowed_values": [
+          -1,
+          0,
+          1
+        ]
+      }
+    },
+    "mid_20m": {
+      "horizon_minutes": 20,
+      "required_features": [
+        "gold_diff_10",
+        "xp_diff_10",
+        "cs_diff_10",
+        "jungle_cs_diff_10",
+        "level_diff_10",
+        "kill_diff_10",
+        "tower_diff_10",
+        "dragon_diff_10",
+        "herald_diff_10",
+        "baron_diff_10",
+        "first_blood_side_10",
+        "first_dragon_side_10",
+        "first_tower_side_10",
+        "first_herald_side_10",
+        "gold_diff_20",
+        "xp_diff_20",
+        "cs_diff_20",
+        "jungle_cs_diff_20",
+        "level_diff_20",
+        "kill_diff_20",
+        "tower_diff_20",
+        "dragon_diff_20",
+        "herald_diff_20",
+        "baron_diff_20",
+        "first_blood_side_20",
+        "first_dragon_side_20",
+        "first_tower_side_20",
+        "first_herald_side_20"
+      ],
+      "features": {
+        "gold_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "xp_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "cs_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "jungle_cs_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "level_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "kill_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "tower_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "dragon_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "herald_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "baron_diff_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_blood_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_dragon_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_tower_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_herald_side_10": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 600000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "gold_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "xp_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "cs_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "jungle_cs_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "level_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "kill_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "tower_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "dragon_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "herald_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "baron_diff_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_blood_side_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_dragon_side_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_tower_side_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        },
+        "first_herald_side_20": {
+          "dtype": "number",
+          "nullable": true,
+          "available_at_ms": 1200000,
+          "orientation": "Team 100 minus Team 200; side indicators +1/-1/0 when known"
+        }
+      },
+      "rules": {
+        "non_numeric_values": "reject",
+        "infinite_values": "reject",
+        "unregistered_model_input_columns": "reject",
+        "outcome_and_metadata_as_predictors": "reject",
+        "all_missing_training_feature": "reject",
+        "partial_missing_values": "train_only_median_imputation",
+        "side_indicator_allowed_values": [
+          -1,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "semantics": {
+    "team_orientation": "Team 100 minus Team 200; one model row per match, no duplicated opposite-side row",
+    "snapshot_selection": "latest unambiguous statistics row at or before cutoff; future rows never used",
+    "max_snapshot_lag_ms": 30000,
+    "max_snapshot_lag_basis": "initial engineering hypothesis, frozen before v2 outcome evaluation",
+    "snapshot_required": "finite nonnegative gold values for all ten participants; conflicting same-time statistics invalidate the point",
+    "missing_values": "preserve null, never silently replace missing statistics with zero during extraction",
+    "cs": "lane minions plus jungle minions across five slots on each side",
+    "towers": "BUILDING_KILL with buildingType == TOWER_BUILDING only",
+    "first_tower": "earliest TOWER_BUILDING event, not every BUILDING_KILL",
+    "building_ownership": "teamId is the destroyed structure side; destruction credited to 300 - teamId when consistent",
+    "unknown_or_conflicting_objective_owner": "affected count difference and first-side feature remain null; do not silently ignore event",
+    "observed_zero": "allowed only when adapter establishes complete event coverage through cutoff",
+    "first_side_zero": "no qualifying event observed in a complete window; unknown owner is null",
+    "short_matches": "exclude from horizons not reached; record exclusion counts",
+    "eligibility_10": "one valid GAME_END, one valid winner, duration >= 10 minutes, valid non-stale 10-minute point",
+    "eligibility_20": "one valid GAME_END, one valid winner, duration >= 20 minutes, valid non-stale 10- and 20-minute points",
+    "changed_from_v1": [
+      "nullable missing statistics",
+      "tower-only building filter",
+      "explicit ambiguous event ownership",
+      "30-second freshness gate"
+    ]
+  },
+  "implementation_status": "extractor implementation remains stage 6; this file alone does not authorize data access"
+}

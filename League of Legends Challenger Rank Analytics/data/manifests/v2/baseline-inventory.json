@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "audit_kind": "training_v2_stage_1_baseline",
+  "captured_at_utc": "2026-12-12T02:01:59.7246294+00:00",
+  "status": "complete",
+  "repository": {
+    "project_root": "D:\\My Life\\Projects\\portfolio\\League of Legends Challenger Rank Analytics",
+    "git_root": "D:/My Life/Projects/portfolio",
+    "commit": "453025ce53a11aad0b7e3033f86e0959938996cc",
+    "branch": "main",
+    "working_tree_status_at_capture": [
+      " M ../README.md",
+      "?? scripts/audit_training_v2_baseline.ps1"
+    ],
+    "preexisting_user_change_observed_before_audit": [
+      " M ../README.md"
+    ],
+    "tracked_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "bytes": 1157,
+        "sha256": "c11d3e0a21c54a6a62accc41f4c49b977a034b18effa3699518eba56f1ecaeee"
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 549,
+        "sha256": "b0305a148260aaa57733960a4d4ae93ec24471cbab5b26cf73e77be7b5953f4f"
+      },
+      {
+        "path": "data/contracts/model-input-v1.json",
+        "bytes": 12277,
+        "sha256": "3d19206ca31ab18d0a6a9040ed4f739b84cd90142f75f2555c0e39b302cc93db"
+      },
+      {
+        "path": "data/manifests/americas-2000.json",
+        "bytes": 2877,
+        "sha256": "df3dcf802db471e69281928a1fd9958dd62206e9f896594c3fd3c45eb3b1b084"
+      },
+      {
+        "path": "data/manifests/americas-300.json",
+        "bytes": 2821,
+        "sha256": "b13fec02f9204a6a809f47ddf70ee3834ef7b34ed7cfc4deb48b106d418e3e38"
+      },
+      {
+        "path": "data/manifests/americas-test-105.json",
+        "bytes": 2826,
+        "sha256": "7fad54a8fbc8ba235db4b2f73272ae29369d2f92bed7f30dd7cab500d5448161"
+      },
+      {
+        "path": "data/manifests/asia-train-105.json",
+        "bytes": 2787,
+        "sha256": "77ce85099574f297f2066981d5a9bcf1e65fe90cc55b0bc0cb6de07b784d57d7"
+      },
+      {
+        "path": "data/manifests/calibration-v1.json",
+        "bytes": 19740,
+        "sha256": "b9c0e8d407bd7f5fde9f93eb1ef6a6cd1645f598973902df84c3993658aee2c8"
+      },
+      {
+        "path": "data/manifests/cohort-policy-v1.json",
+        "bytes": 6804,
+        "sha256": "5a2855bde8ad7db2697cb181ea4d8c1bb368d6c1007bea80fc1f2af993471598"
+      },
+      {
+        "path": "data/manifests/europe-future-500.json",
+        "bytes": 4596,
+        "sha256": "516e1dee45d6a88bccb2855d81f67fc7c2c924835356694f8f4d2dd19066f0d3"
+      },
+      {
+        "path": "data/manifests/europe-test-300.json",
+        "bytes": 2808,
+        "sha256": "9a63530e839038da9c302e65bd22effe2a60c649b2bcbb5dd520c857516ced35"
+      },
+      {
+        "path": "data/manifests/final-models-2000.json",
+        "bytes": 5718,
+        "sha256": "8b83604550d420ef19122550146c5a754cf10aded4257026d1d38dc719fdd49d"
+      },
+      {
+        "path": "data/manifests/final-results-v1.json",
+        "bytes": 12808,
+        "sha256": "ca79208b7c51dccc7d9476d04551f093ed38ab18e94c3865698468258ac66048"
+      },
+      {
+        "path": "data/manifests/future-holdout-release-started-v1.json",
+        "bytes": 828,
+        "sha256": "fc226a5c8e57a2ccba30879776e339d6f1665ef1b1b761535f92cced1ba173fc"
+      },
+      {
+        "path": "data/manifests/future-holdout-release-v1.json",
+        "bytes": 11748,
+        "sha256": "fcfd8fc79d6b074ab547282a1cf33d30453fa96fe66e61c06b2701efa2ca82ec"
+      },
+      {
+        "path": "data/manifests/high-diamond-10m.json",
+        "bytes": 1255,
+        "sha256": "422e18953d2ffb119aec17ac587144b75025f3d98fea1b874313f61c38ddcc78"
+      },
+      {
+        "path": "data/manifests/inference-bundles-v1.json",
+        "bytes": 4093,
+        "sha256": "7af0e028ca8cb0f12aa3ad51db4240267abbe2dc1904f8ea7c9ad25d660a5157"
+      },
+      {
+        "path": "data/manifests/release-readiness-v1.json",
+        "bytes": 2802,
+        "sha256": "abdcaacc8872ba51aa71b9984b02f58dd3ba4eb70beb8c1bc91f3793c2f50cdd"
+      },
+      {
+        "path": "data/sample/events.jsonl",
+        "bytes": 49822,
+        "sha256": "ac993783006a45dbf3e147c64accb7769393ebe38f9be5a099733a830cd251b5"
+      },
+      {
+        "path": "LoL Analytics.ipynb",
+        "bytes": 321792,
+        "sha256": "8ccdb5e0e20cb7ec75d86f1b93c7dd0496514015f2738e60c698082d5ec309d1"
+      },
+      {
+        "path": "notebooks/case_study.ipynb",
+        "bytes": 1459,
+        "sha256": "e6a7c2348f29f686b68aa82ba588ec2d8f5d6af830c5baea69e48b7f45243a73"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 809,
+        "sha256": "9ba3cfca4ae198ed7b6544104a305170bb38fe2f26ac914067d00b25260b4b89"
+      },
+      {
+        "path": "README.md",
+        "bytes": 52510,
+        "sha256": "0e26e6405b9c743f6829676f6ff0db51296df761b3d7f7398bdd91095590ba4b"
+      },
+      {
+        "path": "reports/generated/portfolio-visuals/final_holdout_auc.svg",
+        "bytes": 3553,
+        "sha256": "6cef1bfb591748b66a57f4751efc4a6d809c24d13c2f425ae5e571a33ea6a675"
+      },
+      {
+        "path": "reports/generated/portfolio-visuals/final_holdout_paired_horizons.svg",
+        "bytes": 3086,
+        "sha256": "111f1e9e9aed169d563bbb05100672a120672bf2161c744bbea803823a9b098d"
+      },
+      {
+        "path": "reports/generated/portfolio-visuals/final_holdout_probability_quality.svg",
+        "bytes": 3890,
+        "sha256": "71b32fa8d32b125ed22898ce926631fe3eafd44c382b75a5e6760a4f06335b4d"
+      },
+      {
+        "path": "scripts/generate_sample_fixture.py",
+        "bytes": 3965,
+        "sha256": "a723d3272616158011075979657ba43745cbcba19743649ad9d26f424c700342"
+      },
+      {
+        "path": "src/lol_analytics/__init__.py",
+        "bytes": 203,
+        "sha256": "cac0921970cd2c594770b88ce258b5c4430991d9eb672e92775b2fb12b741018"
+      },
+      {
+        "path": "src/lol_analytics/benchmark.py",
+        "bytes": 8270,
+        "sha256": "1b97aeb7206418f2c06f433af42022756d8f69ef5f00e1fc713ee9dff8816743"
+      },
+      {
+        "path": "src/lol_analytics/calibration.py",
+        "bytes": 17442,
+        "sha256": "467c987be5366182f124fc6f40dba286a55db0ff2aee7a4d2099892d13d67cba"
+      },
+      {
+        "path": "src/lol_analytics/cli.py",
+        "bytes": 28717,
+        "sha256": "09f27ba457d67571c3970cd1968fef6e341a27218abf978a0a25ac184d8f833b"
+      },
+      {
+        "path": "src/lol_analytics/cohort_policy.py",
+        "bytes": 13164,
+        "sha256": "ee9799edac4b2ac7ce8022bf4a3565444727a688da8f093c50b87a4e132ab039"
+      },
+      {
+        "path": "src/lol_analytics/config.py",
+        "bytes": 2437,
+        "sha256": "89bd4bd16cf49489d83a4fe2843bc0e75e87b269581f17d6c92400e2c80adcac"
+      },
+      {
+        "path": "src/lol_analytics/data.py",
+        "bytes": 10092,
+        "sha256": "c951e3eb087f20357693695c78692fddd0b7e138a037bb565b00835159e65ff6"
+      },
+      {
+        "path": "src/lol_analytics/external_validation.py",
+        "bytes": 8202,
+        "sha256": "7671bb07dc9e4b5e935a9767b967268aeef8e8118d406212d8b2ba8deb2b0e57"
+      },
+      {
+        "path": "src/lol_analytics/features.py",
+        "bytes": 7563,
+        "sha256": "1d8de9a973b92300d05f58bf0715b55fb4b3cf3a0db343f52b2ecefded5827b6"
+      },
+      {
+        "path": "src/lol_analytics/final_model.py",
+        "bytes": 10137,
+        "sha256": "47e8d53f7da9b9e88d948084f29c07c706553647c095008283b9c9ea20a39d44"
+      },
+      {
+        "path": "src/lol_analytics/final_results.py",
+        "bytes": 16847,
+        "sha256": "0dc4411cc10b7f8701140858193283c763b99becba9dc86bcba67995557f0b32"
+      },
+      {
+        "path": "src/lol_analytics/future_holdout.py",
+        "bytes": 8696,
+        "sha256": "c638b5aeab2700db8e0f77325751af5e6697cd235649fa3e954456ba6dca67c7"
+      },
+      {
+        "path": "src/lol_analytics/holdout_release.py",
+        "bytes": 18129,
+        "sha256": "787c0888ab13fb6b5b21fbe9dfa938310d6ae0799d9185fdb14668eda9a9e8fe"
+      },
+      {
+        "path": "src/lol_analytics/inference.py",
+        "bytes": 15974,
+        "sha256": "a8c353564cb044344152ed9aeec86c01dda833196fb3b78ccf712973046c09d2"
+      },
+      {
+        "path": "src/lol_analytics/leakage.py",
+        "bytes": 1751,
+        "sha256": "833d97c0ce5f0867ad5ffd2cf46556471696214e3e3bdab35d9f20ee919924a1"
+      },
+      {
+        "path": "src/lol_analytics/metrics.py",
+        "bytes": 1174,
+        "sha256": "ba56b368b0209a46a1b5bfb25c5476271226e1f7efc44f54e8e8767744e83dc7"
+      },
+      {
+        "path": "src/lol_analytics/modeling.py",
+        "bytes": 2780,
+        "sha256": "ee0a9f839bbabf488b3b8e4dc5bc90f6ecee40c969d3ac7c2634e8ff9586d7e8"
+      },
+      {
+        "path": "src/lol_analytics/monitoring.py",
+        "bytes": 25674,
+        "sha256": "14351b856f18bf2607e0077ebc78ff98cd8e44443554c3337c880bf4388e4ba3"
+      },
+      {
+        "path": "src/lol_analytics/nested_validation.py",
+        "bytes": 14325,
+        "sha256": "01a2720f629a207f251ad7a6546bb49d5dbc10b63921f418bc2d2a8c0560260c"
+      },
+      {
+        "path": "src/lol_analytics/pipeline.py",
+        "bytes": 4473,
+        "sha256": "44c301c2dd8c23d72db41a2b9a666cb6f0abd1dea66f761e4a0e009f428e4d50"
+      },
+      {
+        "path": "src/lol_analytics/portfolio_visuals.py",
+        "bytes": 10571,
+        "sha256": "f9e80fa76a61018feeca3d89e4475b48cc96d40beb178abde829580f23b0a15b"
+      },
+      {
+        "path": "src/lol_analytics/quality.py",
+        "bytes": 5768,
+        "sha256": "fd7197b686f52c0de174b151ecc976cbcd158f9e33aeb23a307a57c0c722359f"
+      },
+      {
+        "path": "src/lol_analytics/rank_era_validation.py",
+        "bytes": 17283,
+        "sha256": "8c053456f00cb99c305b3597fbd9f8b54da4456d04fb0d6d9851c008d94afa93"
+      },
+      {
+        "path": "src/lol_analytics/release_readiness.py",
+        "bytes": 20411,
+        "sha256": "880d1aafa41b440f086ff8ceb1b8dac956a47073573ad7b710fc76e3671d3159"
+      },
+      {
+        "path": "src/lol_analytics/reporting.py",
+        "bytes": 13791,
+        "sha256": "9ba7893f8817fe21daaa7349f5cba022026de0321b595b98921d93b8ec54b356"
+      },
+      {
+        "path": "src/lol_analytics/robustness_validation.py",
+        "bytes": 10877,
+        "sha256": "29a50eaf3391bd47dbdae9679dc65ba4c9aab19a4218d4534c9ecb7937b03e2f"
+      },
+      {
+        "path": "src/lol_analytics/shift_validation.py",
+        "bytes": 9354,
+        "sha256": "cd546a1f03ca2ada56d63f53423ec89a46e552b6ea1cc0d98fc5303bd0944168"
+      },
+      {
+        "path": "src/lol_analytics/split.py",
+        "bytes": 2773,
+        "sha256": "96f5065324eed6ad997d223718806abce0305b394db93038b5f596f42945ee40"
+      },
+      {
+        "path": "src/lol_analytics/validation.py",
+        "bytes": 13895,
+        "sha256": "1c9528cd95fab0d42866b181438d4f074f001ac4e746bbab4c01e026c228b813"
+      },
+      {
+        "path": "tests/test_benchmark.py",
+        "bytes": 1138,
+        "sha256": "6667b83c59dfc0f1929ab579fff5114c790984e25dfcd835c17be94c07b08717"
+      },
+      {
+        "path": "tests/test_calibration.py",
+        "bytes": 4796,
+        "sha256": "d0b0b1786a06f84e892c66e06afe5ff8d6962568fd1a0bc30519a628bd0017d3"
+      },
+      {
+        "path": "tests/test_cohort_policy.py",
+        "bytes": 6728,
+        "sha256": "9d02ba15898e89eef80a6eebd2dbf9b1a6d30eba54aa55bddc62541b72d456c8"
+      },
+      {
+        "path": "tests/test_data_acquisition.py",
+        "bytes": 3619,
+        "sha256": "7c834510dda57930a55b0d63cc9cce6bfe082a31e3299a7eeb6cac2094f4f350"
+      },
+      {
+        "path": "tests/test_external_validation.py",
+        "bytes": 2386,
+        "sha256": "34a4954fd8318ce0751996d34b58507de7bcf9b86cc349edef02339224b7d93e"
+      },
+      {
+        "path": "tests/test_feature_availability.py",
+        "bytes": 381,
+        "sha256": "e0c3f162ca40362c57b27f3b00a7dd44a8c553c0719b8a615c73c351a7e7f96f"
+      },
+      {
+        "path": "tests/test_final_model.py",
+        "bytes": 2981,
+        "sha256": "268acfd6e29561b5054fa0f5cb83f4706fd5cec40cb1773b89116214cc28ec9e"
+      },
+      {
+        "path": "tests/test_final_results.py",
+        "bytes": 6047,
+        "sha256": "c754cfb9fb8b6000e7f24168639b112a0bc720971c09adcb212063ee4d626aaf"
+      },
+      {
+        "path": "tests/test_future_holdout.py",
+        "bytes": 5128,
+        "sha256": "6d43da7d25fc5d008f5e77424a1fa904f6245a9a35d285ea90d8b7eaf4c795f8"
+      },
+      {
+        "path": "tests/test_holdout_release.py",
+        "bytes": 4581,
+        "sha256": "0fbd010098c824b0c937a664505d419f8aad763ec82cfa737dd322acbacbd508"
+      },
+      {
+        "path": "tests/test_inference.py",
+        "bytes": 4881,
+        "sha256": "216610abafc9a60bf7af6678cc92493357779eded5c6e85abc96d5a28ad3aaf4"
+      },
+      {
+        "path": "tests/test_leakage.py",
+        "bytes": 1711,
+        "sha256": "f509fb904b008ae90ba11bc69b3933fa14d96c8dfd3ec6f8ced17bd17f888d89"
+      },
+      {
+        "path": "tests/test_metrics.py",
+        "bytes": 697,
+        "sha256": "293bd1411a6e1df45e8e477e689032dfd22858c53ea07d3f54c7349ab4832ef8"
+      },
+      {
+        "path": "tests/test_monitoring.py",
+        "bytes": 4258,
+        "sha256": "ef3d8268c4e877e2b01ff58bff1ce906a45e079651656e0ef22427a41a345c7b"
+      },
+      {
+        "path": "tests/test_nested_validation.py",
+        "bytes": 2936,
+        "sha256": "d5a4117feac2e7fd825541e2f29c045fc05e499446077dc920bda771bc5b0cb6"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "bytes": 989,
+        "sha256": "43c2a91b718339b7072bda5d06c4dee7a14dbd410890d70ef482082e503b42ba"
+      },
+      {
+        "path": "tests/test_portfolio_visuals.py",
+        "bytes": 2655,
+        "sha256": "e2ce604dc448d420ddfcb91f0992fc088bfde96c13f019e9e102983c5b990c0a"
+      },
+      {
+        "path": "tests/test_quality.py",
+        "bytes": 509,
+        "sha256": "40c1d46eb0bfeb531beca8eac225ad74bf6476828af54120a871e43e46377a2a"
+      },
+      {
+        "path": "tests/test_rank_era_validation.py",
+        "bytes": 7668,
+        "sha256": "8d626c359bec9a469b4fb4ccd9e3904841183ae6ad18ad10958c73de8aceb404"
+      },
+      {
+        "path": "tests/test_release_readiness.py",
+        "bytes": 4128,
+        "sha256": "f1acd65cb1be9abd631c49dc48b6933282bfd6e919c2e9da60bb3100ee95a0f7"
+      },
+      {
+        "path": "tests/test_shift_validation.py",
+        "bytes": 2951,
+        "sha256": "539671fd07964ede8863fc7e4d88d671b92c8d5e5ddd6985ae8c22a76ded02cf"
+      },
+      {
+        "path": "tests/test_split.py",
+        "bytes": 2630,
+        "sha256": "33e58940c96850b5dd346b9727748db65741b544bad328056fdb65067597c908"
+      },
+      {
+        "path": "tests/test_time_cutoff.py",
+        "bytes": 1934,
+        "sha256": "f07ed8de8189aeb2e8c503fea0758aa499c0cb71ba2aa187d4ed0753d6a2f5c3"
+      },
+      {
+        "path": "tests/test_validation.py",
+        "bytes": 4990,
+        "sha256": "b9f7d6080dd616a8142352b1a8126dbefeee540f7fab65a6f178462a5d9f0c93"
+      },
+      {
+        "path": "uv.lock",
+        "bytes": 306539,
+        "sha256": "24867f05808af585cf73283170f33533cef0e0dad4b602fb6dc3d3ea626e9cda"
+      }
+    ]
+  },
+  "runtime": {
+    "powershell": "7.7.0",
+    "python_environment": "home = C:\\Users\\User\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\nimplementation = CPython\nuv = 0.13.7\nversion_info = 3.12\ninclude-system-site-packages = false\nprompt = lol-challenger-analytics\n",
+    "python_execution_verified": false,
+    "python_execution_blocker": "venv uv trampoline cannot spawn interpreter: permission denied; base interpreter path access denied",
+    "dependencies": [
+      {
+        "name": "lol-challenger-analytics",
+        "locked": "0.1.0",
+        "installed_metadata": "0.1.0",
+        "matches_lock": true
+      },
+      {
+        "name": "numpy",
+        "locked": "2.5.5",
+        "installed_metadata": "2.5.5",
+        "matches_lock": true
+      },
+      {
+        "name": "pandas",
+        "locked": "2.3.3",
+        "installed_metadata": "2.3.3",
+        "matches_lock": true
+      },
+      {
+        "name": "pyarrow",
+        "locked": "22.0.0",
+        "installed_metadata": "22.0.0",
+        "matches_lock": true
+      },
+      {
+        "name": "scikit-learn",
+        "locked": "1.9.1",
+        "installed_metadata": "1.9.1",
+        "matches_lock": true
+      },
+      {
+        "name": "scipy",
+        "locked": "1.18.1",
+        "installed_metadata": "1.18.1",
+        "matches_lock": true
+      },
+      {
+        "name": "joblib",
+        "locked": "1.6.0",
+        "installed_metadata": "1.6.0",
+        "matches_lock": true
+      },
+      {
+        "name": "datasets",
+        "locked": "4.8.5",
+        "installed_metadata": "4.8.5",
+        "matches_lock": true
+      },
+      {
+        "name": "huggingface-hub",
+        "locked": "1.33.0",
+        "installed_metadata": "1.33.0",
+        "matches_lock": true
+      },
+      {
+        "name": "pytest",
+        "locked": "9.2.0",
+        "installed_metadata": "9.2.0",
+        "matches_lock": true
+      },
+      {
+        "name": "psutil",
+        "locked": "7.2.2",
+        "installed_metadata": "7.2.2",
+        "matches_lock": true
+      }
+    ]
+  },
+  "resources": {
+    "disk_free_bytes": 562312859648,
+    "disk_used_bytes": 115541188608,
+    "memory_snapshot": {
+      "status": "unavailable",
+      "reason": "Access to a CIM resource was not available to the client."
+    },
+    "budget_bytes": 12000000000,
+    "memory_limiter_installed": false
+  },
+  "v1": {
+    "status": "final_holdout_consumed",
+    "release_count": 1,
+    "immutability_policy": {
+      "additional_holdout_evaluation_allowed": false,
+      "generated_artifacts_verified_by_checksum": true,
+      "post_release_calibrator_tuning_allowed": false,
+      "post_release_feature_selection_allowed": false,
+      "post_release_model_tuning_allowed": false,
+      "post_release_threshold_tuning_allowed": false,
+      "predictions_recomputed_in_phase6": false,
+      "raw_holdout_read_in_phase6": false
+    },
+    "cohorts": [
+      {
+        "key": "development_americas_2000",
+        "role": "development",
+        "units": 2000,
+        "unit_name": "matches",
+        "manifest": "data/manifests/americas-2000.json",
+        "raw_path_from_manifest": "data/raw/events_americas_2000.parquet",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      },
+      {
+        "key": "diagnostic_americas_test_105",
+        "role": "diagnostic_external",
+        "units": 105,
+        "unit_name": "matches",
+        "manifest": "data/manifests/americas-test-105.json",
+        "raw_path_from_manifest": "data/raw/events_americas_test_105.parquet",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      },
+      {
+        "key": "diagnostic_asia_105",
+        "role": "diagnostic_external",
+        "units": 105,
+        "unit_name": "matches",
+        "manifest": "data/manifests/asia-train-105.json",
+        "raw_path_from_manifest": "data/raw/events_asia_train_105.parquet",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      },
+      {
+        "key": "diagnostic_diamond_historical_9879",
+        "role": "diagnostic_external",
+        "units": 9879,
+        "unit_name": "rows",
+        "manifest": "data/manifests/high-diamond-10m.json",
+        "raw_path_from_manifest": "data/raw/high-diamond-10m/high_diamond_ranked_10min.csv",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      },
+      {
+        "key": "diagnostic_europe_test_300",
+        "role": "diagnostic_external",
+        "units": 300,
+        "unit_name": "matches",
+        "manifest": "data/manifests/europe-test-300.json",
+        "raw_path_from_manifest": "data/raw/events_europe_test_300.parquet",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      },
+      {
+        "key": "future_europe_500",
+        "role": "future_holdout",
+        "units": 500,
+        "unit_name": "matches",
+        "manifest": "data/manifests/europe-future-500.json",
+        "raw_path_from_manifest": "data/raw/events_europe_future_500.parquet",
+        "raw_file_accessed": false,
+        "training_v2_authorized": false
+      }
+    ],
+    "holdout_period_from_manifest_only": {
+      "end": "2025-05-16T03:43:07.584+07:00",
+      "start": "2025-05-01T15:13:47.501+07:00"
+    },
+    "manifest_binding_checks": [
+      {
+        "path": "data/manifests/americas-2000.json",
+        "expected_sha256": "df3dcf802db471e69281928a1fd9958dd62206e9f896594c3fd3c45eb3b1b084",
+        "actual_sha256": "df3dcf802db471e69281928a1fd9958dd62206e9f896594c3fd3c45eb3b1b084",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/americas-test-105.json",
+        "expected_sha256": "7fad54a8fbc8ba235db4b2f73272ae29369d2f92bed7f30dd7cab500d5448161",
+        "actual_sha256": "7fad54a8fbc8ba235db4b2f73272ae29369d2f92bed7f30dd7cab500d5448161",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/asia-train-105.json",
+        "expected_sha256": "77ce85099574f297f2066981d5a9bcf1e65fe90cc55b0bc0cb6de07b784d57d7",
+        "actual_sha256": "77ce85099574f297f2066981d5a9bcf1e65fe90cc55b0bc0cb6de07b784d57d7",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/high-diamond-10m.json",
+        "expected_sha256": "422e18953d2ffb119aec17ac587144b75025f3d98fea1b874313f61c38ddcc78",
+        "actual_sha256": "422e18953d2ffb119aec17ac587144b75025f3d98fea1b874313f61c38ddcc78",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/europe-test-300.json",
+        "expected_sha256": "9a63530e839038da9c302e65bd22effe2a60c649b2bcbb5dd520c857516ced35",
+        "actual_sha256": "9a63530e839038da9c302e65bd22effe2a60c649b2bcbb5dd520c857516ced35",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/europe-future-500.json",
+        "expected_sha256": "516e1dee45d6a88bccb2855d81f67fc7c2c924835356694f8f4d2dd19066f0d3",
+        "actual_sha256": "516e1dee45d6a88bccb2855d81f67fc7c2c924835356694f8f4d2dd19066f0d3",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/future-holdout-release-v1.json",
+        "expected_sha256": "fcfd8fc79d6b074ab547282a1cf33d30453fa96fe66e61c06b2701efa2ca82ec",
+        "actual_sha256": "fcfd8fc79d6b074ab547282a1cf33d30453fa96fe66e61c06b2701efa2ca82ec",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/future-holdout-release-started-v1.json",
+        "expected_sha256": "fc226a5c8e57a2ccba30879776e339d6f1665ef1b1b761535f92cced1ba173fc",
+        "actual_sha256": "fc226a5c8e57a2ccba30879776e339d6f1665ef1b1b761535f92cced1ba173fc",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/inference-bundles-v1.json",
+        "expected_sha256": "7af0e028ca8cb0f12aa3ad51db4240267abbe2dc1904f8ea7c9ad25d660a5157",
+        "actual_sha256": "7af0e028ca8cb0f12aa3ad51db4240267abbe2dc1904f8ea7c9ad25d660a5157",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/calibration-v1.json",
+        "expected_sha256": "b9c0e8d407bd7f5fde9f93eb1ef6a6cd1645f598973902df84c3993658aee2c8",
+        "actual_sha256": "b9c0e8d407bd7f5fde9f93eb1ef6a6cd1645f598973902df84c3993658aee2c8",
+        "passed": true
+      },
+      {
+        "path": "data/manifests/final-models-2000.json",
+        "expected_sha256": "8b83604550d420ef19122550146c5a754cf10aded4257026d1d38dc719fdd49d",
+        "actual_sha256": "8b83604550d420ef19122550146c5a754cf10aded4257026d1d38dc719fdd49d",
+        "passed": true
+      }
+    ],
+    "artifact_checks": [
+      {
+        "path": "artifacts/future-holdout-release-v1/future_holdout_report.md",
+        "exists": true,
+        "expected_bytes": 863,
+        "actual_bytes": 863,
+        "expected_sha256": "90fcfa09e99a52b3bfd5cb9c57fa66e2e0eecc5cb1d5c71392a4f4429f480233",
+        "actual_sha256": "90fcfa09e99a52b3bfd5cb9c57fa66e2e0eecc5cb1d5c71392a4f4429f480233",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/future-holdout-release-v1/holdout_paired_predictions.csv",
+        "exists": true,
+        "expected_bytes": 23113,
+        "actual_bytes": 23113,
+        "expected_sha256": "5c1f3026bb8afcc7b4557b46da541d5997c20983b1da9fa03b94ba5d2d1a1296",
+        "actual_sha256": "5c1f3026bb8afcc7b4557b46da541d5997c20983b1da9fa03b94ba5d2d1a1296",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/final-models-2000/final_model_10m.joblib",
+        "exists": true,
+        "expected_bytes": 1741,
+        "actual_bytes": 1741,
+        "expected_sha256": "2c7b45ece544f9a96966204781eaae700a9bec9b10cb06c89ee239786167623c",
+        "actual_sha256": "2c7b45ece544f9a96966204781eaae700a9bec9b10cb06c89ee239786167623c",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/inference-bundles-v1/inference_bundle_10m.joblib",
+        "exists": true,
+        "expected_bytes": 2462,
+        "actual_bytes": 2462,
+        "expected_sha256": "0efe58d20f63471e79e4eb9c7033addb75d12eb17452da52fe9a08dc23fb1147",
+        "actual_sha256": "0efe58d20f63471e79e4eb9c7033addb75d12eb17452da52fe9a08dc23fb1147",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/future-holdout-release-v1/holdout_predictions_10m.csv",
+        "exists": true,
+        "expected_bytes": 48366,
+        "actual_bytes": 48366,
+        "expected_sha256": "bf9f5475ac36d3030c39a348087d3d906d1d6593aab8353c5632c02533028208",
+        "actual_sha256": "bf9f5475ac36d3030c39a348087d3d906d1d6593aab8353c5632c02533028208",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/final-models-2000/final_model_20m.joblib",
+        "exists": true,
+        "expected_bytes": 2257,
+        "actual_bytes": 2257,
+        "expected_sha256": "a55de97ab86716fdd68c9544d3138d30173e66fabcf720487f119bee6c92e088",
+        "actual_sha256": "a55de97ab86716fdd68c9544d3138d30173e66fabcf720487f119bee6c92e088",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/inference-bundles-v1/inference_bundle_20m.joblib",
+        "exists": true,
+        "expected_bytes": 3125,
+        "actual_bytes": 3125,
+        "expected_sha256": "a0218a3b98e04002006b062d463b7e7ea8dec6ecb4b6cde5489e316f1475b555",
+        "actual_sha256": "a0218a3b98e04002006b062d463b7e7ea8dec6ecb4b6cde5489e316f1475b555",
+        "passed": true,
+        "content_parsed": false
+      },
+      {
+        "path": "artifacts/future-holdout-release-v1/holdout_predictions_20m.csv",
+        "exists": true,
+        "expected_bytes": 39404,
+        "actual_bytes": 39404,
+        "expected_sha256": "a9fbc1386fe622c0e1aac8320613ba7ebf75d81186c46fb0567519e5c68cb580",
+        "actual_sha256": "a9fbc1386fe622c0e1aac8320613ba7ebf75d81186c46fb0567519e5c68cb580",
+        "passed": true,
+        "content_parsed": false
+      }
+    ]
+  },
+  "v2_output_locations": {
+    "audit_manifests": "data/manifests/v2",
+    "feature_contract_proposed": "data/contracts/model-input-v2.json",
+    "features_proposed": "data/processed/v2/features",
+    "checkpoints_proposed": "artifacts/training-v2/<run-id>/checkpoints",
+    "profiles_proposed": "artifacts/training-v2/<run-id>/profiles",
+    "models_proposed": "artifacts/training-v2/<run-id>/models",
+    "reports": "reports/training-v2"
+  },
+  "side_effects": {
+    "raw_files_opened": false,
+    "raw_holdout_opened": false,
+    "model_deserialization_performed": false,
+    "training_performed": false,
+    "event_download_performed": false,
+    "dependencies_installed": false
+  }
+}

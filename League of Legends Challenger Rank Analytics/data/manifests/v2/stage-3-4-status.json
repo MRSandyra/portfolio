@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-12T02:52:36.7798353+00:00",
+  "user_facing_date_wib": "2026-12-12",
+  "stage_3": {
+    "status": "rules_frozen_pending_real_cohort_enrollment",
+    "protocol_freeze": "data/manifests/v2/protocol-freeze.json",
+    "frozen_configurations": 4,
+    "evidence_bindings": 7,
+    "actual_match_ids_enrolled": 0,
+    "actual_split_boundaries_utc": null,
+    "real_data_training_ready": false,
+    "tests_passed": 16
+  },
+  "stage_4": {
+    "status": "implemented_and_validated_with_synthetic_workers",
+    "total_budget_bytes": 12000000000,
+    "requested_worker_commit_limit_bytes": 11000000000,
+    "effective_worker_commit_limit_bytes": 10999996416,
+    "supervisor_reserve_bytes": 1000000000,
+    "supervisor_separately_os_capped": false,
+    "soft_threshold_bytes": 10000000000,
+    "stop_threshold_bytes": 11000000000,
+    "normal_target_bytes": 8000000000,
+    "poll_interval_ms": 200,
+    "checkpoint_grace_seconds": 15,
+    "max_parallel_heavy_workers": 1,
+    "tests_passed": 37,
+    "largest_stress_job_limit_bytes": 402653184,
+    "largest_sampled_worker_private_bytes": 349360128.0,
+    "default_limit_installation_tested": true,
+    "full_12_GB_allocation_stress_performed": false,
+    "native_peak_counter_is_successful_allocation_proof": false,
+    "physical_ram_or_os_cache_is_not_identical_to_commit_limit": true,
+    "pipeline_checkpoint_resume_implemented": false
+  },
+  "integrity": {
+    "status": "passed",
+    "tracked_v1_files_unchanged": 81,
+    "manifest_bindings_unchanged": 11,
+    "frozen_v1_artifacts_unchanged": 8,
+    "frozen_v2_bindings_verified": 11,
+    "powershell_files_parsed": 7,
+    "parse_errors": 0
+  },
+  "code_bindings": [
+    {
+      "path": "scripts/TrainingV2.Protocol.psm1",
+      "sha256": "faff07178991e3f3bb349d71404cb5a0caeaedde4b29a8e553b342f5ddd72523"
+    },
+    {
+      "path": "scripts/freeze_training_v2_protocol.ps1",
+      "sha256": "5dca6225614cc31334c84413566f9939d98a76f71b9da820e0cbffdf008e180b"
+    },
+    {
+      "path": "scripts/windows/V2MemoryJob.cs",
+      "sha256": "7034e2a02535e651646408d347d46f8d00eac308bd104baaf2d09fde0b1e59cf"
+    },
+    {
+      "path": "scripts/TrainingV2.Memory.psm1",
+      "sha256": "945128117bb4e7f1bb5a539a935f5af36dfc4f51ba800bc0788d568d7152102a"
+    },
+    {
+      "path": "scripts/invoke_training_v2_memory.ps1",
+      "sha256": "f417596f57fb400ad11b098a4d2241e08018fbc5de421552dd7c80269861e829"
+    },
+    {
+      "path": "tests/test_training_v2_protocol.ps1",
+      "sha256": "e7707a969c162a79ddc2e4e7657c666c3c01b296d1029378a50b9188ba1c2ef5"
+    },
+    {
+      "path": "tests/test_training_v2_memory.ps1",
+      "sha256": "72e7a280d1b429766474c24e70805b51144e15c06e8ad3902917fb34816711cc"
+    },
+    {
+      "path": "tests/fixtures/V2MemoryAllocation.cs",
+      "sha256": "b13e9f4ae9bfe1ba55b2fd619c2b36d2ddd5f291f8536a9e6d2df8d8b0d4d2d5"
+    },
+    {
+      "path": "tests/fixtures/V2NamedMutexHolder.cs",
+      "sha256": "45a68b235e8b63f497f9effe49266010603bd4ad52c8a69b2d332782488636e6"
+    },
+    {
+      "path": "tests/fixtures/v2_memory_worker.ps1",
+      "sha256": "dc47d03ca2ee205b294335d160b24891f8f806b943479911ec2771fb49fa8db4"
+    }
+  ],
+  "test_report_bindings": [
+    {
+      "path": "artifacts/training-v2/protocol-tests-c06d18705d5543958c2888aa4ecb0550/protocol-tests.json",
+      "sha256": "1cced4afa52c98cc593f6fa4ae350401f5c0614cc2bb9152d81cd2cbba29d79e"
+    },
+    {
+      "path": "artifacts/training-v2/memory-tests-0c3aafcd6b244e4c8042edd4609da23a/memory-tests.json",
+      "sha256": "02d652891b8f88e9594cee86cb3bd2079d4613ea8707ffb91922b54c6d018bc9"
+    }
+  ],
+  "test_check_names": {
+    "protocol": [
+      "separate_14_and_28_feature_horizons",
+      "early_inputs_exclude_future_and_outcome_metadata",
+      "worker_plus_supervisor_budget_is_12_decimal_GB",
+      "no_implicit_real_data_admission",
+      "deterministic_70_15_15_split_from_unsorted_metadata",
+      "splitting_metadata_does_not_authorize_training",
+      "rank_boundaries_use_exact_integer_percentages",
+      "timestamp_ties_preserve_disjoint_complete_membership",
+      "all_boundary_ties_move_to_later_partition",
+      "duplicate_match_identity_rejected",
+      "outcome_columns_rejected_by_splitter",
+      "seconds_instead_of_epoch_milliseconds_rejected",
+      "empty_partitions_from_timestamp_ties_rejected",
+      "v1_holdout_role_not_overridden",
+      "unknown_real_cohort_rejected",
+      "freeze_verification_is_idempotent_and_does_not_rewrite"
+    ],
+    "memory": [
+      "default-budget_assigned_before_worker_execution",
+      "default-budget_native_limit_installed_and_cleanup",
+      "default_12_GB_budget_uses_11_GB_job_plus_supervisor_reserve",
+      "default_control_thresholds_match_frozen_10_GB_and_11_GB_rules",
+      "thread_limits_applied_to_worker_environment",
+      "fixture_performs_no_training_or_raw_data_access",
+      "hard-limit_assigned_before_worker_execution",
+      "hard-limit_native_limit_installed_and_cleanup",
+      "kernel_rejects_allocation_without_cooperative_worker",
+      "denied_commit_does_not_increase_worker_private_commit",
+      "hard_limit_exercised_near_configured_commit_cap",
+      "shared-child-limit_assigned_before_worker_execution",
+      "shared-child-limit_native_limit_installed_and_cleanup",
+      "descendant_is_in_same_monitored_job",
+      "parent_and_child_share_one_commit_limit",
+      "parent_commit_reduces_child_capacity_and_failed_commit_is_not_retained",
+      "cooperative-stop_assigned_before_worker_execution",
+      "cooperative-stop_native_limit_installed_and_cleanup",
+      "soft_and_critical_control_signals_delivered",
+      "cooperative_fixture_checkpoints_and_stops",
+      "resource_checkpoint_is_not_misrepresented_as_pipeline_resume",
+      "noncooperative-grace_assigned_before_worker_execution",
+      "noncooperative-grace_native_limit_installed_and_cleanup",
+      "noncooperative_worker_terminated_after_grace",
+      "orphan-timeout_assigned_before_worker_execution",
+      "orphan-timeout_native_limit_installed_and_cleanup",
+      "supervisor_waits_for_descendant_after_root_exits",
+      "closing_job_handle_kills_remaining_descendants",
+      "invalid-budget_fails_before_worker_start",
+      "invalid-budget_creates_no_run_directory",
+      "real-data-gate_fails_before_worker_start",
+      "real-data-gate_creates_no_run_directory",
+      "untrusted-worker_fails_before_worker_start",
+      "untrusted-worker_creates_no_run_directory",
+      "existing-output_fails_before_worker_start",
+      "concurrent_heavy_run_rejected_by_named_mutex",
+      "concurrent_rejection_starts_no_worker_and_creates_no_output"
+    ]
+  },
+  "known_prerequisites": [
+    "Real source allowlist and new cohort membership not yet verified",
+    "Python interpreter startup denied by current environment",
+    "Shell HTTPS networking denied by current environment",
+    "Stage 5 streaming/checkpoint pipeline and stage 6 extractor still pending"
+  ],
+  "side_effects": {
+    "event_download_performed": false,
+    "real_training_performed": false,
+    "raw_v1_holdout_opened": false,
+    "models_deserialized": false,
+    "v1_files_modified": false,
+    "dependencies_or_permissions_changed": false
+  }
+}

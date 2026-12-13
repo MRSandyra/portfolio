@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "authorized_documentation_update",
+  "authorization": "User explicitly requested README comparison of final v1/v3, fair baseline, improvements and limitations",
+  "captured_at_utc": "2026-12-13T04:35:06.917116+00:00",
+  "previous_snapshot": {
+    "path": "README.md",
+    "sha256": "e807f2bae782d2478efe4fa9f176ed0000ce46afb0a0f2e52f81bd22f189b458"
+  },
+  "previous_readme": {
+    "path": "reports/training-v3/documentation-history/README.before-comparison-2026-12-13.md",
+    "sha256": "e807f2bae782d2478efe4fa9f176ed0000ce46afb0a0f2e52f81bd22f189b458"
+  },
+  "updated_readme": {
+    "path": "README.md",
+    "sha256": "4bf053bb03513dc2baa77f794f8106307932530a3e5b880130fbc042a7362bc1"
+  },
+  "prior_documentation_update": {
+    "path": "data/manifests/v3/documentation-update.json",
+    "sha256": "70ba23f80cd4d316e4aee91e61dcb1b2314de7da22009078b6aa024082360b39"
+  },
+  "reference_completion": {
+    "path": "data/manifests/v3/completion.json",
+    "sha256": "51a8984bd7a6e322a5368f3e5305a086b2c0c761a20159ab5230c48daff54e58"
+  },
+  "reference_reaudit": {
+    "path": "data/manifests/v3/reaudit-2026-12-13.json",
+    "sha256": "4723274ed231ddd39bb8e91e03d1d57d2909aee3ca35757418e0b2e1e2b70a4b"
+  },
+  "source_results": [
+    {
+      "path": "data/manifests/final-results-v1.json",
+      "sha256": "ca79208b7c51dccc7d9476d04551f093ed38ab18e94c3865698468258ac66048"
+    },
+    {
+      "path": "data/manifests/v3/final-results-v3.json",
+      "sha256": "5311b877c8238496e2ed4d197c2a650d55a3e59ae80ebea64c0cf2d51af7a2fa"
+    }
+  ],
+  "historical_manifests_rewritten": false,
+  "source_data_changed": false,
+  "models_refitted": false,
+  "predictions_recomputed": false,
+  "legacy_verifier_scope": "The frozen v3 verifier checks the release-time README. This documentation-aware verification resolves that exact old hash to previous_readme and separately verifies the live updated_readme; no historical binding is rewritten.",
+  "verification": {
+    "status": "passed",
+    "checks": {
+      "historical_readme_preserved_byte_for_byte": true,
+      "historical_evidence_bindings_unchanged": true,
+      "frozen_code_fingerprints_71_files_unchanged": true,
+      "protected_v1_v2_snapshot_unchanged": true,
+      "models_predictions_and_metrics_unchanged": true,
+      "ten_numeric_comparison_rows_match_manifests": true,
+      "paired_interpretation_matches_intervals": true,
+      "local_readme_links_and_anchors_valid": true
+    },
+    "numeric_rows": 10,
+    "local_links_and_anchors": 48,
+    "unique_evidence_bindings_verified": 41
+  },
+  "verification_implementation": {
+    "path": "artifacts/training-v3/readme-comparison-2026-12-13/verify-documentation.py",
+    "sha256": "a537aefcdcf076ad27e9ca17c48e82b50b13395f1280abc34270028f45931aaa"
+  }
+}

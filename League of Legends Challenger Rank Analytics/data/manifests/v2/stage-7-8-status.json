@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-12T05:07:52.294662+00:00",
+  "user_facing_date_wib": "2026-12-12",
+  "status": "stage_7_complete_stage_8_blocked",
+  "stage_7": {
+    "status": "complete",
+    "accepted_complete": true,
+    "python_tests_passed": 186,
+    "protocol_checks_passed": 16,
+    "native_memory_checks_passed": 49,
+    "total_checks_passed": 251,
+    "io_audit": {
+      "limitation": "Not an OS sandbox; arbitrary native access and child-process hooks are not fully observed. Children in these tests run fixed synthetic code and remain in the memory Job Object.",
+      "python_and_reader_read_checks": 3432,
+      "scope": "CPython audit events plus common pandas/Arrow reader wrappers in the pytest parent process",
+      "violation_count": 0,
+      "violations": [],
+      "write_checks": 2889
+    },
+    "scope": "Complete project pytest suite on synthetic fixtures under Windows memory supervision",
+    "synthetic_model_fits_performed": true,
+    "real_data_training_performed": false
+  },
+  "stage_8": {
+    "status": "blocked",
+    "accepted_complete": false,
+    "profiling_performed": false,
+    "actual_real_matches_processed": 0,
+    "real_baseline_training_performed": false,
+    "preflight": {
+      "actual_real_matches_processed": 0,
+      "actual_real_training_performed": false,
+      "blockers": [
+        "No exact real match-ID allowlist and cohort membership enrolled",
+        "Frozen policy does not authorize real event parsing",
+        "Real-source enrollment verifier and Hugging Face event adapter are not integrated",
+        "Worker HTTPS metadata access is not verified"
+      ],
+      "disk_free_bytes": 562256687104,
+      "enrolled_real_cohorts": 0,
+      "frozen_policy_changed": false,
+      "holdout_opened": false,
+      "metadata_network_probe": {
+        "endpoint": "https://huggingface.co/api/datasets/gptilt/lol-basic-matches-challenger-10k/revision/af4114853dee536a25dc731b6e7ec1336db13196",
+        "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>",
+        "error_type": "URLError",
+        "event_data_requested": false,
+        "status": "blocked"
+      },
+      "planned_development_matches_max": 500,
+      "planned_development_matches_min": 200,
+      "profiling_performed": false,
+      "required_before_profiling": [
+        "Worker HTTPS access",
+        "Exact source allowlist disjoint from all excluded v1 IDs",
+        "Immutable new enrollment manifest and metadata-only temporal memberships",
+        "Tested real-source verifier/adapter and Windows limited worker"
+      ],
+      "schema_version": 1,
+      "source_candidate": {
+        "authorized": false,
+        "dataset": "gptilt/lol-basic-matches-challenger-10k",
+        "revision": "af4114853dee536a25dc731b6e7ec1336db13196",
+        "role": "metadata_index_candidate_only"
+      },
+      "source_event_open_attempted": false,
+      "stage": 8,
+      "status": "blocked",
+      "training_ready": false
+    },
+    "metadata_revision_reverified_this_turn": false
+  },
+  "resources": {
+    "total_budget_bytes": 12000000000,
+    "worker_job_limit_bytes": 10999996416,
+    "supervisor_reserve_bytes": 1000000000,
+    "peak_worker_private_bytes_sampled": 349360128,
+    "peak_total_private_bytes_sampled": 448884736,
+    "peak_total_working_set_bytes_sampled": 682622976,
+    "duration_seconds": 37.012686,
+    "active_worker_processes_at_end": 0
+  },
+  "resource_measurements_scope": "Synthetic audit only; not stage-8 real-development profiling",
+  "integrity": {
+    "status": "passed",
+    "captured_at_utc": "2026-12-12T05:04:50.6653322+00:00",
+    "tracked_v1_files_unchanged": 81,
+    "v1_manifest_bindings_unchanged": 11,
+    "frozen_v1_artifacts_unchanged": 8,
+    "frozen_v2_bindings_verified": 11,
+    "powershell_files_parsed": 5,
+    "parse_errors": 0,
+    "raw_v1_holdout_opened": false
+  },
+  "code_bindings": [
+    {
+      "path": "src/lol_analytics/training_v2/__init__.py",
+      "sha256": "d40f1c2ddbc1db401f799011d9718fae72194b356223ad74ac77bf4993dbfdaa"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/__main__.py",
+      "sha256": "4562a95b2dda4b35f5405883cfe50837b44e00c107720dfb53a73dbafa60bdf7"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/governance.py",
+      "sha256": "3ab571461fd40ec15d49a419b01ba7459c00a826a93b7794c1043fd3273a1035"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/features.py",
+      "sha256": "91d530cd929af6a971f52f69deb931a8f6c992bef4a115f71515488ad106b846"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/streaming.py",
+      "sha256": "8a2950177703d1ae094fa93bc89fe23490560b757c061c74747a1f80ae3ff074"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/auditing.py",
+      "sha256": "d4ed9ffd3901a102c3a3b99251d216676133207e0ffc2b7017f589b1a82cfbd1"
+    },
+    {
+      "path": "src/lol_analytics/training_v2/preflight.py",
+      "sha256": "a995044bf14bf4d5551137463a9876c6630a7458a521431c13bb2f6801bb85d8"
+    },
+    {
+      "path": "scripts/audit_training_v2_stage7.py",
+      "sha256": "a5db24252bd174e6ee64d586c05584bbffd34645ab2c5057f65a5f0659b77cb0"
+    },
+    {
+      "path": "scripts/preflight_training_v2_stage8.py",
+      "sha256": "b86ba2294768801bcfd69f07f810e4719fd20e78a73b6b96df55ec8b6f62622f"
+    },
+    {
+      "path": "scripts/run_training_v2_audit.ps1",
+      "sha256": "416df87b3995ec7f6635530fefdb8c84dab35133554f0bf14073c1b2c11aa2df"
+    },
+    {
+      "path": "tests/fixtures/v2_stage7_worker.ps1",
+      "sha256": "4d7600ac0457a4569d404603a6efcd7232b30431418074728d89fc90f99fc416"
+    },
+    {
+      "path": "tests/test_training_v2_auditing.py",
+      "sha256": "a71340e7b1633a25256fe34bc1db74da9b6806503db32f2442f2ab89793deedc"
+    },
+    {
+      "path": "scripts/TrainingV2.Memory.psm1",
+      "sha256": "b74d71af83cbd853d792fbe38771da43fb8ed652244f3ab795cc92d53b61c337"
+    },
+    {
+      "path": "scripts/invoke_training_v2_memory.ps1",
+      "sha256": "9b98aecaf2750a8169f715a5cc13ad1862ba459efd6ca92e5cf1959cee72de6c"
+    },
+    {
+      "path": "scripts/TrainingV2.Protocol.psm1",
+      "sha256": "faff07178991e3f3bb349d71404cb5a0caeaedde4b29a8e553b342f5ddd72523"
+    },
+    {
+      "path": "scripts/windows/V2MemoryJob.cs",
+      "sha256": "7034e2a02535e651646408d347d46f8d00eac308bd104baaf2d09fde0b1e59cf"
+    },
+    {
+      "path": "tests/test_training_v2_memory.ps1",
+      "sha256": "648c42a912088af5c7414b5ba334c26f3bdc17df5c61eba99b20e0aedd7d371a"
+    },
+    {
+      "path": "tests/test_training_v2_protocol.ps1",
+      "sha256": "e7707a969c162a79ddc2e4e7657c666c3c01b296d1029378a50b9188ba1c2ef5"
+    },
+    {
+      "path": "tests/test_training_v2_features.py",
+      "sha256": "63056d34fbfc78826c320074597de27b5b39d9f685d3f0df507fa0705052b6ac"
+    },
+    {
+      "path": "tests/test_training_v2_streaming.py",
+      "sha256": "89f15550d33333511cab19e14fd97ec2c0d7559012ec0b4f83a154a55b4feb63"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "artifacts/training-v2/stage7-audit-56f0d1334f724ee88ce3b18c1ae41e1f/run-summary.json",
+      "sha256": "8304300506387c6f706941d584b7b0b6554ab34e1061ca432765e5c16281b15a"
+    },
+    {
+      "path": "artifacts/training-v2/stage7-audit-56f0d1334f724ee88ce3b18c1ae41e1f/worker/audit-report.json",
+      "sha256": "445243d3252ea37cf0dcc17fb90e87340c11ac6e227ad7fcd3a605900efc0dc1"
+    },
+    {
+      "path": "artifacts/training-v2/stage7-audit-56f0d1334f724ee88ce3b18c1ae41e1f/worker/junit.xml",
+      "sha256": "b2090a57fc0cc5024f33a561ef14cf77fa8a822cc8333dc2ef24601b9497efb1"
+    },
+    {
+      "path": "artifacts/training-v2/stage7-audit-56f0d1334f724ee88ce3b18c1ae41e1f/worker/pytest-output.log",
+      "sha256": "58eb351d683f3ea6fcd444c45d2a83e998dd4db96a71e8aaa153d30ccc0c05dd"
+    },
+    {
+      "path": "artifacts/training-v2/stage7-audit-56f0d1334f724ee88ce3b18c1ae41e1f/integrity.json",
+      "sha256": "f15d0033ca44ba410376c80d41e2608b6f2ee9b1eaef6d38e6f4589fc330620e"
+    },
+    {
+      "path": "artifacts/training-v2/protocol-tests-e139fcab33fe41be951a0cef09f6ada6/protocol-tests.json",
+      "sha256": "2ab8c901aad6b8c0ef3bf6bd041b6c06f33bcbf4036b8c7c87709f909c58452e"
+    },
+    {
+      "path": "artifacts/training-v2/memory-tests-1811c44444de440b9c6738ab8e0715c8/memory-tests.json",
+      "sha256": "880c09b83afbae3c26ea2e48f22cd3772665c3ca65797ec5afe637f439ae9c9e"
+    },
+    {
+      "path": "artifacts/training-v2/stage8-preflight-b5c3fb8fdb1644d78aab3a65c0113702/preflight.json",
+      "sha256": "479eb4e498074ba7947dce5ee468dde60e810edc7e75f10e527ce0a6e6c5f1ee"
+    },
+    {
+      "path": "data/manifests/v2/protocol-freeze.json",
+      "sha256": "ed50389bd325792708b389d6660c3b6d15d3b1c1f76b1acf600c67986aa1d5f4"
+    },
+    {
+      "path": "data/manifests/v2/baseline-inventory.json",
+      "sha256": "1bfd150098cb5e16c6710afe3b43a8ebe2fd86a8d04f64e1db86196f0a2318f7"
+    },
+    {
+      "path": "reports/training-v2/stage-7-8-report.md",
+      "sha256": "bf0a060da78cc63e86391e0f3a7af82b16c78b7d56cb4600758e33a4d10886c4"
+    }
+  ],
+  "frozen_protocol_changed": false,
+  "enrolled_real_cohorts": 0,
+  "real_data_training_ready": false,
+  "side_effects": {
+    "huggingface_event_streaming_performed": false,
+    "real_model_training_performed": false,
+    "raw_v1_holdout_opened": false,
+    "frozen_v1_models_deserialized": false,
+    "v1_files_modified": false,
+    "dependencies_installed": false,
+    "permanent_security_policy_changed": false
+  },
+  "next_required": [
+    "Worker HTTPS access to Hugging Face",
+    "Exact metadata allowlist and verified disjoint cohort memberships",
+    "Immutable source enrollment with tested verifier and event adapter",
+    "Profile 200-500 admitted development matches under the tested limiter"
+  ]
+}

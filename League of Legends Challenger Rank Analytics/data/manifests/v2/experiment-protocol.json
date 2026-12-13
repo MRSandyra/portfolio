@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "experiment_id": "challenger_training_v2_historical_expansion",
+  "status": "preregistered_rules_pending_real_cohort_enrollment",
+  "primary_route": "historical_expansion_on_unseen_ids_only",
+  "claim_scope": "historical data expansion; no claim of a post-v1 prospective time window",
+  "real_data_training_ready": false,
+  "cohort_selection": {
+    "unit": "unique Riot matchId",
+    "target_population": "completed ranked Summoners Rift matches identified through Challenger players; mixed-tier limitation must be reported",
+    "queue_id": 420,
+    "map_id": 11,
+    "mode": "CLASSIC",
+    "sources_are_candidates_not_admitted": true,
+    "include_as_many_valid_unique_matches_as_available": true
+  },
+  "split": {
+    "order_column": "gameStartTimestamp",
+    "timezone": "UTC",
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "holdout": 0.15
+    },
+    "percentages": {
+      "train": 70,
+      "validation": 15,
+      "holdout": 15
+    },
+    "rule": "Sort metadata by epoch-ms timestamp then matchId. Validation boundary is timestamp at zero-based floor(0.70*N); holdout boundary is timestamp at floor(0.85*N). All equal timestamps move to the later partition. Reject empty partitions, invalid timestamps and duplicate identities.",
+    "outcome_columns_allowed_for_split": false,
+    "match_order_is_chronology": false,
+    "minimum_eligible_per_horizon": {
+      "train": 200,
+      "validation": 50,
+      "holdout": 50
+    },
+    "both_classes_required_for_scored_partition": true,
+    "actual_boundaries_utc": null,
+    "actual_membership_manifest": null,
+    "folds": "one chronological validation split initially; any additional CV must be preregistered without holdout access"
+  },
+  "models": {
+    "primary_family": "LogisticRegression",
+    "candidate_C": [
+      0.01,
+      0.1,
+      1
+    ],
+    "solver": "lbfgs",
+    "penalty": "l2",
+    "max_iter": 2000,
+    "tol": 0.0001,
+    "class_weight": null,
+    "random_state": 42,
+    "preprocessing": [
+      "median imputation learned on current training partition only",
+      "StandardScaler learned on the same training partition only"
+    ],
+    "horizons_minutes": [
+      10,
+      20
+    ],
+    "parallel_heavy_training": false,
+    "probability_calibration": "none for initial v2 protocol; any calibration experiment requires preregistration and development-only evidence"
+  },
+  "selection": {
+    "primary": "minimum validation log_loss",
+    "tie_breakers": [
+      "minimum validation Brier score",
+      "maximum validation ROC-AUC",
+      "smaller C (or larger alpha for SGD)"
+    ],
+    "float_tie_tolerance": 1e-12,
+    "holdout_used_for_selection": false,
+    "refit_after_selection": "refit fixed preprocessing and selected classifier on train+validation only, strictly before the frozen holdout boundary"
+  },
+  "incremental_fallback": {
+    "enabled_condition": "documented memory-limit failure or memory preflight showing primary fit cannot remain within budget; not chosen just for a better-looking validation score",
+    "family": "SGDClassifier",
+    "loss": "log_loss",
+    "candidate_alpha": [
+      0.00001,
+      0.0001,
+      0.001
+    ],
+    "average": true,
+    "max_epochs": 20,
+    "early_stopping_patience": 5,
+    "minimum_validation_log_loss_improvement": 0.0001,
+    "random_state": 42,
+    "preprocessing": "train-only imputation statistics and scaler finalized before any classifier partial_fit; median must not be averaged across batches",
+    "first_partial_fit_classes": [
+      0,
+      1
+    ],
+    "log_reason_and_method_change": true
+  },
+  "evaluation": {
+    "metrics": [
+      "roc_auc",
+      "log_loss",
+      "brier_score",
+      "accuracy_at_0.5",
+      "expected_calibration_error_10_equal_width_bins"
+    ],
+    "decision_threshold": 0.5,
+    "bootstrap": {
+      "method": "stratified prediction bootstrap",
+      "iterations": 2000,
+      "confidence": 0.95,
+      "random_state": 42,
+      "parallel": false,
+      "interpretation": "conditional on fitted model; no refit uncertainty claim"
+    },
+    "paired_horizon_comparison": "secondary, on identical holdout matchIds eligible at 20 minutes; not the primary 10-minute estimate",
+    "repeated_nested_cv": false,
+    "refit_bootstrap": false
+  },
+  "holdout": {
+    "release_count_allowed": 1,
+    "start_ledger_before_read": true,
+    "completion_ledger_last": true,
+    "restart_after_incomplete_release": "blocked until a read-once recovery mechanism is implemented and audited; never blindly rescore",
+    "post_release_tuning": false,
+    "v1_holdout_access": false,
+    "if_unavailable": "publish development/validation status only; do not claim final evaluation"
+  },
+  "resources_config": "data/manifests/v2/memory-budget.json",
+  "feature_contract": "data/contracts/model-input-v2.json",
+  "source_admission_policy": "data/manifests/v2/source-admission-policy.json",
+  "prerequisites_before_real_data": [
+    "verified source enrollment and exact metadata allowlist",
+    "working Python runtime and worker networking",
+    "tested memory supervisor",
+    "streaming/checkpoint pipeline and fixture verification"
+  ]
+}
