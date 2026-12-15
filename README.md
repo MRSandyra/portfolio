@@ -18,7 +18,7 @@ The same portfolio supports several role paths. This overview summarizes the wor
 
 | Role path | What I built | Evidence and starting projects |
 |---|---|---|
-| **Data Engineering / Analytics Engineering** | Replay-safe data pipelines, governed transformations, data-quality checks, and analytical dashboards. | FulfillIQ reconciled local and AWS results across **98,665 orders**; PanganWatch migration matched **164,750 price** and **269,496 weather** records. [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
+| **Data Engineering / Analytics Engineering** | Replay-safe data pipelines, governed transformations, data-quality checks, and dashboards connected to operational workflows. | FulfillIQ reconciled historical local and AWS results across **98,665 orders** and now adds a local operator workspace; PanganWatch migration matched **164,750 price** and **269,496 weather** records. [FulfillIQ](https://github.com/MRSandyra/fulfilliq) · [PanganWatch](https://github.com/MRSandyra/PanganWatch) · [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) · [Fraud Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) |
 | **Data Analyst / BI Analyst** | Auditable multi-source analysis, controlled comparisons, and reports that state assumptions and data limits. | Corporate travel data reconciles to **135,944 round trips** (synthetic dataset); the inequality report is reproducible from a documented **1,600-row sample**. [Corporate Travel Spend Analysis](./Capstone%20Project%20-%20Analisis%20Data%20Penerbangan) · [Global Income Inequality](./Global%20Income%20Inequality%20-%20Visualizing%20Lorenz%20Curves%20%26%20Gini%20Coefficients) · [IndoStock Analyzer](./IndoStock%20Analyzer) |
 | **Applied AI / ML** | Retrieval, text-to-SQL, recommendation, and controlled, time-aware ML experiments. | NusaLens source-backed fact coverage reached **97.1% and 100% on AI-created simulated question sets**, with human user validation pending; LoL v3 reached **0.803 ROC-AUC at 10 minutes** and **0.878 at 20 minutes**, with small paired gains on a shared future-Europe cohort. [NusaLens](https://github.com/MRSandyra/NusaLens) · [League of Legends Analytics](./League%20of%20Legends%20Challenger%20Rank%20Analytics) · [Tokopedia Sentiment Analysis](./Sentiment%20Analysis%20Tokopedia) · [Anime Recommender](https://github.com/MRSandyra/anime-recommender) |
 
@@ -32,10 +32,10 @@ These projects show the range of my work: applied AI, controlled ML experiments,
   <tr>
     <td width="50%">
       <a href="https://github.com/MRSandyra/fulfilliq">
-        <img src="https://raw.githubusercontent.com/MRSandyra/fulfilliq/main/docs/assets/dashboard-overview.png" alt="FulfillIQ delivery performance dashboard with order, eligibility, and late-delivery metrics" />
+        <img src="https://raw.githubusercontent.com/MRSandyra/fulfilliq/main/docs/assets/dashboard-overview.png" alt="Historical FulfillIQ dashboard showing Olist order volume, eligible deliveries, and delay patterns" />
       </a>
       <br />
-      <sub><b>FulfillIQ</b>: a delivery dashboard whose local and AWS results reconcile exactly.</sub>
+      <sub><b>FulfillIQ</b>: historical delivery analytics plus a local workspace for operator follow-up. Image shows the historical dashboard.</sub>
     </td>
     <td width="50%">
       <a href="https://github.com/MRSandyra/fraud-transaction-risk-pipeline">
@@ -65,15 +65,17 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ### Data Engineering & Analytics Engineering
 
-### FulfillIQ: cloud delivery performance dashboard
+### FulfillIQ: delivery analytics & local operator workflow
 
-- **Problem:** Delivery metrics become hard to trust when local analysis, cloud processing, and dashboard definitions drift apart.
-- **Built:** A one-row-per-order data model, replay-safe AWS pipeline, independent DuckDB reference, and browser dashboard that receives aggregate data only.
-- **Evidence:** Local and AWS results matched across **98,665 orders** and **96,384 eligible deliveries**, producing the same **6.71% late-delivery rate**. All 987 placement batches and 964 outcome batches completed without full-run quarantine records.
+- **Problem:** Teams need trustworthy delivery metrics and a reliable record of who is following up on delayed orders.
+- **Built:** Historical AWS/DuckDB analytics plus a local workspace for order-file imports, explained attention priorities, operator assignments, handling statuses, and saved notes/history. Conflicting edits are detected before one operator overwrites another's work; failed imports retain the previous valid state.
+- **Historical evidence:** An earlier AWS run matched local results across **98,665 Olist orders** and **96,384 eligible deliveries**, producing the same **6.71% late-delivery rate**. These figures describe Brazilian orders from 2016–2018.
+- **Local evidence:** Recorded verification on **14 December 2026** reports **63 Python and 19 interface tests passing**, including data handling, competing edits, and backup/restore checks. Earlier synthetic capacity checks exercised **10,000 orders** and **five simulated operators**; real-store outcomes remain unmeasured.
+- **Scope:** The operator workflow is a prototype for one configured store on one computer, using a provisional order-file format. Real-store testing and pilot requirements remain open; operational ML is disabled.
 
-[Source & case study](https://github.com/MRSandyra/fulfilliq) · [Dashboard preview](https://github.com/MRSandyra/fulfilliq/blob/main/docs/assets/dashboard-overview.png) · [Run locally](https://github.com/MRSandyra/fulfilliq#local-quick-start-with-synthetic-data)
+[Source & case study](https://github.com/MRSandyra/fulfilliq) · [Operator workspace preview](https://github.com/MRSandyra/fulfilliq/blob/main/docs/evidence/2026-12-13-local-implementation/ops-desktop.jpg) · [Local verification](https://github.com/MRSandyra/fulfilliq/blob/main/docs/evidence/2026-12-14-restoration/report.md) · [Run locally](https://github.com/MRSandyra/fulfilliq/blob/main/docs/local-operations-runbook.md)
 
-**Stack:** Python · DuckDB · AWS · Terraform · React · TypeScript · Vite
+**Stack:** Python · SQL · DuckDB · SQLite · AWS · Terraform · React · TypeScript · Vite
 
 ---
 
@@ -166,7 +168,7 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 - **Languages:** Python, SQL, TypeScript, PHP
 - **Data & ML:** Pandas, NumPy, scikit-learn, TensorFlow, PyArrow, Sentence Transformers
 - **Pipelines & platforms:** Airflow, dbt, Kafka, Spark, Databricks, AWS, Terraform
-- **Storage & serving:** PostgreSQL, pgvector, Qdrant, DuckDB, ClickHouse, Delta Lake, FastAPI
+- **Storage & serving:** PostgreSQL, pgvector, Qdrant, DuckDB, SQLite, ClickHouse, Delta Lake, FastAPI
 - **Interfaces:** React, Streamlit, Superset, Metabase, Plotly, Matplotlib
 - **Quality:** pytest, data contracts, holdout design, reconciliation, lineage, CI
 
