@@ -19,3 +19,6 @@
 [submodule "fulfilliq"]
 	path = fulfilliq
 	url = https://github.com/MRSandyra/fulfilliq.git
+[submodule "seismoscope"]
+	path = seismoscope
+	url = https://github.com/MRSandyra/seismoscope.git
