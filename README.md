@@ -65,7 +65,7 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ### Data Engineering & Analytics Engineering
 
-### FulfillIQ: delivery analytics & local operator workflow
+#### FulfillIQ: delivery analytics & local operator workflow
 
 - **Problem:** Teams need trustworthy delivery metrics and a reliable record of who is following up on delayed orders.
 - **Built:** Historical AWS/DuckDB analytics plus a local workspace for order-file imports, explained attention priorities, operator assignments, handling statuses, and saved notes/history. Conflicting edits are detected before one operator overwrites another's work; failed imports retain the previous valid state.
@@ -79,7 +79,7 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ---
 
-### PanganWatch: governed food-price intelligence
+#### PanganWatch: governed food-price intelligence
 
 - **Problem:** Provincial price rankings can mislead decision-makers when source coverage is incomplete or a migration silently changes the numbers.
 - **Built:** A Databricks Lakehouse with Bronze, Silver, Gold, and governance layers, plus a separate local Airflow/dbt implementation for comparison.
@@ -91,9 +91,7 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ---
 
-### SeismoScope: earthquake exploration from source to 3D
-
-[![SeismoScope globe, earthquake list, and source details using the saved USGS demo](https://raw.githubusercontent.com/MRSandyra/seismoscope/main/docs/evidence/screenshots/overview-1440.png)](https://github.com/MRSandyra/seismoscope)
+#### SeismoScope: earthquake exploration from source to 3D
 
 - **Problem:** A map alone makes it difficult to compare earthquake depths, follow an event sequence, and distinguish source revisions from changes in the underlying activity.
 - **Built:** A USGS ingestion pipeline with duplicate-safe imports, observed-version history, and PostgreSQL/PostGIS storage, connected to a read-only FastAPI service and an Indonesian-language React/Three.js workspace. Linked globe, depth, and cross-section views share event selection; replay preserves a fixed set of records and versions. Separate demo and live modes include a 2D fallback, keyboard controls, and mobile layouts.
@@ -134,7 +132,7 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ---
 
-### Anime Recommender: explainable content-based discovery
+#### Anime Recommender: explainable content-based discovery
 
 - **Problem:** Genre filters alone do not capture the story, themes, and tone that make one title feel similar to another.
 - **Built:** A FastAPI and Streamlit experience where viewers choose up to three familiar titles, search a catalog of **more than 27,000 anime**, and receive visual suggestions with plain-language reasons based on shared genres, themes, or story signals. A popularity-based fallback handles cases without a close content match.
