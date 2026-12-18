@@ -93,14 +93,14 @@ These projects show the range of my work: applied AI, controlled ML experiments,
 
 ### SeismoScope: earthquake exploration from source to 3D
 
-[![SeismoScope globe, earthquake list, and source details using the saved USGS demo](./seismoscope/docs/evidence/screenshots/overview-1440.png)](https://github.com/MRSandyra/seismoscope)
+[![SeismoScope globe, earthquake list, and source details using the saved USGS demo](https://raw.githubusercontent.com/MRSandyra/seismoscope/main/docs/evidence/screenshots/overview-1440.png)](https://github.com/MRSandyra/seismoscope)
 
 - **Problem:** A map alone makes it difficult to compare earthquake depths, follow an event sequence, and distinguish source revisions from changes in the underlying activity.
 - **Built:** A USGS ingestion pipeline with duplicate-safe imports, observed-version history, and PostgreSQL/PostGIS storage, connected to a read-only FastAPI service and an Indonesian-language React/Three.js workspace. Linked globe, depth, and cross-section views share event selection; replay preserves a fixed set of records and versions. Separate demo and live modes include a 2D fallback, keyboard controls, and mobile layouts.
 - **Evidence:** The saved demo contains **20 real USGS records** captured on **15 December 2026**. Recorded local verification reports **47 backend, 19 frontend, and 7 browser tests passing**, including offline demo checks. A separate **50,000-row synthetic database** benchmark recorded **314.14 ms API p95** under warmed, repeated-query conditions.
 - **Scope:** Local exploration and learning for Indonesia and the surrounding region; source history includes only versions the app observed. Public deployment and hardware-GPU performance remain unverified; the app does not predict earthquakes.
 
-[Source & case study](https://github.com/MRSandyra/seismoscope) · [Demo walkthrough](./seismoscope/docs/demo-script.md) · [Verification & limits](./seismoscope/docs/acceptance.md) · [Performance evidence](./seismoscope/docs/performance.md) · [Run locally](./seismoscope#try-it-locally)
+[Source & case study](https://github.com/MRSandyra/seismoscope) · [Demo walkthrough](https://github.com/MRSandyra/seismoscope/blob/main/docs/demo-script.md) · [Verification & limits](https://github.com/MRSandyra/seismoscope/blob/main/docs/acceptance.md) · [Performance evidence](https://github.com/MRSandyra/seismoscope/blob/main/docs/performance.md) · [Run locally](https://github.com/MRSandyra/seismoscope#try-it-locally)
 
 **Stack:** Python · PostgreSQL · PostGIS · FastAPI · React · TypeScript · Three.js · Docker · Playwright
 
@@ -154,7 +154,7 @@ Each entry leads to the implementation and its reproducible evidence. **Preview*
 
 | Project | What it demonstrates | Explore |
 |---|---|---|
-| [SeismoScope](https://github.com/MRSandyra/seismoscope) | USGS ingestion with duplicate-safe imports and observed-version history, linked 3D globe/depth views, and fixed-record replay. Includes a **20-event real-data demo** and recorded local backend, frontend, and browser verification. | [Source / local app](https://github.com/MRSandyra/seismoscope) · [Preview](./seismoscope/docs/evidence/screenshots/overview-1440.png) · [Demo guide](./seismoscope/docs/demo-script.md) |
+| [SeismoScope](https://github.com/MRSandyra/seismoscope) | USGS ingestion with duplicate-safe imports and observed-version history, linked 3D globe/depth views, and fixed-record replay. Includes a **20-event real-data demo** and recorded local backend, frontend, and browser verification. | [Source / local app](https://github.com/MRSandyra/seismoscope) · [Preview](https://github.com/MRSandyra/seismoscope/blob/main/docs/evidence/screenshots/overview-1440.png) · [Demo guide](https://github.com/MRSandyra/seismoscope/blob/main/docs/demo-script.md) |
 | [Fraud & Transaction Risk Pipeline](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) | PaySim demonstration with contract-checked Kafka/Spark and Airflow/dbt paths; investigates volume-driven fraud-rate spikes and a misleading NULL merchant bucket. | [Source](https://github.com/MRSandyra/fraud-transaction-risk-pipeline) · [Preview](https://github.com/MRSandyra/fraud-transaction-risk-pipeline/blob/main/docs/dashboard.png) |
 | [Jakarta Air Quality Pipeline](./jakarta-air-quality-pipeline) | Hourly OpenAQ/BMKG pipeline whose quality checks found **25 of 27 nearby stations stale**, turning data quality into a maintenance priority. | [Case study / local app](./jakarta-air-quality-pipeline) |
 | [Wikipedia Edit Stream Analytics](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) | Explainable moderation queue with six rules, a 0–100 score, and a triage-quality evaluator. The bundled 20-row evaluation uses synthetic labels; live detection quality needs human-reviewed edits. | [Source / local app](https://github.com/MRSandyra/wikipedia-edit-stream-analytics) · [Evaluation guide](https://github.com/MRSandyra/wikipedia-edit-stream-analytics#evaluating-detection-and-review-recommendations) |
